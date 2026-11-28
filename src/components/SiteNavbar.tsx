@@ -569,8 +569,8 @@ export const SiteNavbar = ({
       <header
         className={`sticky top-0 z-50 border-b border-border/60 bg-surface-overlay/95 backdrop-blur-2xl transition-shadow duration-300 ${
           isScrolled
-            ? "shadow-[0_4px_32px_rgba(22,61,38,0.12)]"
-            : "shadow-[0_1px_0_0_rgba(45,122,74,0.06),0_4px_24px_rgba(22,61,38,0.04)]"
+            ? "shadow-[0_4px_32px_hsl(var(--secondary)/0.12)]"
+            : "shadow-[0_1px_0_0_hsl(var(--primary)/0.06),0_4px_24px_hsl(var(--secondary)/0.04)]"
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:gap-4 sm:px-6 sm:py-3.5 lg:px-8">

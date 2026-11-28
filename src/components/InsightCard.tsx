@@ -32,12 +32,12 @@ export const InsightCard = ({ post }: { post: InsightPost }) => (
           />
         </div>
       )}
-      <CardContent className="flex h-full flex-col p-5 sm:p-6">
-        <div className="flex items-center justify-between gap-3">
-          <div className="min-w-0 inline-flex w-fit max-w-[70%] rounded-full border border-accent/30 bg-accent/10 px-3 py-1 type-label font-bold uppercase tracking-[0.16em] text-accent-foreground/80 truncate">
+      <CardContent className="flex h-full flex-col wrap-break-word p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+          <div className="min-w-0 max-w-full rounded-full border border-accent/30 bg-accent/10 px-3 py-1 type-label font-bold uppercase tracking-[0.16em] text-accent-foreground/80">
             {post.topic}
           </div>
-          <span className="shrink-0 type-label text-muted-foreground">{post.dateDisplay ?? post.date}</span>
+          <span className="min-w-0 type-label text-muted-foreground">{post.dateDisplay ?? post.date}</span>
         </div>
         <h3 className="mt-4 font-heading type-card-title font-bold text-foreground leading-snug">{post.title}</h3>
         <p className="mt-3 flex-1 type-body-sm text-muted-foreground">{post.excerpt}</p>

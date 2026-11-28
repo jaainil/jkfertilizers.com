@@ -23,8 +23,7 @@ import { ExpertiseCard } from "@/components/ExpertiseCard";
 import { ServiceCard } from "@/components/ServiceCard";
 import { InsightCard } from "@/components/InsightCard";
 import { InquiryForm } from "@/components/InquiryForm";
-import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
-import Autoplay from "embla-carousel-autoplay";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { SEOHead } from "@/components/SEOHead";
 import { organizationSchema, websiteSchema, homeFaqSchema } from "@/data/seoSchemas";
 import { getAllBlogs } from "@/lib/content";
@@ -131,10 +130,6 @@ const services = [
 
 const insightPosts = getAllBlogs().slice(0, 3);
 
-const prefersReducedMotion =
-  typeof window !== "undefined" &&
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
 const testimonials = [
   {
     quote: "J K Fertilizers' PROM and Organic Manure gave us remarkable soil enrichment within one crop cycle. Exceptional consistency in granule size.",
@@ -153,7 +148,7 @@ const testimonials = [
   },
 ];
 
-const productTickerProducts = products.map((p) => ({
+const productList = products.map((p) => ({
   slug: p.slug,
   name: p.title,
   img: getProductCoverImage(p.slug, p.imageUrl),
@@ -274,12 +269,14 @@ const HomeHero = () => {
         <div className="ken-burns">
           <ImagePanel
             src={images.hero}
-            alt="Sustainable agriculture field"
+            srcSet="/images/hero-480.webp 480w, /images/hero-800.webp 800w, /images/hero-1200.webp 1200w, /images/hero.webp 1600w"
+            sizes="(min-width: 80rem) 545px, (min-width: 64rem) calc(46vw - 2.76rem), (min-width: 40rem) calc(100vw - 3rem), calc(100vw - 2rem)"
+            alt="Exterior of the J K Fertilizers manufacturing plant"
             eager
             fetchPriority="high"
             decoding="async"
-            width={1200}
-            height={800}
+            width={1600}
+            height={1067}
             className="aspect-[4/3] min-h-[14rem] sm:min-h-72 lg:aspect-[4/4.6] lg:min-h-[38rem]"
             overlay={
             <div className="grid gap-2 grid-cols-2 sm:gap-3">
@@ -377,9 +374,9 @@ const HomePromoCards = () => {
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
                 <card.icon className="h-6 w-6" />
               </div>
-              <h3 className="mt-6 font-heading type-card-title font-bold text-foreground">
+              <h2 className="mt-6 font-heading type-card-title font-bold text-foreground">
                 {card.title}
-              </h3>
+              </h2>
               <p className="mt-3 type-body-sm text-muted-foreground">
                 {card.body}
               </p>
@@ -452,13 +449,13 @@ const HomeFacilityOverview = () => {
   );
 };
 
-const HomeProductTicker = () => {
+const HomeProductList = () => {
   const section1Reveal = useScrollReveal();
 
   return (
     <section
       ref={section1Reveal.ref}
-      className={`py-10 sm:py-12 lg:py-16 overflow-x-hidden reveal ${section1Reveal.isVisible ? 'visible' : ''}`}
+      className={`py-10 sm:py-12 lg:py-16 reveal ${section1Reveal.isVisible ? 'visible' : ''}`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-8 sm:mb-10">
         <div className="text-center">
@@ -471,34 +468,17 @@ const HomeProductTicker = () => {
         </div>
       </div>
 
-      <div className="relative overflow-hidden border-y border-border/60 bg-muted py-4 sm:py-5">
-        <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-12 z-10 sm:w-24 bg-gradient-to-r from-muted to-transparent" />
-        <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-12 z-10 sm:w-24 bg-gradient-to-l from-muted to-transparent" />
-
-        <div className="flex w-full gap-0">
-          <div className="flex shrink-0 animate-[marquee_35s_linear_infinite] items-center gap-0">
-            {[...productTickerProducts, ...productTickerProducts].map((p, i) => (
-              <Link key={`ticker-1-${p.slug}-${i}`} to={`/products/${p.slug}`} className="group flex shrink-0 items-center gap-3 px-4 sm:gap-4 sm:px-6 hover:opacity-90 transition-opacity">
-                <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-border bg-surface-card overflow-hidden sm:h-20 sm:w-20">
-                  <img src={p.img} alt={p.name} width="80" height="80" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy" decoding="async" />
-                </div>
-                <span className="whitespace-nowrap font-heading text-sm font-semibold text-foreground group-hover:text-primary transition-colors">{p.name}</span>
-                <span className="h-1.5 w-1.5 rounded-full bg-accent ml-1 flex-shrink-0 sm:ml-2" />
+      <div className="border-y border-border/60 bg-muted">
+        <ul className="mx-auto grid max-w-7xl grid-cols-1 gap-2 px-4 py-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-3 lg:px-8">
+          {productList.map((product) => (
+            <li key={product.slug}>
+              <Link to={`/products/${product.slug}`} className="flex h-full items-center gap-3 rounded-xl p-2 font-heading text-sm font-semibold text-foreground hover:bg-surface-card hover:text-primary focus-visible:outline-2 focus-visible:outline-primary motion-safe:transition-colors">
+                <img src={product.img} alt="" width="56" height="56" className="size-14 shrink-0 rounded-lg border border-border object-cover" loading="lazy" decoding="async" />
+                <span>{product.name}</span>
               </Link>
-            ))}
-          </div>
-          <div aria-hidden className="flex shrink-0 animate-[marquee_35s_linear_infinite] items-center gap-0">
-            {[...productTickerProducts, ...productTickerProducts].map((p, i) => (
-              <div key={`ticker-2-${p.slug}-${i}`} className="flex shrink-0 items-center gap-3 px-4 sm:gap-4 sm:px-6">
-                <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-border bg-surface-card overflow-hidden sm:h-20 sm:w-20">
-                  <img src={p.img} alt={p.name} width="80" height="80" className="h-full w-full object-cover" loading="lazy" decoding="async" />
-                </div>
-                <span className="whitespace-nowrap font-heading text-sm font-semibold text-foreground">{p.name}</span>
-                <span className="h-1.5 w-1.5 rounded-full bg-accent ml-1 flex-shrink-0 sm:ml-2" />
-              </div>
-            ))}
-          </div>
-        </div>
+            </li>
+          ))}
+        </ul>
       </div>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-6 sm:mt-8 flex justify-center">
@@ -712,6 +692,7 @@ const HomeCommitmentSection = () => {
 
 const HomeProductsCarousel = () => {
   const carouselReveal = useScrollReveal();
+  const recentProducts = products.slice(0, 8);
 
   return (
     <section
@@ -721,7 +702,7 @@ const HomeProductsCarousel = () => {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8 flex flex-col gap-4 sm:mb-10 sm:gap-5 lg:mb-12 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl space-y-3 sm:space-y-4">
-            <h2 className="font-heading type-section-h2 font-bold tracking-tight text-foreground text-balance">
+            <h2 id="home-recent-products-title" className="font-heading type-section-h2 font-bold tracking-tight text-foreground text-balance">
               New on the lines
             </h2>
             <p className="type-body text-muted-foreground sm:max-w-2xl">
@@ -737,13 +718,17 @@ const HomeProductsCarousel = () => {
           </Button>
         </div>
         <Carousel
-          opts={{ align: "start", loop: true }}
-          plugins={prefersReducedMotion ? [] : [Autoplay({ delay: 3500, stopOnInteraction: false, stopOnMouseEnter: true })]}
+          aria-labelledby="home-recent-products-title"
+          opts={{ align: "start", loop: true, breakpoints: { "(prefers-reduced-motion: reduce)": { duration: 0 } } }}
           className="w-full"
         >
+          <div className="relative z-10 mb-6 flex justify-end gap-2">
+            <CarouselPrevious className="static size-11 translate-y-0" aria-label="Previous product" />
+            <CarouselNext className="static size-11 translate-y-0" aria-label="Next product" />
+          </div>
           <CarouselContent className="-ml-4 sm:-ml-6 items-stretch">
-            {products.slice(0, 8).map((product) => (
-              <CarouselItem key={product.slug} className="pl-4 sm:pl-6 basis-[85%] sm:basis-1/2 lg:basis-1/3">
+            {recentProducts.map((product, index) => (
+              <CarouselItem key={product.slug} aria-label={`${index + 1} of ${recentProducts.length}`} className="pl-4 sm:pl-6 basis-[85%] sm:basis-1/2 lg:basis-1/3">
                 <Link
                   to={`/products/${product.slug}`}
                   aria-label={`Read more about ${product.title}`}
@@ -755,7 +740,7 @@ const HomeProductsCarousel = () => {
                       alt={product.title}
                       width={400}
                       height={300}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
                       loading="lazy"
                       decoding="async"
                     />
@@ -772,7 +757,7 @@ const HomeProductsCarousel = () => {
                     </div>
                     <div className="mt-4 flex items-center gap-2 type-label font-bold uppercase tracking-[0.16em] text-primary">
                       Read more <span className="sr-only">about {product.title}</span>
-                      <MoveRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                      <MoveRight className="h-3.5 w-3.5 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-1" />
                     </div>
                   </div>
                 </Link>
@@ -884,7 +869,7 @@ const HomeBlogSection = () => {
             <Link to="/blog">View All Articles</Link>
           </Button>
         </div>
-        <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {insightPosts.map((post, i) => (
             <div key={post.slug} {...staggerDelay(i)}>
               <InsightCard post={post} />
@@ -1069,7 +1054,7 @@ const HomePage = () => {
       <HomeStatsBar />
       <HomePromoCards />
       <HomeFacilityOverview />
-      <HomeProductTicker />
+      <HomeProductList />
       <HomeQuoteBanner />
       <HomeFoundationSection />
       <HomeWhyChooseSection />

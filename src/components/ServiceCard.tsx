@@ -25,7 +25,7 @@ export const ServiceCard = ({ service }) => {
         aria-label={`Learn more about ${service.title}`}
         className="group block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-2xl sm:rounded-3xl"
       >
-        <article className="relative flex h-full min-h-[300px] flex-col overflow-hidden rounded-2xl border border-border/50 shadow-card transition-[box-shadow,border-color] duration-300 group-hover:shadow-card-hover group-hover:border-primary/25 sm:min-h-[340px] sm:rounded-3xl">
+        <article className="relative flex h-full min-h-[300px] flex-col justify-end overflow-hidden rounded-2xl border border-border/50 bg-muted pt-24 shadow-card transition-[box-shadow,border-color] duration-300 group-hover:shadow-card-hover group-hover:border-primary/25 sm:min-h-[340px] sm:rounded-3xl">
           <img
             src={cardImage}
             alt={service.title}
@@ -35,26 +35,22 @@ export const ServiceCard = ({ service }) => {
             loading="lazy"
             decoding="async"
           />
-          <div
-            className="absolute inset-0"
-            style={{ background: "linear-gradient(to top, rgba(22,61,38,0.94) 0%, rgba(22,61,38,0.55) 55%, rgba(22,61,38,0.1) 100%)" }}
-          />
 
-          <div className="relative flex h-full flex-col justify-end p-5 sm:p-7">
+          <div className="relative bg-secondary p-5 text-secondary-foreground before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-12 before:bg-linear-to-t before:from-secondary before:to-secondary/0 sm:p-7">
             <div className="flex items-start justify-between gap-3 sm:gap-4">
               <div className="space-y-1.5 sm:space-y-2">
-                <div className="inline-flex rounded-full border border-white/20 bg-white/10 px-2.5 py-1 type-label font-bold uppercase tracking-[0.16em] text-white/85 sm:px-3">
+                <div className="inline-flex rounded-full border border-secondary-foreground/30 bg-secondary-foreground/10 px-2.5 py-1 type-label font-bold uppercase tracking-[0.16em] sm:px-3">
                   {service.concept}
                 </div>
-                <h3 className="font-heading type-card-title font-bold text-white">{service.title}</h3>
+                <h3 className="font-heading type-card-title font-bold">{service.title}</h3>
               </div>
               <div
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent text-secondary sm:h-12 sm:w-12 sm:rounded-2xl"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-foreground sm:h-12 sm:w-12 sm:rounded-2xl"
               >
                 <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
               </div>
             </div>
-            <p className="mt-3 type-body-sm text-white/75 sm:mt-4">{service.description}</p>
+            <p className="mt-3 type-body-sm text-secondary-foreground/85 sm:mt-4">{service.description}</p>
             <div className="mt-4 flex items-center gap-2 type-label font-bold uppercase tracking-[0.16em] text-accent sm:mt-5">
               Learn more <span className="sr-only">about {service.title}</span>
               <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />

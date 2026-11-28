@@ -1,5 +1,7 @@
 export const ImagePanel = ({
   src,
+  srcSet,
+  sizes,
   alt,
   testId = "",
   className = "",
@@ -11,6 +13,8 @@ export const ImagePanel = ({
   height,
 }: {
   src: string;
+  srcSet?: string;
+  sizes?: string;
   alt: string;
   testId?: string;
   className?: string;
@@ -26,6 +30,8 @@ export const ImagePanel = ({
     data-testid={testId}
   >
     <img
+      sizes={sizes}
+      srcSet={srcSet}
       src={src}
       alt={alt}
       width={width}

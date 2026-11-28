@@ -519,6 +519,9 @@ let generatedCount = 0;
 
 for (const page of pages) {
   let html = templateHtml;
+  if (page.path !== '/') {
+    html = html.replace(/<link\b[^>]*\bid="home-hero-preload"[^>]*>\s*/i, '');
+  }
 
   // Title
   html = html.replace(/<title>.*?<\/title>/i, `<title>${escapeXml(page.title)}</title>`);
