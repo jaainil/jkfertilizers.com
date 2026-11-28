@@ -17,7 +17,7 @@ export const SiteLoader = () => {
   const [shouldRender, setShouldRender] = useState(isLoading);
 
   useEffect(() => {
-    if (!isLoading) return;
+    if (!shouldRender) return;
 
     const timer = setTimeout(() => {
       setIsLoading(false);
@@ -25,13 +25,13 @@ export const SiteLoader = () => {
 
     const removeTimer = setTimeout(() => {
       setShouldRender(false);
-    }, 900);
+    }, 950);
 
     return () => {
       clearTimeout(timer);
       clearTimeout(removeTimer);
     };
-  }, [isLoading]);
+  }, [shouldRender]);
 
   if (!shouldRender) return null;
 

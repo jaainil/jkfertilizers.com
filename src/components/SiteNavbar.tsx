@@ -167,7 +167,7 @@ const MegaProductDropdown = ({
 
       {/* Mega Dropdown Panel */}
       <div 
-        className={`absolute left-1/2 top-full z-50 pt-2 w-[min(920px,calc(100vw-2rem))] lg:w-[740px] xl:w-[920px] -translate-x-1/2 scale-95 opacity-0 pointer-events-none transition-[transform,opacity] duration-300 group-hover:scale-100 group-hover:opacity-100 group-hover:pointer-events-auto group-focus-within:scale-100 group-focus-within:opacity-100 group-focus-within:pointer-events-auto ${
+        className={`invisible absolute left-1/2 top-full z-50 pt-2 w-[min(920px,calc(100vw-2rem))] lg:w-[740px] xl:w-[920px] -translate-x-1/2 scale-95 opacity-0 pointer-events-none motion-safe:transition-[transform,opacity] duration-300 group-hover:visible group-hover:scale-100 group-hover:opacity-100 group-hover:pointer-events-auto group-focus-within:visible group-focus-within:scale-100 group-focus-within:opacity-100 group-focus-within:pointer-events-auto ${
           menuForceClosed ? "hidden pointer-events-none opacity-0" : ""
         }`}
         onMouseLeave={() => setHoveredProductSlug(null)}
@@ -187,7 +187,7 @@ const MegaProductDropdown = ({
               <span className="mt-2.5 inline-flex rounded-full bg-accent/25 px-2 py-0.5 text-[9px] xl:text-[10px] font-bold uppercase tracking-wider text-secondary">
                 {activeProduct.category}
               </span>
-              <h4 className="mt-1.5 text-xs xl:text-sm font-bold text-foreground transition-colors duration-200">{activeProduct.title}</h4>
+              <p className="mt-1.5 text-xs xl:text-sm font-bold text-foreground transition-colors duration-200">{activeProduct.title}</p>
               <p className="mt-1 text-[10px] xl:text-[11px] text-muted-foreground leading-relaxed mb-2 transition-opacity duration-200 line-clamp-3 xl:line-clamp-4">
                 {activeProduct.summary || activeProduct.tagline}
               </p>
@@ -217,9 +217,9 @@ const MegaProductDropdown = ({
             <div className="grid grid-cols-3 gap-x-3 xl:gap-x-6">
               {megaGroups.map((group) => (
                 <div key={group.title}>
-                  <h5 className="mb-1.5 xl:mb-2 border-b border-border pb-1 text-[9px] xl:text-[10px] font-bold uppercase tracking-[0.16em] xl:tracking-[0.18em] text-muted-foreground/70">
+                  <p className="mb-1.5 xl:mb-2 border-b border-border pb-1 text-[9px] xl:text-[10px] font-bold uppercase tracking-[0.16em] xl:tracking-[0.18em] text-muted-foreground/70">
                     {group.title}
-                  </h5>
+                  </p>
                   <div className="flex flex-col">
                     {group.items.map((p) => (
                       <NavLink
@@ -272,7 +272,7 @@ const DropdownSubmenu = ({ item, menuForceClosed, handleLinkClick }: DropdownSub
 
     {/* Dropdown Menu Panel */}
     <div 
-      className={`absolute left-1/2 top-full z-50 pt-2 w-80 -translate-x-1/2 scale-95 opacity-0 pointer-events-none transition-[transform,opacity] duration-300 group-hover:scale-100 group-hover:opacity-100 group-hover:pointer-events-auto group-focus-within:scale-100 group-focus-within:opacity-100 group-focus-within:pointer-events-auto ${
+      className={`invisible absolute left-1/2 top-full z-50 pt-2 w-80 -translate-x-1/2 scale-95 opacity-0 pointer-events-none motion-safe:transition-[transform,opacity] duration-300 group-hover:visible group-hover:scale-100 group-hover:opacity-100 group-hover:pointer-events-auto group-focus-within:visible group-focus-within:scale-100 group-focus-within:opacity-100 group-focus-within:pointer-events-auto ${
         menuForceClosed ? "hidden pointer-events-none opacity-0" : ""
       }`}
       onClick={handleLinkClick}
