@@ -68,7 +68,7 @@ Competitors may sell organic inputs; few offer the same combination of *FCO-cert
 
 ## Evidence on Hand
 
-- **Real codebase evidence:** 14 routes in `src/App.tsx:46`, product model in `src/data/products.ts:46`, site constants in `src/data/siteData.ts:1`, homepage sections in `src/components/HomePage.tsx:206`, per-page SEO in `src/components/SEOHead.tsx` and `src/data/seoSchemas.ts`, MDX content under `src/content/products` and `src/content/blogs`, generated artifacts (`sitemap.xml`, `rss.xml`, `llms.txt`, `pricing.md`, `.well-known/*`), and analytics IDs (GA4 `G-L1BQM1V3E3`, Umami `57ab23b0-35e3-4868-9718-3c17b45138ee`).
+- **Real codebase evidence:** 14 routes in `src/App.tsx:46`, product model in `src/data/products.ts:46`, site constants in `src/data/siteData.ts:1`, homepage sections in `src/components/HomePage.tsx:206`, per-page SEO in `src/components/SEOHead.tsx` and `src/data/seoSchemas.ts`, MDX content under `src/content/products` and `src/content/blogs`, generated artifacts (`sitemap.xml`, `rss.xml`, `llms.txt`, `pricing.md`, `.well-known/*`), and analytics IDs (GA4 `G-L1BQM1V3E3`, Umami `ae595efb-5c8b-4d9f-840a-44b0600696f2`).
 - **Testimonial copy present in HomePage:** three quotes (Dr. Arvind Patel, Rajeshwar Sharma, Mukeshbhai Desai) — treat as on-page claims, not independently verified case studies.
 - **Images:** `public/images/*` and product-folder galleries; `logo.webp` and `og-image.webp` at root.
 - **Absences that must not be fabricated:** no verified third-party reviews/ratings store, no published MOQ/price sheet beyond `pricing.md` intent, no lab certificates or audit PDFs linked in the live site; introduction of any such proof requires a real source file or user-provided asset.

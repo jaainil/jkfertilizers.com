@@ -26,7 +26,7 @@
 | Forms | Formspree (`@formspree/react` v3) - form ID: `mjybrvgp` |
 | SEO | `react-helmet-async` + custom `SEOHead` component |
 | Fuzzy Search | `fuse.js` v7 (weighted typo-tolerant catalog search) |
-| Analytics | Google Analytics 4 (`G-L1BQM1V3E3`) + Umami Analytics (`57ab23b0-35e3-4868-9718-3c17b45138ee`) |
+| Analytics | Google Analytics 4 (`G-L1BQM1V3E3`) + Umami Analytics (`ae595efb-5c8b-4d9f-840a-44b0600696f2`) |
 | Toast notifications | `sonner` |
 | Icons | `lucide-react` |
 | Carousel | `embla-carousel-react` + `embla-carousel-autoplay` |
@@ -541,7 +541,7 @@ Body (MDX) is the long-form service content.
 - **GA4 ID:** `G-L1BQM1V3E3`
 - **Umami Analytics:**
   - Script: `https://umami.altctrlreturn.com/script.js`
-  - Website ID: `57ab23b0-35e3-4868-9718-3c17b45138ee`
+  - Website ID: `ae595efb-5c8b-4d9f-840a-44b0600696f2`
 - **JSON-LD schemas** (`src/data/seoSchemas.ts`):
   - `organizationSchema` - include on every page
   - `contactPageSchema`
