@@ -345,49 +345,15 @@
 }
 
 /* ── Scroll-reveal animation utilities ── */
-.reveal {
-  opacity: 0;
-  transform: translateY(32px);
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
+:is(.reveal, .reveal-scale).visible {
+  animation: reveal-in 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-.reveal-left {
-  opacity: 0;
-  transform: translateX(-40px);
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-.reveal-left.visible {
-  opacity: 1;
-  transform: translateX(0);
-}
-.reveal-right {
-  opacity: 0;
-  transform: translateX(40px);
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-.reveal-right.visible {
-  opacity: 1;
-  transform: translateX(0);
-}
-.reveal-scale {
-  opacity: 0;
-  transform: scale(0.92);
-  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-.reveal-scale.visible {
-  opacity: 1;
-  transform: scale(1);
+
+@keyframes reveal-in {
+  from {
+    opacity: 0.92;
+    transform: translateY(10px);
+  }
 }
 
 /* ── Ken Burns for hero images ── */
@@ -464,10 +430,8 @@
 
 /* ── Reduced motion ── */
 @media (prefers-reduced-motion: reduce) {
-  .reveal, .reveal-left, .reveal-right, .reveal-scale {
-    opacity: 1;
-    transform: none;
-    transition: none;
+  :is(.reveal, .reveal-scale).visible {
+    animation: none;
   }
   .ken-burns img {
     animation: none;
@@ -484,11 +448,11 @@
   }
 }
 
-/* ── Page Transition & Site Loader Animations ── */
+/* ── Page transition ── */
 @keyframes pageEnter {
   0% {
-    opacity: 0;
-    transform: translateY(12px);
+    opacity: 0.92;
+    transform: translateY(8px);
   }
   100% {
     opacity: 1;
@@ -499,21 +463,3 @@
 .animate-page-enter {
   animation: pageEnter 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
-
-@keyframes siteLoaderProgress {
-  0% {
-    width: 0%;
-    transform: translateX(0);
-  }
-  50% {
-    width: 70%;
-  }
-  100% {
-    width: 100%;
-  }
-}
-
-.site-loader-bar {
-  animation: siteLoaderProgress 0.65s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-

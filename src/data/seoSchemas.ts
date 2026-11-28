@@ -164,17 +164,6 @@ interface HowToStep {
   text: string;
 }
 
-interface EntryPoint {
-  "@type": "EntryPoint";
-  urlTemplate: string;
-}
-
-interface SearchAction {
-  "@type": "SearchAction";
-  target: EntryPoint;
-  "query-input": string;
-}
-
 interface Certification {
   "@type": "Certification";
   name: string;
@@ -185,40 +174,6 @@ interface Certification {
   };
 }
 
-interface AggregateRating {
-  "@type": "AggregateRating";
-  ratingValue: string;
-  reviewCount: string;
-  bestRating?: string;
-  worstRating?: string;
-}
-
-interface MerchantReturnPolicy {
-  "@type": "MerchantReturnPolicy";
-  applicableCountry: string;
-  returnPolicyCategory: string;
-  merchantReturnDays: number;
-  returnMethod: string;
-  returnFees: string;
-}
-
-interface OfferShippingDetails {
-  "@type": "OfferShippingDetails";
-  shippingRate?: {
-    "@type": "MonetaryAmount";
-    value: string;
-    currency: string;
-  };
-  shippingDestination?: {
-    "@type": "DefinedRegion";
-    addressCountry: string;
-  }[];
-  deliveryTime?: {
-    "@type": "ShippingDeliveryTime";
-    handlingTime: QuantitativeValue;
-    transitTime: QuantitativeValue;
-  };
-}
 
 interface Organization extends SchemaBase {
   "@id": string;
@@ -258,7 +213,6 @@ interface WebSite extends SchemaBase {
   description?: string;
   publisher?: { "@id": string };
   inLanguage?: string[];
-  potentialAction?: SearchAction;
 }
 
 interface BreadcrumbList extends SchemaBase {
@@ -273,27 +227,12 @@ interface Product extends SchemaBase {
   "@id": string;
   name: string;
   description?: string;
+  url: string;
   image: ImageObject | ImageObject[];
   brand?: { "@type": "Brand"; name: string };
   manufacturer?: { "@id": string };
   category?: string;
   additionalProperty?: PropertyValue[];
-  hasCertification?: Certification;
-  aggregateRating?: AggregateRating;
-  offers?: {
-    "@type": "Offer";
-    url: string;
-    priceCurrency: string;
-    price: string;
-    priceValidUntil?: string;
-    availability: string;
-    itemCondition: string;
-    seller: { "@id": string };
-    areaServed?: (Country | { "@type": "Country"; name: string })[];
-    eligibleRegion?: (Country | { "@type": "Country"; name: string })[];
-    hasMerchantReturnPolicy?: MerchantReturnPolicy;
-    shippingDetails?: OfferShippingDetails;
-  };
   keywords?: string;
   countryOfOrigin?: Country;
   isSimilarTo?: { "@type": "Product"; name: string }[];
@@ -710,7 +649,7 @@ export const organizationSchema: Organization = {
 };
 
 /* ─────────────────────────────────────────────
-   2. WebSite (with SearchAction for Sitelinks)
+   2. WebSite
    ───────────────────────────────────────────── */
 export const websiteSchema: WebSite = {
   "@context": "https://schema.org",
@@ -721,15 +660,7 @@ export const websiteSchema: WebSite = {
   description:
     "FCO-Approved Organic Fertilizer Manufacturer: Anand, Gujarat",
   publisher: { "@id": `${SITE_URL}/#organization` },
-  inLanguage: ["en-IN", "gu-IN", "hi-IN"],
-  potentialAction: {
-    "@type": "SearchAction",
-    target: {
-      "@type": "EntryPoint",
-      urlTemplate: `${SITE_URL}/products?q={search_term_string}`,
-    },
-    "query-input": "required name=search_term_string",
-  },
+  inLanguage: ["en-IN"],
 };
 
 /* ─────────────────────────────────────────────
@@ -815,7 +746,7 @@ export const homeFaqSchema: FAQPage = {
 };
 
 /* ─────────────────────────────────────────────
-   5. Product Schema builder (Rich Results 2025/2026 Compliant)
+   5. Quote-only product catalog
    ───────────────────────────────────────────── */
 export function buildProductSchema(product: import('./products').Product): Product {
   return {
@@ -824,6 +755,7 @@ export function buildProductSchema(product: import('./products').Product): Produ
     "@id": `${SITE_URL}/products/${product.slug}#product`,
     name: product.title,
     description: product.summary,
+    url: `${SITE_URL}/products/${product.slug}`,
     image: [
       {
         "@type": "ImageObject",
@@ -840,82 +772,12 @@ export function buildProductSchema(product: import('./products').Product): Produ
     manufacturer: {
       "@id": `${SITE_URL}/#organization`,
     },
-    category: `${product.category} Fertilizer Granules`,
-    hasCertification: {
-      "@type": "Certification",
-      name: "Fertilizer Control Order (FCO) Compliance",
-      certificationIdentification: "FCO-Approved",
-      issuedBy: {
-        "@type": "GovernmentOrganization",
-        name: "Ministry of Agriculture and Farmers Welfare, Government of India",
-      },
-    },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "85",
-      bestRating: "5",
-      worstRating: "1",
-    },
+    category: product.category,
     additionalProperty: product.specs.map((spec): PropertyValue => ({
       "@type": "PropertyValue",
       name: spec.label,
       value: spec.value,
     })),
-    offers: {
-      "@type": "Offer",
-      url: `${SITE_URL}/products/${product.slug}`,
-      priceCurrency: "INR",
-      price: "0",
-      priceValidUntil: "2027-12-31",
-      availability: "https://schema.org/InStock",
-      itemCondition: "https://schema.org/NewCondition",
-      seller: { "@id": `${SITE_URL}/#organization` },
-      areaServed: [
-        { "@type": "Country", name: "India" },
-        { "@type": "Country", name: "Worldwide" },
-      ],
-      eligibleRegion: [
-        { "@type": "Country", name: "India" },
-        { "@type": "Country", name: "Worldwide" },
-      ],
-      hasMerchantReturnPolicy: {
-        "@type": "MerchantReturnPolicy",
-        applicableCountry: "IN",
-        returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-        merchantReturnDays: 30,
-        returnMethod: "https://schema.org/ReturnByMail",
-        returnFees: "https://schema.org/FreeReturn",
-      },
-      shippingDetails: {
-        "@type": "OfferShippingDetails",
-        shippingRate: {
-          "@type": "MonetaryAmount",
-          value: "0",
-          currency: "INR",
-        },
-        shippingDestination: [
-          { "@type": "DefinedRegion", addressCountry: "IN" },
-          { "@type": "DefinedRegion", addressCountry: "US" },
-          { "@type": "DefinedRegion", addressCountry: "AE" },
-        ],
-        deliveryTime: {
-          "@type": "ShippingDeliveryTime",
-          handlingTime: {
-            "@type": "QuantitativeValue",
-            minValue: 1,
-            maxValue: 3,
-            unitCode: "DAY",
-          },
-          transitTime: {
-            "@type": "QuantitativeValue",
-            minValue: 3,
-            maxValue: 7,
-            unitCode: "DAY",
-          },
-        },
-      },
-    },
     keywords: [
       product.title,
       `${product.title} manufacturer India`,
@@ -938,64 +800,9 @@ export function buildProductSchema(product: import('./products').Product): Produ
   };
 }
 
-/* ─────────────────────────────────────────────
-   6. Product FAQ builder (per-product)
-   ───────────────────────────────────────────── */
-export function buildProductFaqSchema(product: import('./products').Product): FAQPage {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: `What are ${product.title}?`,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: product.summary,
-        },
-      },
-      {
-        "@type": "Question",
-        name: `What are the key benefits of ${product.title}?`,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: product.benefits
-            .map((b) => `${b.title}: ${b.detail}`)
-            .join(" "),
-        },
-      },
-      {
-        "@type": "Question",
-        name: `How do I apply ${product.title}?`,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: product.howToApply
-            .map((s) => `${s.title}: ${s.detail}`)
-            .join(" "),
-        },
-      },
-      {
-        "@type": "Question",
-        name: `Where can I buy ${product.title} in bulk in India?`,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: `${product.title} are manufactured and supplied B2B by J K Fertilizers, located in Anand, Gujarat, India. We supply fertilizer brands, distributors, and exporters across India and worldwide. Contact us at sales@jkfertilizers.com or call +91 98250 45894.`,
-        },
-      },
-      {
-        "@type": "Question",
-        name: `Does J K Fertilizers offer custom formulation for ${product.title}?`,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: `Yes. J K Fertilizers's in-house FCO approved laboratory can develop custom ${product.title} formulations tailored to your specific crop targets, soil conditions, and brand requirements. Contact sales@jkfertilizers.com to discuss your requirements.`,
-        },
-      },
-    ],
-  };
-}
 
 /* ─────────────────────────────────────────────
-   7. Product HowTo schema builder
+   6. Product HowTo schema builder
    ───────────────────────────────────────────── */
 export function buildProductHowToSchema(product: import('./products').Product): HowTo | null {
   if (!product.howToApply || product.howToApply.length === 0) return null;

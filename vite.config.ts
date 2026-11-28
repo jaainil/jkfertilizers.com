@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin, type ResolvedConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import mdx from '@mdx-js/rollup';
@@ -8,11 +8,31 @@ import remarkMdxFrontmatter from 'remark-mdx-frontmatter';
 import banner from 'vite-plugin-banner';
 import { VitePWA } from 'vite-plugin-pwa';
 import path from 'node:path';
+import { prerenderSite } from './scripts/prerender-site.mjs';
 
 const BUILD_DATE = new Date();
 const ROOT_DIR = process.cwd();
 
-export default defineConfig({
+function staticPages(): Plugin {
+  let config: ResolvedConfig;
+  return {
+    name: 'jkf-static-pages',
+    apply: 'build',
+    configResolved(resolved) {
+      config = resolved;
+    },
+    closeBundle: {
+      order: 'pre',
+      sequential: true,
+      async handler(error) {
+        if (!error && !config.build.ssr) await prerenderSite(config);
+      },
+    },
+  };
+}
+
+export default defineConfig(({ isSsrBuild, isPreview }) => ({
+  appType: isPreview ? 'mpa' : 'spa',
   plugins: [
     mdx({
       remarkPlugins: [remarkFrontmatter, remarkMdxFrontmatter, remarkGfm],
@@ -25,6 +45,8 @@ export default defineConfig({
     }),
 
     tailwindcss(),
+
+    staticPages(),
 
     VitePWA({
       registerType: 'autoUpdate',
@@ -67,11 +89,21 @@ export default defineConfig({
         ],
       },
       workbox: {
+        navigateFallback: null,
         maximumFileSizeToCacheInBytes: 20 * 1024 * 1024, // 20 MiB
         globPatterns: [
-          '**/*.{js,css,html,ico,png,svg,webp,avif,jpg,jpeg,gif,woff2}',
+          '**/*.{js,css,ico,png,svg,webp,avif,jpg,jpeg,gif,woff2}',
         ],
         runtimeCaching: [
+          {
+            urlPattern: ({ request }) => request.mode === 'navigate',
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'page-cache',
+              cacheableResponse: { statuses: [200] },
+              expiration: { maxEntries: 50, maxAgeSeconds: 60 * 60 * 24 * 7 },
+            },
+          },
           {
             urlPattern: /\.(?:png|jpg|jpeg|gif|webp|avif|svg)$/i,
             handler: 'CacheFirst',
@@ -100,7 +132,7 @@ export default defineConfig({
       },
     }),
 
-    banner({
+    !isSsrBuild && banner({
       outDir: 'dist',
       content: `/*
 =================================================
@@ -124,4 +156,4 @@ export default defineConfig({
   server: {
     port: 3000,
   },
-});
+}));

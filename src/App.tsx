@@ -1,10 +1,9 @@
 import { lazy, Suspense, useEffect } from "react";
 import { HelmetProvider } from "react-helmet-async";
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { useLocation, useRoutes } from "react-router-dom";
 import ReactGA from "react-ga4";
 
 import { SiteShell } from "@/components/SiteShell";
-import { SiteLoader } from "@/components/SiteLoader";
 import { RouteProgressBar } from "@/components/RouteProgressBar";
 import { PageTransition } from "@/components/PageTransition";
 import { Toaster } from "@/components/ui/sonner";
@@ -25,9 +24,6 @@ const PrivacyPage = lazy(() => import("@/pages/PrivacyPage").then(({ PrivacyPage
 const ReturnPolicyPage = lazy(() => import("@/pages/ReturnPolicyPage").then(({ ReturnPolicyPage }) => ({ default: ReturnPolicyPage })));
 const NotFoundPage = lazy(() => import("@/pages/NotFoundPage").then(({ NotFoundPage }) => ({ default: NotFoundPage })));
 
-// Initialize GA4
-ReactGA.initialize("G-L1BQM1V3E3");
-
 const AnalyticsTracker = () => {
   const { pathname, search } = useLocation();
 
@@ -39,45 +35,49 @@ const AnalyticsTracker = () => {
   return null;
 };
 
-const AppRoutes = () => (
-  <SiteShell>
-    <RouteProgressBar />
-    <AnalyticsTracker />
-    <PageTransition>
-      <Suspense fallback={<p role="status" className="mx-auto min-h-[50vh] max-w-7xl px-4 py-12 text-muted-foreground">Loading page…</p>}>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/history" element={<HistoryPage />} />
-          <Route path="/products" element={<ProductsPage />} />
-          <Route path="/products/:slug" element={<ProductDetailPage />} />
-          <Route path="/services" element={<ServicesPage />} />
-          <Route path="/services/:slug" element={<ServiceDetailPage />} />
-          <Route path="/blog" element={<BlogPage />} />
-          <Route path="/blog/:slug" element={<BlogPostPage />} />
-          <Route path="/portfolio" element={<PortfolioPage />} />
-          <Route path="/commitment" element={<CommitmentPage />} />
-          <Route path="/privacy" element={<PrivacyPage />} />
-          <Route path="/confidentiality-privacy" element={<PrivacyPage />} />
-          <Route path="/return-policy" element={<ReturnPolicyPage />} />
-          <Route path="/refund-policy" element={<ReturnPolicyPage />} />
-          <Route path="/refund-and-returns-policy" element={<ReturnPolicyPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </Suspense>
-    </PageTransition>
-  </SiteShell>
-);
+const routes = [
+  { path: "/", element: <HomePage /> },
+  { path: "/about", element: <AboutPage /> },
+  { path: "/history", element: <HistoryPage /> },
+  { path: "/products", element: <ProductsPage /> },
+  { path: "/products/:slug", element: <ProductDetailPage /> },
+  { path: "/services", element: <ServicesPage /> },
+  { path: "/services/:slug", element: <ServiceDetailPage /> },
+  { path: "/blog", element: <BlogPage /> },
+  { path: "/blog/:slug", element: <BlogPostPage /> },
+  { path: "/portfolio", element: <PortfolioPage /> },
+  { path: "/commitment", element: <CommitmentPage /> },
+  { path: "/privacy", element: <PrivacyPage /> },
+  { path: "/return-policy", element: <ReturnPolicyPage /> },
+  { path: "/contact", element: <ContactPage /> },
+  { path: "*", element: <NotFoundPage /> },
+];
+
+export const staticPagePaths = routes
+  .map(({ path }) => path)
+  .filter((path) => path.startsWith("/") && !path.includes(":"));
+
+const AppRoutes = () => {
+  const page = useRoutes(routes);
+
+  return (
+    <SiteShell>
+      <RouteProgressBar />
+      <AnalyticsTracker />
+      <PageTransition>
+        <Suspense fallback={<p role="status" className="mx-auto min-h-[50vh] max-w-7xl px-4 py-12 text-muted-foreground">Loading page…</p>}>
+          {page}
+        </Suspense>
+      </PageTransition>
+    </SiteShell>
+  );
+};
 
 export default function App() {
   return (
     <HelmetProvider>
-      <SiteLoader />
-      <BrowserRouter>
-        <AppRoutes />
-        <Toaster position="top-right" />
-      </BrowserRouter>
+      <AppRoutes />
+      <Toaster position="top-right" />
     </HelmetProvider>
   );
 }

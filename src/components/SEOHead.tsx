@@ -15,12 +15,6 @@ interface ArticleMeta {
   tags?: string[];
 }
 
-interface ProductMeta {
-  price?: string;
-  currency?: string;
-  availability?: string;
-}
-
 interface SEOHeadProps {
   title?: string;
   description?: string;
@@ -30,8 +24,8 @@ interface SEOHeadProps {
   keywords?: string;
   schema?: object | object[];
   noindex?: boolean;
+  hasMarkdown?: boolean;
   article?: ArticleMeta;
-  product?: ProductMeta;
 }
 
 export function SEOHead({
@@ -43,8 +37,8 @@ export function SEOHead({
   keywords,
   schema,
   noindex = false,
+  hasMarkdown = true,
   article,
-  product,
 }: SEOHeadProps) {
   // Only append brand suffix when the passed title doesn't already reference JK Fertilizers.
   // This prevents 130-150 char duplicate titles
@@ -55,11 +49,13 @@ export function SEOHead({
     : "J K Fertilizers | Organic Fertilizer Manufacturer | Anand, Gujarat";
 
   const canonicalUrl = canonical ? `${SITE_URL}${canonical}` : SITE_URL;
+  const markdownUrl = !noindex && hasMarkdown && canonical
+    ? `${SITE_URL}${canonical === "/" ? "/index" : canonical}.md`
+    : undefined;
 
-  const ogImageUrl = ogImage.startsWith("http") ? ogImage : `${SITE_URL}${ogImage}`;
-  const ogImageAlt = title
-    ? `${title}, J K Fertilizers, Organic Fertilizer Manufacturer Gujarat India`
-    : "J K Fertilizers, Organic Fertilizer Manufacturer";
+  const image = ogImage.startsWith("/") || /^https?:\/\//i.test(ogImage) ? ogImage : DEFAULT_OG_IMAGE;
+  const ogImageUrl = new URL(image, SITE_URL).href;
+  const ogImageAlt = title || SITE_NAME;
 
   const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 
@@ -83,6 +79,7 @@ export function SEOHead({
         }
       />
       <link rel="canonical" href={canonicalUrl} />
+      {markdownUrl && <link rel="alternate" type="text/markdown" href={markdownUrl} />}
 
       {/* ── Author / Brand ── */}
       <meta name="author" content="J K Fertilizers" />
@@ -126,15 +123,17 @@ export function SEOHead({
       <meta property="og:description" content={description} />
       <meta property="og:url" content={canonicalUrl} />
       <meta property="og:locale" content="en_IN" />
-      <meta property="og:locale:alternate" content="en_US" />
-      <meta property="og:locale:alternate" content="gu_IN" />
 
       {/* ── Open Graph — Image ── */}
       <meta property="og:image" content={ogImageUrl} />
       <meta property="og:image:secure_url" content={ogImageUrl} />
-      <meta property="og:image:type" content={ogImageUrl.endsWith(".webp") ? "image/webp" : "image/webp"} />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
+      {ogImageUrl === DEFAULT_OG_IMAGE && (
+        <>
+          <meta property="og:image:type" content="image/webp" />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+        </>
+      )}
       <meta property="og:image:alt" content={ogImageAlt} />
 
       {/* ── Open Graph — Business ── */}
@@ -160,21 +159,6 @@ export function SEOHead({
           {article.tags?.map((tag) => (
             <meta key={tag} property="article:tag" content={tag} />
           ))}
-        </>
-      )}
-
-      {/* ── Open Graph — Product ── */}
-      {product && (
-        <>
-          {product.price && (
-            <meta property="product:price:amount" content={product.price} />
-          )}
-          {product.currency && (
-            <meta property="product:price:currency" content={product.currency} />
-          )}
-          {product.availability && (
-            <meta property="product:availability" content={product.availability} />
-          )}
         </>
       )}
 
@@ -205,9 +189,7 @@ export function SEOHead({
                     return rest;
                   }),
                 },
-            null,
-            0
-          )}
+          ).replace(/</g, "\\u003c")}
         </script>
       )}
     </Helmet>

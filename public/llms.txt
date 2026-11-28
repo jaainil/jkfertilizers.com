@@ -1,30 +1,30 @@
 # J K Fertilizers
 
-> J K Fertilizers is a B2B manufacturer of organic fertilizers, base granules, and coated granules in Anand, Gujarat, India. Specializing in FCO-approved Organic Manure, PROM, PDM, and Mycorrhiza granules since 2006.
+> J K Fertilizers manufactures organic fertilizers, mineral base granules and coated granules in Vasad, Anand, Gujarat, India. The company has operated since 2006 and offers bulk supply and contract manufacturing.
 
 ## Main Pages
 
 - [Home](https://jkfertilizers.com/): Official website for J K Fertilizers, organic fertilizer manufacturer in Gujarat, India.
 - [About Us](https://jkfertilizers.com/about): Company history, mission, leadership under founder Akash Dadhania, and manufacturing standards in Vasad, Gujarat.
-- [Company History](https://jkfertilizers.com/history): Milestones and timeline from 2006 founding to modern 700 MT/day processing facilities in Vasad, Gujarat.
-- [Products Catalog](https://jkfertilizers.com/products): Complete range of FCO-approved organic fertilizers, base granules, and customized coated granules.
+- [Company history](https://jkfertilizers.com/history): Manufacturing milestones and plant expansion since 2006.
+- [Product catalog](https://jkfertilizers.com/products): Organic manure, biofertilizers, mineral carriers and coated granules.
 - [Services](https://jkfertilizers.com/services): B2B manufacturing, granule technology, infrastructure leasing, custom packaging, and job work solutions.
-- [Portfolio](https://jkfertilizers.com/portfolio): Proven track record of agricultural products and 150+ client partnerships.
+- [Portfolio](https://jkfertilizers.com/portfolio): Products, applications and manufacturing capabilities.
 - [Commitment](https://jkfertilizers.com/commitment): Dedication to sustainability, environmental stewardship, and farmer prosperity.
 - [Blog & Insights](https://jkfertilizers.com/blog): Industry analysis, B2B procurement advice, and agricultural science insights.
 - [Contact](https://jkfertilizers.com/contact): Direct contact details, plant address in Vasad, Anand, and inquiry form for bulk orders.
-- [Pricing & Commercials](https://jkfertilizers.com/pricing.md): B2B pricing model, volume tiers, MOQ, payment terms, and delivery info.
+- [Bulk ordering and quotes](https://jkfertilizers.com/pricing.md): Order quantities, packaging options and what to include in a quote request. Pricing is quotation-based.
 
-## Organic Fertilizer & Base Granule Products
+## Products and specifications
 
-- [PROM (Phosphate Rich Organic Manure)](https://jkfertilizers.com/products/prom): FCO-approved bio-phosphate (min. 10.4% P2O5, min. 7.9% Organic Carbon) replacing chemical DAP and SSP via organic-acid phosphorus solubilization.
-- [PDM (Potash Derived from Molasses)](https://jkfertilizers.com/products/pdm): FCO-approved chloride-safe bio-potassium (min. 14.5% K2O, min. 16.0% Organic Carbon) from sugarcane spent wash to elevate fruit brix and prevent MOP chloride burn.
-- [Organic Manure](https://jkfertilizers.com/products/organic-manure): FCO-certified thermophilic organic compost (min. 16.0% Organic Carbon, C:N < 20:1) to restore soil humus and Cation Exchange Capacity (CEC).
-- [Mycorrhiza Biofertilizer](https://jkfertilizers.com/products/mycorrhiza-granules-biofertilizers): FCO-certified VAM endo-mycorrhizae (min. 100 IP/gm Glomus spp.) expanding root absorptive surface area by up to 700%.
-- [Diatomite Silicon](https://jkfertilizers.com/products/diatomite-silicon): FCO-certified biogenic amorphous silica (SiO2·nH2O) releasing soluble orthosilicic acid (H4SiO4) for plant cell wall armor and lodging resistance.
-- [Plant Available Silica](https://jkfertilizers.com/products/plant-available-silica): High-solubility monosilicic acid (H4SiO4) base granules for anti-lodging and thermal transpiration defense.
-- [Coated Base Granules Bio NPK](https://jkfertilizers.com/products/coated-base-granules-bio-npk): Mineral core coated with active Azotobacter, PSB, and KMB bacterial consortium (>10^7 CFU/g).
-- [Coated Base Granules Mycorrhiza](https://jkfertilizers.com/products/coated-base-granules-mycorrhiza): Mineral carrier encapsulated with viable endo-mycorrhizal spores (min. 60–100 IP/gm).
+- [PROM](https://jkfertilizers.com/products/prom): Phosphate Rich Organic Manure. See phosphorus and organic carbon specifications and application guidance.
+- [PDM](https://jkfertilizers.com/products/pdm): Potash Derived from Molasses. See potassium specifications and application guidance.
+- [Organic Manure](https://jkfertilizers.com/products/organic-manure): Composted organic manure. See the organic carbon and carbon-to-nitrogen specifications.
+- [Mycorrhiza Biofertilizer](https://jkfertilizers.com/products/mycorrhiza-granules-biofertilizers): Granular mycorrhizal biofertilizer. See formulation and application guidance.
+- [Diatomite Silicon](https://jkfertilizers.com/products/diatomite-silicon): Diatomite-based silicon granules.
+- [Plant Available Silica](https://jkfertilizers.com/products/plant-available-silica): Silicon fertilizer granules.
+- [Coated Base Granules Bio NPK](https://jkfertilizers.com/products/coated-base-granules-bio-npk): Mineral carrier with a microbial coating.
+- [Coated Base Granules Mycorrhiza](https://jkfertilizers.com/products/coated-base-granules-mycorrhiza): Mineral carrier with a mycorrhizal coating.
 - [Humic Based Granules](https://jkfertilizers.com/products/humic-based-granules): Potassium Humate and Fulvate granules with high carboxyl/phenolic density for micronutrient chelation and root branching.
 - [Organic Carbon Base Granules](https://jkfertilizers.com/products/organic-carbon-base-granules): High bio-carbon carrier (min. 18.0% SOC) feeding rhizosphere microflora and absorbing liquid bio-coatings.
 - [Pancharatna Base Granules](https://jkfertilizers.com/products/pancharatna-base-granules): 5-in-1 multi-mineral granule co-granulating Calcium, Magnesium, Sulfur, Silicon, and Organic Carbon.
@@ -37,7 +37,7 @@
 ## Manufacturing Services
 
 - [Granule Technology](https://jkfertilizers.com/services/granule-technology): High-precision granulation engineering, rotary drum granulators, and uniform particle sizing.
-- [Infrastructure Leasing](https://jkfertilizers.com/services/infrastructure-leasing): ISO-certified manufacturing capacity leasing for expanding agri-input brands.
+- [Infrastructure Leasing](https://jkfertilizers.com/services/infrastructure-leasing): Production capacity and facility leasing for agri-input companies.
 - [Custom Packaging Solutions](https://jkfertilizers.com/services/custom-packaging-solutions): Complete private label packaging, automated bagging, and moisture-proof packing.
 - [Job Work Services](https://jkfertilizers.com/services/job-work-services): Contract fertilizer manufacturing with strict quality assurance and high throughput.
 - [Warehouse & Storage](https://jkfertilizers.com/services/warehouse-storage): Large-capacity covered storage, inventory management, and pan-India dispatch logistics.
@@ -60,6 +60,4 @@
 - **Headquarters:** NH. 48, Opp. IOC Petrol Pump, B/H Adas Bus Stop, Vasad, Dist: Anand, Gujarat - 388305 INDIA
 - **Phone:** [+91 98250 45894](tel:+919825045894)
 - **Email:** [sales@jkfertilizers.com](mailto:sales@jkfertilizers.com) / [info@jkfertilizers.com](mailto:info@jkfertilizers.com)
-- **Compliance:** 100% FCO (Fertilizer Control Order) Certified
 - **Daily Capacity:** Up to 700 MT/day
-- **Export Markets:** Worldwide

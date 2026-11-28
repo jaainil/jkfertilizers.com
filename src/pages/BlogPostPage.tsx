@@ -1,9 +1,10 @@
 import { useMemo } from "react";
-import { useParams, Link, Navigate } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { MDXProvider } from "@mdx-js/react";
 import { ArrowLeft, Calendar, Tag, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SEOHead } from "@/components/SEOHead";
+import { NotFoundPage } from "@/pages/NotFoundPage";
 import { getBlogBySlug, getAllBlogs, getBlogImage } from "@/lib/content";
 import { organizationSchema, buildBlogPostingSchema } from "@/data/seoSchemas";
 
@@ -116,7 +117,7 @@ export const BlogPostPage = () => {
     [slug]
   );
 
-  if (!post) return <Navigate to="/blog" replace />;
+  if (!post) return <NotFoundPage />;
 
   const { Component, title, excerpt, topic, dateDisplay, author, img, date, tags } = post;
 

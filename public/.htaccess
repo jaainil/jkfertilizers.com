@@ -1,6 +1,8 @@
 # .htaccess for J K Fertilizers
 # SEO and performance optimizations
 
+ErrorDocument 404 /404.html
+
 # Enable compression
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/x-javascript application/json
@@ -43,6 +45,13 @@
   RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
   RewriteRule ^(.*)$ https://%1/$1 [L,R=301]
 
+  RewriteRule ^confidentiality-privacy/?$ /privacy [R=301,L]
+  RewriteRule ^(refund-policy|refund-and-returns-policy)/?$ /return-policy [R=301,L]
+
+  # Use the same extensionless canonical URLs as Vercel.
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+
   # Markdown Content Negotiation for AI Agents (Accept: text/markdown)
   RewriteCond %{HTTP:Accept} text/markdown [NC]
   RewriteCond %{REQUEST_URI} ^/?$
@@ -56,10 +65,9 @@
   RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}/index.md -f
   RewriteRule ^(.*)$ $1/index.md [L]
 
-  # SPA Client-Side Routing Fallback
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /index.html [L]
+  # Serve generated pages only. Unknown paths keep their HTTP 404.
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+)$ $1.html [L]
 </IfModule>
 
 # Security, Discovery and Content Negotiation headers
@@ -72,6 +80,11 @@
   # Link Response Headers for Agent Discovery (RFC 8288 / RFC 9727 Section 3 / Auth.md / Agent Skills Discovery / MCP SEP-1649 / A2A Protocol)
   <FilesMatch "^(index\.html)?$">
     Header set Link '</llms.txt>; rel="describedby"; type="text/markdown", </pricing.md>; rel="describedby"; type="text/markdown", </auth.md>; rel="describedby"; type="text/markdown", </sitemap.xml>; rel="service-desc"; type="application/xml", </.well-known/api-catalog>; rel="api-catalog", </.well-known/agent-skills/index.json>; rel="service-desc"; type="application/json", </.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json", </.well-known/agent-card.json>; rel="service-desc"; type="application/json"'
+  </FilesMatch>
+
+  # Both representations must vary, including ordinary HTML responses.
+  <FilesMatch "\.html$">
+    Header merge Vary "Accept"
   </FilesMatch>
 
   # Markdown for Agents Content-Type & Vary

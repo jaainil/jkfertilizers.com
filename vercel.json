@@ -1,4 +1,11 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/confidentiality-privacy", "destination": "/privacy", "permanent": true },
+    { "source": "/refund-policy", "destination": "/return-policy", "permanent": true },
+    { "source": "/refund-and-returns-policy", "destination": "/return-policy", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/",
@@ -6,6 +13,10 @@
         {
           "key": "Link",
           "value": "</llms.txt>; rel=\"describedby\"; type=\"text/markdown\", </pricing.md>; rel=\"describedby\"; type=\"text/markdown\", </auth.md>; rel=\"describedby\"; type=\"text/markdown\", </sitemap.xml>; rel=\"service-desc\"; type=\"application/xml\", </.well-known/api-catalog>; rel=\"api-catalog\", </.well-known/agent-skills/index.json>; rel=\"service-desc\"; type=\"application/json\", </.well-known/mcp/server-card.json>; rel=\"service-desc\"; type=\"application/json\", </.well-known/agent-card.json>; rel=\"service-desc\"; type=\"application/json\""
+        },
+        {
+          "key": "Vary",
+          "value": "Accept"
         },
         {
           "key": "X-Content-Type-Options",
@@ -126,6 +137,15 @@
       ]
     },
     {
+      "source": "/:path((?!.*\\..*).+)",
+      "headers": [
+        {
+          "key": "Vary",
+          "value": "Accept"
+        }
+      ]
+    },
+    {
       "source": "/(.*)\\.md",
       "headers": [
         {
@@ -203,7 +223,7 @@
       "destination": "/index.md"
     },
     {
-      "source": "/:path((?!.*\\..*).*)",
+      "source": "/:path((?:about|history|contact|commitment|portfolio|products(?:/[^/.]+)?|services(?:/[^/.]+)?|blog(?:/[^/.]+)?))",
       "has": [
         {
           "type": "header",

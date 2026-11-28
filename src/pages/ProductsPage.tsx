@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useSyncExternalStore } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Search, X, Sparkles } from "lucide-react";
 import Fuse from "fuse.js";
@@ -50,9 +50,15 @@ const fuseInstance = new Fuse(products, {
   ],
 });
 
+// The static catalog represents /products. Apply URL filters after hydration.
+const subscribeToHydration = () => () => {};
+const isClient = () => true;
+const isServer = () => false;
+
 export const ProductsPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const query = searchParams.get("q") || "";
+  const hydrated = useSyncExternalStore(subscribeToHydration, isClient, isServer);
+  const query = hydrated ? searchParams.get("q") || "" : "";
   const [selectedCategory, setSelectedCategory] = useState("All");
 
   const introReveal = useScrollReveal();
@@ -110,9 +116,9 @@ export const ProductsPage = () => {
   return (
   <>
     <SEOHead
-      title={query ? `Search: ${query} | Products | J K Fertilizers` : "Organic Fertilizers & Granules Catalog | J K Fertilizers"}
+      title="Organic Fertilizers & Granules Catalog"
       description="Browse J K Fertilizers' catalog: Organic Manure, PDM, PROM, Mycorrhiza Granules, and custom base granules. FCO approved bulk supply from Gujarat."
-      canonical={query ? `/products?q=${encodeURIComponent(query)}` : "/products"}
+      canonical="/products"
       ogImage="/images/about-4.webp"
       keywords="organic fertilizer products gujarat, organic manure, PDM fertilizer, PROM fertilizer, mycorrhiza granules, base granules, coated granules, J K Fertilizers products, FCO approved fertilizer"
       schema={[organizationSchema, productsPageSchema, productsItemListSchema]}

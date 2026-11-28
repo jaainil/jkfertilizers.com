@@ -31,7 +31,7 @@
 | Icons | `lucide-react` |
 | Carousel | `embla-carousel-react` + `embla-carousel-autoplay` |
 | PWA | `vite-plugin-pwa` |
-| Sitemap | `vite-plugin-sitemap` (auto-generates from routes + slugs) |
+| Sitemap | Emitted from canonical React prerenders during the Vite build |
 | RSS | Custom script `scripts/generate-rss.mjs` |
 | Package manager | Bun (has `bun.lock`) - use `bun install`, `bun run dev` etc. |
 | Port | Dev server runs on **port 3000** |
@@ -42,12 +42,13 @@
 
 ```bash
 bun run dev             # Start dev server (localhost:3000)
-bun run build           # vite build + sitemap + rss + markdown + skills + prerender
+bun run build           # Build static route HTML, sitemap, Markdown mirrors, RSS and skills
 bun run preview         # Preview production build
 bun run rss             # Regenerate RSS feed only
-bun run sitemap         # Regenerate sitemap.xml
 bun run optimize-images # ImageMagick image resizing & compression pipeline
 ```
+
+Vite prerenders the production React routes, writes `dist/sitemap.xml` from their canonicals, and generates `dist/404.html`. Route HTML and JSON-LD share the same components as the browser app. Vercel serves the extensionless routes, and the service worker retrieves HTML from the network before falling back to cached pages.
 
 ---
 
@@ -120,12 +121,10 @@ jkfertilizers.com/
 │
 ├── scripts/
 │   ├── optimize-images.sh     # Batch ImageMagick image compressor
-│   ├── generate-robots.mjs
-│   ├── generate-sitemap.mjs
 │   ├── generate-rss.mjs
 │   ├── generate-markdown.mjs
 │   ├── generate-skills-index.mjs
-│   └── prerender.mjs
+│   └── prerender-site.mjs      # Build-time React renderer and sitemap publisher
 │
 ├── vite.config.ts
 ├── tsconfig.json              # Path alias: @/ → src/
@@ -152,9 +151,11 @@ All routes in `src/App.tsx`:
 | `/portfolio` | `PortfolioPage` |
 | `/commitment` | `CommitmentPage` |
 | `/contact` | `ContactPage` |
-| `*` | `HomePage` (fallback) |
+| `/privacy` | `PrivacyPage` |
+| `/return-policy` | `ReturnPolicyPage` |
+| `*` | `NotFoundPage` |
 
-Scroll-to-top + GA4 pageview fired on every route change via `AnalyticsAndScrollTracker`.
+`PageTransition` scrolls on route changes. `AnalyticsTracker` records GA4 pageviews.
 
 ---
 
@@ -256,7 +257,7 @@ const myReveal = useScrollReveal();
 - Use `eager={true}` with `fetchPriority="high"` on the Homepage hero LCP image
 
 ### `SEOHead`
-- Props: `title`, `description`, `canonical`, `ogImage`, `keywords`, `schema[]`, `product`
+- Props: `title`, `description`, `canonical`, `ogImage`, `keywords`, `schema`, `noindex`, `hasMarkdown`, `article`, `ogType`
 - Always include `organizationSchema` in every page's `schema` array
 
 ---

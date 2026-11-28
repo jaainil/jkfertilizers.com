@@ -1042,13 +1042,11 @@ const HomePage = () => {
     <>
       <SEOHead
         title="Organic Fertilizer Manufacturer Gujarat | J K Fertilizers"
-        description="J K Fertilizers is a leading FCO approved organic fertilizer manufacturer in Anand, Gujarat. Specializing in Organic Manure, PDM, PROM, Mycorrhiza & coated granules."
+        description="J K Fertilizers manufactures organic manure, PROM, PDM and custom granules in Vasad, Anand, Gujarat. Browse products and contract manufacturing services."
         canonical="/"
         ogImage="/images/hero.webp"
         keywords="organic fertilizer manufacturer india, J K Fertilizers, organic manure manufacturer gujarat, prom fertilizer, pdm fertilizer, mycorrhiza granules, fertilizer manufacturer anand gujarat"
         schema={[organizationSchema, websiteSchema, homeFaqSchema]}
-        article={null}
-        product={null}
       />
       <HomeHero />
       <HomeStatsBar />

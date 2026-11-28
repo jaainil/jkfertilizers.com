@@ -1,8 +1,9 @@
-import { useParams, Link, Navigate } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { MDXProvider } from "@mdx-js/react";
 import { ArrowLeft, ArrowRight, X, ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SEOHead } from "@/components/SEOHead";
+import { NotFoundPage } from "@/pages/NotFoundPage";
 import { getServiceBySlug, getAllServices, getServiceGallery } from "@/lib/content";
 import { organizationSchema, buildServiceSchema } from "@/data/seoSchemas";
 import { useState } from "react";
@@ -213,7 +214,7 @@ export const ServiceDetailPage = () => {
   const service = getServiceBySlug(slug);
   const pageReveal = useScrollReveal();
 
-  if (!service) return <Navigate to="/services" replace />;
+  if (!service) return <NotFoundPage />;
 
   const { Component, title, concept, description, image, imageSrc, seoTitle, seoDescription } = service;
   const finalImage = image || imageSrc;

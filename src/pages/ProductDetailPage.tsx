@@ -7,7 +7,7 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import { getProductBySlug, getRelatedProducts, getProductGallery, getProductCoverImage } from "@/data/products";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { SEOHead } from "@/components/SEOHead";
-import { organizationSchema, buildProductSchema, buildProductFaqSchema, buildProductHowToSchema, breadcrumbSchema } from "@/data/seoSchemas";
+import { organizationSchema, buildProductSchema, buildProductHowToSchema, breadcrumbSchema } from "@/data/seoSchemas";
 
 const company = {
   phoneDisplay: "9825045894",
@@ -81,6 +81,9 @@ const ProductHero = ({
               </a>
             </Button>
           </div>
+          <p className="type-body-sm text-white/75">
+            Share your quantity, delivery location and preferred packaging for a bulk quote.
+          </p>
         </div>
 
         {/* Right: Interactive Gallery Slider */}
@@ -568,20 +571,15 @@ export const ProductDetailPage = () => {
   return (
     <>
       <SEOHead
-        title={`${product.title} | Fertilizer Granules | J K Fertilizers Gujarat`}
-        description={`Buy ${product.title} in bulk from J K Fertilizers, FCO-approved ${product.category} fertilizer manufacturer in Anand, Gujarat. ${product.summary}`}
+        title={product.title}
+        description={`View ${product.title} specifications, application guidance and bulk quote options from J K Fertilizers in Anand, Gujarat.`}
         canonical={`/products/${product.slug}`}
         ogImage={product.imageUrl}
         ogType="product"
         keywords={`${product.title}, ${product.title} manufacturer india, ${product.title} gujarat, ${product.category} fertilizer granules manufacturer, organic fertilizer manufacturer india, b2b fertilizer manufacturer gujarat, buy ${product.title} bulk, J K Fertilizers`}
-        product={{
-          availability: "in stock",
-          currency: "INR",
-        }}
         schema={[
           organizationSchema,
           buildProductSchema(product),
-          buildProductFaqSchema(product),
           buildProductHowToSchema(product),
           breadcrumbSchema([
             { name: "Home", path: "/" },
