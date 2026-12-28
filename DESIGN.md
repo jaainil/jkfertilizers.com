@@ -135,7 +135,7 @@ The logo's two greens and a turmeric yellow at full strength, resting on a white
 - **Deep Cloth** (`cloth-deep`): the bulk-buyer panel, the footer, the dish picker in the home hero, and the hover state of the default button.
 
 ### Secondary
-- **Leaf Green** (`leaf`): the logo's bright green, always under ink text. It fills the navigation band, the mobile menu's top bar, the home grower panel, testimonials, the mission section, how-to-apply sections and the strip under page heroes. It also colours some of the dots on Cloth Green, the hover underline on product and article titles, and the browser theme.
+- **Leaf Green** (`leaf`): the logo's bright green, always under ink text. It fills the home grower panel, testimonials, the mission section, how-to-apply sections and the strip under page heroes. It also colours some of the dots on Cloth Green, the hover underline on product and article titles, and the 3px line under the header.
 - **Deep Leaf** (`leaf-deep`): leaf made dark enough to read on white (5.9:1), cool white (5.4:1) and pale leaf (4.9:1). Used for links, category names, icons, years and selected filters on light grounds. It is a text colour, not a field.
 
 ### Tertiary
@@ -248,9 +248,9 @@ White boxes with 8px corners and a 1px Field Line outline, 48px tall, 1rem text.
 White, 8px corners, no border, no shadow, 24px padding on phones and 36px above. Used for the inquiry form on cloth and the specification list on cool white.
 
 ### Navigation
-- **Desktop:** a sticky leaf band with ink text: the logo in a 48px white circle, the company name in Baloo 800, semibold links and a Cloth Green call button. Hover and the current page get a 2px Cloth Green underline, 8px below the text.
+- **Desktop:** a sticky white bar with ink text and a 3px leaf line underneath: the logo in its own colours, the company name in Baloo 800, semibold links and a Cloth Green call button. Hover and the current page get a 2px Cloth Green underline, 8px below the text.
 - **Menus:** white, square-cornered panels that fade in over 150ms on hover or keyboard focus. The Products menu spans the full width, lists every product beside its dish, and ends in a Cloth Green dot border.
-- **Mobile:** a full-screen Cloth Green sheet under a leaf top bar, opening as a circle from the menu button (500ms). Rows are 56px tall in Baloo 1.5rem, with a call button and a quote button fixed at the bottom.
+- **Mobile:** a full-screen Cloth Green sheet under the same white bar, opening as a circle from the menu button (500ms). Rows are 56px tall in Baloo 1.5rem, with a call button and a quote button fixed at the bottom.
 - **Page loading:** a 6px Deep Cloth strip at the top of the window with a moving haldi bar, shown only when the next page takes longer than 200ms.
 - **Footer:** Deep Cloth with a haldi dot border on top; the logo sits in a white disc inside three rings of dots, beside the company name, with the main phone number large in haldi. Links are grouped by product category, services, policies and company; under 640px each group folds behind its title. Links are 44px tall (36px from 1024px up), and turn haldi and underline on hover.
 
@@ -280,8 +280,9 @@ A haldi field with a Cloth Green dot border, a section heading and lead on the l
 - **Do** show products as round dishes of their real granules, with an actual photograph for each product.
 - **Do** put facts and specifications in ruled rows, with the value or reason beside the name.
 - **Do** keep reading text at 1rem or larger and controls at least 44px tall.
-- **Do** switch off the dish roll, dish turn, dot re-tying and mobile menu reveal when the visitor prefers reduced motion.
-- **Do** keep the logo unchanged, on its white circle when it sits on a dyed field.
+- **Do** switch off the dish roll, dish turn, dot re-tying and mobile menu reveal and header logo roll when the visitor prefers reduced motion.
+- **Do** keep the logo in its own colours, always on white. The whole header is white, so it needs no circle there.
+- **Do** keep page changes instant. The only page-change motion is in the header logo: granules tumble around it for one second while it shrinks and grows back.
 
 ### Don't:
 - **Don't** return to cream grounds and grids of rounded, bordered or shadowed cards.

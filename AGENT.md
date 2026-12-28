@@ -100,6 +100,7 @@ jkfertilizers.com/
 │   │   ├── InquiryForm.tsx    # B2B inquiry form (Formspree)
 │   │   ├── ProductCard.tsx    # Card for /products listing with lazy & async decoding
 │   │   ├── InsightCard.tsx    # Blog post card
+│   │   ├── HeaderLogo.tsx     # Logo and its page-change animation
 │   │   ├── PageLoadingBar.tsx # Shown while the next page downloads
 │   │   ├── PageHero.tsx       # Reusable inner-page hero
 │   │   ├── Photo.tsx          # <img> with srcset; pass `sizes` = the width it is shown at

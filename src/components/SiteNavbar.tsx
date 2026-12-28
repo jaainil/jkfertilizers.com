@@ -5,6 +5,7 @@ import { ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Dish } from "@/components/Dish";
+import { HeaderLogo } from "@/components/HeaderLogo";
 import { company } from "@/data/siteData";
 import { products, type Product } from "@/data/products";
 
@@ -204,9 +205,7 @@ const DropdownSubmenu = ({ item }: { item: NavItem }) => (
 
 const Brand = ({ onClick }: { onClick?: () => void }) => (
   <Link to="/" onClick={onClick} className="flex shrink-0 items-center gap-3" data-testid={onClick ? undefined : "site-logo-link"}>
-    <span className="grid size-12 place-items-center rounded-full bg-white">
-      <img src="/logo.webp" alt="" width="32" height="32" className="size-8 object-contain" decoding="async" />
-    </span>
+    <HeaderLogo />
     <span className="font-heading text-[1.625rem] font-extrabold leading-none tracking-tight">{company.name}</span>
   </Link>
 );
@@ -232,7 +231,7 @@ const MobileNavDrawer = ({ mobileOpen, onMobileToggle }: MobileNavDrawerProps) =
       aria-hidden={!mobileOpen}
       inert={!mobileOpen}
     >
-      <div className="flex shrink-0 items-center justify-between bg-leaf px-5 py-3 text-ink on-light">
+      <div className="flex shrink-0 items-center justify-between border-b-3 border-leaf bg-white px-5 py-3 text-ink on-light">
         <Brand onClick={onMobileToggle} />
         <button type="button" onClick={onMobileToggle} className="grid size-12 place-items-center rounded-full" aria-label="Close menu">
           <X className="size-7" />
@@ -332,7 +331,7 @@ export const SiteNavbar = ({ onMobileToggle, mobileOpen }: { onMobileToggle: () 
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-leaf text-ink">
+      <header className="sticky top-0 z-40 border-b-3 border-leaf bg-white text-ink">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
           <Brand />
           <nav aria-label="Main" className="hidden items-center lg:flex" data-testid="desktop-navigation">
