@@ -5,12 +5,22 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
+export interface QuoteRequest {
+  product: string;
+  tonnes?: string;
+}
+
 interface InquiryFormProps {
   title?: string;
   description?: string;
   className?: string;
   submitLabel?: string;
   formId?: string;
+  /** Keeps field ids unique when a page shows this form twice. */
+  idPrefix?: string;
+  /** Fills in the message. Without it, ?product= and ?tonnes= in the address are used. */
+  request?: QuoteRequest;
+  onSent?: (sent: boolean) => void;
 }
 
 const FIELD_LABELS: Record<string, string> = {
@@ -30,6 +40,9 @@ export const InquiryForm = ({
   className = "",
   submitLabel = "Send inquiry",
   formId = "mjybrvgp",
+  idPrefix = "",
+  request,
+  onSent,
 }: InquiryFormProps) => {
   const [submitting, setSubmitting] = useState(false);
   const [succeeded, setSucceeded] = useState(false);
@@ -49,16 +62,19 @@ export const InquiryForm = ({
     wasSent.current = succeeded;
   }, [succeeded]);
 
-  // The homepage quote form hands over ?product= and ?tonnes=.
+  const filledIn = useRef("");
+  const requestProduct = request?.product;
+  const requestTonnes = request?.tonnes;
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const product = params.get("product");
-    const tonnes = params.get("tonnes");
+    const product = requestProduct ?? params.get("product");
+    const tonnes = requestProduct ? requestTonnes : params.get("tonnes");
     const message = messageRef.current;
-    if (product && message && !message.value) {
-      message.value = `Product: ${product}\n${tonnes ? `Quantity: ${tonnes} tonnes\n` : ""}Delivery location: `;
+    // Never overwrite what the visitor wrote, only our own earlier text.
+    if (product && message && (!message.value || message.value === filledIn.current)) {
+      filledIn.current = message.value = `Product: ${product}\n${tonnes ? `Quantity: ${tonnes} tonnes\n` : ""}Delivery location: `;
     }
-  }, []);
+  }, [requestProduct, requestTonnes]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -96,6 +112,7 @@ export const InquiryForm = ({
 
       if (response.ok) {
         setSucceeded(true);
+        onSent?.(true);
       } else {
         const fields = (result?.errors ?? []).map((err: { field?: string }) => err.field && (FIELD_LABELS[err.field] ?? err.field)).filter(Boolean);
         setErrorMessage(
@@ -123,6 +140,7 @@ export const InquiryForm = ({
         <Button
           onClick={() => {
             setSucceeded(false);
+            onSent?.(false);
             setErrorMessage("");
           }}
           className="cursor-pointer"
@@ -150,10 +168,10 @@ export const InquiryForm = ({
 
       <div className="mt-5 grid gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-4">
         <div className="space-y-1.5">
-          <label className="text-base font-semibold" htmlFor="name">Name</label>
+          <label className="text-base font-semibold" htmlFor={`${idPrefix}name`}>Name</label>
           <Input
             ref={nameRef}
-            id="name"
+            id={`${idPrefix}name`}
             name="name"
             autoComplete="name"
             maxLength={100}
@@ -163,9 +181,9 @@ export const InquiryForm = ({
           />
         </div>
         <div className="space-y-1.5">
-          <label className="text-base font-semibold" htmlFor="company">Company <span className="font-normal text-muted-foreground">(optional)</span></label>
+          <label className="text-base font-semibold" htmlFor={`${idPrefix}company`}>Company <span className="font-normal text-muted-foreground">(optional)</span></label>
           <Input
-            id="company"
+            id={`${idPrefix}company`}
             name="company"
             autoComplete="organization"
             maxLength={150}
@@ -174,9 +192,9 @@ export const InquiryForm = ({
           />
         </div>
         <div className="space-y-1.5">
-          <label className="text-base font-semibold" htmlFor="email">Email</label>
+          <label className="text-base font-semibold" htmlFor={`${idPrefix}email`}>Email</label>
           <Input
-            id="email"
+            id={`${idPrefix}email`}
             name="email"
             type="email"
             autoComplete="email"
@@ -187,9 +205,9 @@ export const InquiryForm = ({
           />
         </div>
         <div className="space-y-1.5">
-          <label className="text-base font-semibold" htmlFor="phone">Phone</label>
+          <label className="text-base font-semibold" htmlFor={`${idPrefix}phone`}>Phone</label>
           <Input
-            id="phone"
+            id={`${idPrefix}phone`}
             name="phone"
             type="tel"
             inputMode="tel"
@@ -204,9 +222,9 @@ export const InquiryForm = ({
       </div>
 
       <div className="mt-3 space-y-1.5 sm:mt-4">
-        <label className="text-base font-semibold" htmlFor="interest">Inquiry type</label>
+        <label className="text-base font-semibold" htmlFor={`${idPrefix}interest`}>Inquiry type</label>
         <select
-          id="interest"
+          id={`${idPrefix}interest`}
           name="interest"
           defaultValue="Product quote or bulk order"
           className="h-12 w-full rounded-lg border border-input bg-white px-3 text-base"
@@ -223,10 +241,10 @@ export const InquiryForm = ({
       </div>
 
       <div className="mt-3 space-y-1.5 sm:mt-4">
-        <label className="text-base font-semibold" htmlFor="message">What do you need?</label>
+        <label className="text-base font-semibold" htmlFor={`${idPrefix}message`}>What do you need?</label>
         <Textarea
           ref={messageRef}
-          id="message"
+          id={`${idPrefix}message`}
           name="message"
           maxLength={5000}
           placeholder="For example: PROM, 20 tonnes, delivered to Rajkot"
@@ -246,7 +264,7 @@ export const InquiryForm = ({
           name="consent"
           checked={consent}
           aria-invalid={errorMessage !== "" && !consent}
-          aria-describedby={errorMessage && !consent ? "inquiry-error" : undefined}
+          aria-describedby={errorMessage && !consent ? `${idPrefix}inquiry-error` : undefined}
           onChange={(e) => {
             setConsent(e.target.checked);
             if (e.target.checked) setErrorMessage("");
@@ -260,7 +278,7 @@ export const InquiryForm = ({
       </label>
 
       {errorMessage && (
-        <div id="inquiry-error" role="alert" className="mt-3 flex items-center gap-2 rounded-lg border border-destructive/40 bg-destructive/10 p-3.5 text-base font-medium text-destructive">
+        <div id={`${idPrefix}inquiry-error`} role="alert" className="mt-3 flex items-center gap-2 rounded-lg border border-destructive/40 bg-destructive/10 p-3.5 text-base font-medium text-destructive">
           <AlertCircle className="h-4 w-4 shrink-0" />
           <span>{errorMessage}</span>
         </div>

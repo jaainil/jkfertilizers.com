@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Plus } from "lucide-react";
 import { wrap } from "@/components/blocks";
 import { products } from "@/data/products";
-import { company, navigation } from "@/data/siteData";
+import { brochure, company, navigation } from "@/data/siteData";
 
 const services = [
   { label: "Coating", path: "/services/granule-technology" },
@@ -147,6 +147,7 @@ export const SiteFooter = () => (
             {[...navigation, { label: "Commitment", path: "/commitment" }].map((item) => (
               <li key={item.path}><Link to={item.path} className={link} data-testid={`footer-link-${item.label.toLowerCase()}`}>{item.label}</Link></li>
             ))}
+            <li><a href={brochure.path} download={brochure.fileName} className={link}>Brochure (PDF)</a></li>
           </LinkGroup>
         </nav>
       </div>

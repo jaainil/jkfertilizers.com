@@ -11,6 +11,12 @@ export const company = {
   founderTitle: "Founder & Director",
 };
 
+export const brochure = {
+  path: "/jk-fertilizers-brochure.pdf",
+  fileName: "JK Fertilizers Brochure.pdf",
+  size: "PDF, 4 MB",
+};
+
 export const navigation = [
   { label: "Home", path: "/", tKey: "nav.home" },
   { label: "About us", path: "/about", tKey: "nav.about" },

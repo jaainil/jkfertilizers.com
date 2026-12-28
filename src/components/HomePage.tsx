@@ -1,10 +1,12 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { ArrowRight, ChevronLeft, ChevronRight, Phone } from "lucide-react";
 import { products, getProductBySlug, type Product } from "@/data/products";
 import { BandhaniField } from "@/components/BandhaniField";
 import { Dish, preloadDish } from "@/components/Dish";
-import { InquiryForm } from "@/components/InquiryForm";
+import { BrochureLink } from "@/components/BrochureLink";
+import { InquiryForm, type QuoteRequest } from "@/components/InquiryForm";
+import { QuoteDialog } from "@/components/QuoteDialog";
 import { Photo } from "@/components/Photo";
 import { InsightCard } from "@/components/InsightCard";
 import { ServiceRows } from "@/components/ServiceRows";
@@ -100,6 +102,7 @@ const HomeHero = () => {
               <a href={`tel:${company.phoneRaw}`}><Phone aria-hidden="true" /> Call us</a>
             </Button>
           </div>
+          <BrochureLink className="mt-3" />
         </div>
 
         <div className="relative mx-auto aspect-square w-full max-w-[26rem] sm:max-w-[34rem] lg:max-w-none lg:self-center">
@@ -160,7 +163,8 @@ const HomeHero = () => {
 
 /** Two doors: a tonnage request for buyers, products with doses for growers. */
 const HomeRoutes = () => {
-  const navigate = useNavigate();
+  const [request, setRequest] = useState<QuoteRequest>();
+  const [open, setOpen] = useState(false);
   const growerProducts = ["organic-manure", "prom", "pdm", "mycorrhiza-granules-biofertilizers"]
     .map(getProductBySlug)
     .filter((p): p is Product => Boolean(p));
@@ -168,8 +172,8 @@ const HomeRoutes = () => {
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    const params = new URLSearchParams({ product: String(data.get("product")), tonnes: String(data.get("tonnes")) });
-    navigate(`/contact?${params}#inquiry`);
+    setRequest({ product: String(data.get("product")), tonnes: String(data.get("tonnes")) });
+    setOpen(true);
   };
 
   return (
@@ -179,7 +183,8 @@ const HomeRoutes = () => {
         <div className="px-5 pb-16 pt-12 sm:px-8 lg:ml-auto lg:max-w-[35rem] lg:py-20 lg:pr-14">
           <h2 className="font-heading type-section-h2 font-bold">Buying in bulk?</h2>
           <p className="mt-4 type-body">Pick a product and a quantity. We reply within 24 hours.</p>
-          <form onSubmit={submit} className="mt-8 grid gap-5">
+          {/* The address is only used if the page's script has not loaded yet. */}
+          <form action="/contact" onSubmit={submit} className="mt-8 grid gap-5">
             <label className="grid gap-2 font-semibold">
               Product
               <select name="product" defaultValue="Organic Manure" className="h-14 w-full rounded-lg bg-white px-4 text-lg font-medium text-ink">
@@ -192,6 +197,7 @@ const HomeRoutes = () => {
             </label>
             <Button type="submit" variant="haldi" size="lg" className="w-full cursor-pointer sm:w-fit">Get a quote</Button>
           </form>
+          {request && <QuoteDialog open={open} request={request} onClose={() => setOpen(false)} />}
         </div>
       </div>
       <div className="bg-leaf text-ink">

@@ -59,6 +59,7 @@ jkfertilizers.com/
 ├── public/
 │   ├── images/                # Site hero, factory, soil, overview photos (optimized WebP)
 │   ├── logo.webp              # Brand logo (240x240 optimized)
+│   ├── jk-fertilizers-brochure.pdf # Web copy (140 dpi) of the print brochure; update brochure.size in siteData.ts
 │   ├── og-image.webp          # Old social card, no longer linked (see scripts/share-images.mjs)
 │   └── favicon.ico, icon-192.webp, icon-512.webp, apple-touch-icon.webp
 │
@@ -101,6 +102,7 @@ jkfertilizers.com/
 │   │   ├── ProductCard.tsx    # Card for /products listing with lazy & async decoding
 │   │   ├── InsightCard.tsx    # Blog post card
 │   │   ├── HeaderLogo.tsx     # Logo and its page-change animation
+│   │   ├── QuoteDialog.tsx    # Full inquiry form over the home page
 │   │   ├── PageLoadingBar.tsx # Shown while the next page downloads
 │   │   ├── PageHero.tsx       # Reusable inner-page hero
 │   │   ├── Photo.tsx          # <img> with srcset; pass `sizes` = the width it is shown at

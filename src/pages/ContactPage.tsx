@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { BrochureLink } from "@/components/BrochureLink";
 import { InquiryForm } from "@/components/InquiryForm";
 import { Faqs, Heading, wrap } from "@/components/blocks";
 import { SEOHead } from "@/components/SEOHead";
@@ -56,6 +57,7 @@ export const ContactPage = () => (
               <dd><a href={`mailto:${company.emails[1]}`} className="inline-flex min-h-11 items-center text-lg underline underline-offset-4 hover:text-haldi">{company.emails[1]}</a></dd>
             </div>
           </dl>
+          <BrochureLink className="mt-6" />
         </div>
         <InquiryForm
           className="self-start"
