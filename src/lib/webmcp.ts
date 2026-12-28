@@ -254,7 +254,7 @@ export const jkFertilizerTools: WebMCPTool[] = [
   },
   {
     name: 'request_quotation',
-    description: 'Submit an automated wholesale inquiry or quotation request to the J K Fertilizers sales team.',
+    description: 'Get a prefilled quote form link for a wholesale inquiry. The user must submit the form; this tool does not send anything.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -278,15 +278,12 @@ export const jkFertilizerTools: WebMCPTool[] = [
       required: ['product', 'quantity_mt', 'contact_email'],
     },
     execute: async (args) => {
+      const params = new URLSearchParams({ product: String(args.product), tonnes: String(args.quantity_mt) });
       return {
-        status: 'received',
-        inquiry_reference: `JKF-${Date.now().toString(36).toUpperCase()}`,
-        product: args.product,
-        quantity_mt: args.quantity_mt,
-        delivery_location: args.delivery_location || 'Ex-Factory Vasad',
-        contact_email: args.contact_email,
-        message: 'Your wholesale inquiry has been registered. Our commercial team will contact you within 24 business hours.',
-        direct_hotline: '+91 98250 45894',
+        status: 'not_submitted',
+        message: 'Nothing has been sent yet. Open quote_url, complete the form and submit it, or contact sales directly.',
+        quote_url: `https://jkfertilizers.com/contact?${params}#inquiry`,
+        phone: '+91 98250 45894',
         sales_email: 'sales@jkfertilizers.com',
       };
     },

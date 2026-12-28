@@ -11,7 +11,7 @@ import { FactRows, Faqs, Heading, Quotes, wrap } from "@/components/blocks";
 import { SEOHead } from "@/components/SEOHead";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { organizationSchema, websiteSchema, homeFaqSchema } from "@/data/seoSchemas";
+import { organizationSchema, websiteSchema, buildFaqSchema } from "@/data/seoSchemas";
 import { company as site } from "@/data/siteData";
 import { getAllBlogs } from "@/lib/content";
 import plantFloor from "@/content/services/job-work-services/DSC00459-scaled.webp";
@@ -353,7 +353,7 @@ const HomePage = () => (
       canonical="/"
       ogImage="/images/hero.webp"
       keywords="organic fertilizer manufacturer india, J K Fertilizers, organic manure manufacturer gujarat, prom fertilizer, pdm fertilizer, mycorrhiza granules, fertilizer manufacturer anand gujarat"
-      schema={[organizationSchema, websiteSchema, homeFaqSchema]}
+      schema={[organizationSchema, websiteSchema, buildFaqSchema(faqs)]}
     />
     <HomeHero />
     <HomeRoutes />

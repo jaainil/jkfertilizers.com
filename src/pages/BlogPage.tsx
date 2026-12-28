@@ -31,8 +31,8 @@ export const BlogPage = () => {
   return (
   <>
     <SEOHead
-      title="Agriculture & Fertilizer Blog | J K Fertilizers Insights"
-      description="Expert insights on organic fertilizer manufacturing, custom granule formulation, B2B procurement tips, sustainable agriculture, and quality assurance. Anand, Gujarat."
+      title="Organic Fertilizer & Soil Health Blog"
+      description="Guides to PROM, mycorrhiza, micronutrients, coated granules and soil health, plus bulk buying advice from an organic fertilizer manufacturer in Gujarat."
       canonical="/blog"
       ogImage="/images/granules.webp"
       keywords="fertilizer industry blog, organic agriculture insights, b2b fertilizer procurement, granule fertilizer trends, sustainable agriculture india, fertilizer manufacturing blog gujarat, custom formulation insights"
@@ -40,7 +40,7 @@ export const BlogPage = () => {
     />
     <section className="on-cloth bg-cloth text-white">
       <div className={`${wrap} py-12 lg:py-20`}>
-        <h1 className="max-w-4xl font-heading type-page-h1 font-extrabold">Latest News &amp; Articles</h1>
+        <h1 className="max-w-4xl font-heading type-page-h1 font-extrabold">Organic Fertilizer &amp; Soil Health Articles</h1>
         <p className="mt-6 max-w-[58ch] type-body text-white/90">
           Explore our latest insights on sustainable agriculture, organic fertilizer technology, and manufacturing innovations for our B2B partners.
         </p>

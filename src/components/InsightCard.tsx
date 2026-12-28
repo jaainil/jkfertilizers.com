@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { getBlogImage } from "@/lib/content";
 
 interface InsightPost {
   slug?: string;
@@ -12,7 +13,7 @@ interface InsightPost {
 export const InsightCard = ({ post, large = false }: { post: InsightPost; large?: boolean }) => (
   <Link to={`/blog/${post.slug}`} className="group block" aria-label={`Read article: ${post.title}`}>
     <img
-      src={post.img}
+      src={getBlogImage(post.slug, "cover-800.webp") || post.img}
       alt=""
       width={600}
       height={400}

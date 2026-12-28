@@ -68,7 +68,7 @@ export default defineConfig(({ isSsrBuild, isPreview }) => ({
         icons: [
           {
             src: 'favicon.ico',
-            sizes: '32x32',
+            sizes: '48x48',
             type: 'image/x-icon',
           },
           {
@@ -90,10 +90,10 @@ export default defineConfig(({ isSsrBuild, isPreview }) => ({
       },
       workbox: {
         navigateFallback: null,
-        maximumFileSizeToCacheInBytes: 20 * 1024 * 1024, // 20 MiB
-        globPatterns: [
-          '**/*.{js,css,ico,png,svg,webp,avif,jpg,jpeg,gif,woff2}',
-        ],
+        // Images and fonts are cached when first used. Precaching them made every
+        // first visit download the whole 25 MB site.
+        globPatterns: ['**/*.{js,css}'],
+        globIgnores: ['_worker.js'],
         runtimeCaching: [
           {
             urlPattern: ({ request }) => request.mode === 'navigate',

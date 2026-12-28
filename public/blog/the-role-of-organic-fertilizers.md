@@ -63,9 +63,9 @@ Humified organic matter acts like a sponge, retaining up to its own dry weight i
 
 ## Key FCO-Certified Organic Fertilizers for Climate Resilience
 
-1. **Phosphate Rich Organic Manure (PROM):** Supplies \ge 10.4% Total P₂O₅ and \ge 7.9% Organic Carbon, eliminating phosphorus lockup in calcareous soils.
-2. **Potash Derived from Molasses (PDM):** Supplies \ge 14.5% Water-Soluble K₂O and \ge 16.0% Organic Carbon, replacing imported synthetic MOP with bio-potassium.
-3. **Organic Manure / City Compost:** Delivers humified organic biomass (\ge 12.0% Organic Carbon, C:N Below 20:1) to restore degraded farm soil matrices.
+1. **Phosphate Rich Organic Manure (PROM):** Supplies ≥ 10.4% Total P₂O₅ and ≥ 7.9% Organic Carbon, eliminating phosphorus lockup in calcareous soils.
+2. **Potash Derived from Molasses (PDM):** Supplies ≥ 14.5% Water-Soluble K₂O and ≥ 16.0% Organic Carbon, replacing imported synthetic MOP with bio-potassium.
+3. **Organic Manure / City Compost:** Delivers humified organic biomass (≥ 12.0% Organic Carbon, C:N Below 20:1) to restore degraded farm soil matrices.
 
 ---
 

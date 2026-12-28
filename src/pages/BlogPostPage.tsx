@@ -1,13 +1,15 @@
-import { useMemo } from "react";
+import { isValidElement, useMemo } from "react";
 import { useParams, Link } from "react-router-dom";
 import { MDXProvider } from "@mdx-js/react";
 import { ArrowLeft } from "lucide-react";
+import { Dish } from "@/components/Dish";
 import { InsightCard } from "@/components/InsightCard";
 import { CtaBand, wrap } from "@/components/blocks";
 import { SEOHead } from "@/components/SEOHead";
 import { NotFoundPage } from "@/pages/NotFoundPage";
-import { getBlogBySlug, getAllBlogs, getBlogImage } from "@/lib/content";
-import { organizationSchema, buildBlogPostingSchema } from "@/data/seoSchemas";
+import { getBlogBySlug, getRelatedBlogs, getBlogImage } from "@/lib/content";
+import { getProductBySlug } from "@/data/products";
+import { organizationSchema, buildBlogPostingSchema, breadcrumbSchema } from "@/data/seoSchemas";
 
 /** Base Prose component map — styles raw MDX output to match site design */
 const baseMdxComponents = {
@@ -29,9 +31,12 @@ const baseMdxComponents = {
       >{children}</h3>
     );
   },
-  p: (props) => (
-    <p className="mt-5 type-body text-muted-foreground" {...props} />
-  ),
+  p: (props) => {
+    // Markdown wraps a lone image in <p>, but ours renders a <figure>. That nesting is
+    // invalid HTML: the browser rewrites it and React then fails to hydrate the page.
+    if (isValidElement<{ src?: string }>(props.children) && props.children.props.src) return props.children;
+    return <p className="mt-5 type-body text-muted-foreground" {...props} />;
+  },
   ul: (props) => (
     <ul
       className="mt-5 space-y-2 pl-6 type-body text-muted-foreground list-disc marker:text-leaf-deep"
@@ -120,12 +125,11 @@ export const BlogPostPage = () => {
 
   if (!post) return <NotFoundPage />;
 
-  const { Component, title, excerpt, topic, dateDisplay, author, img, date, tags } = post;
+  const { Component, title, excerpt, topic, dateDisplay, author, img, date, tags, seoTitle, seoDescription, relatedProducts } = post;
 
-  // Related posts — exclude current
-  const related = getAllBlogs()
-    .filter((b) => b.slug !== slug)
-    .slice(0, 3);
+  const smallCover = getBlogImage(slug, "cover-800.webp");
+  const related = getRelatedBlogs(slug).slice(0, 3);
+  const articleProducts = (relatedProducts ?? []).map(getProductBySlug).filter(Boolean);
 
   const blogPostingSchema = buildBlogPostingSchema({
     slug,
@@ -140,8 +144,8 @@ export const BlogPostPage = () => {
   return (
     <>
       <SEOHead
-        title={`${title} | J K Fertilizers Blog`}
-        description={excerpt}
+        title={seoTitle || title}
+        description={seoDescription || excerpt}
         canonical={`/blog/${slug}`}
         ogImage={img}
         ogType="article"
@@ -153,7 +157,15 @@ export const BlogPostPage = () => {
           section: topic || "Agriculture",
           tags: tags || [topic, "organic fertilizer", "agriculture"],
         }}
-        schema={[organizationSchema, blogPostingSchema]}
+        schema={[
+          organizationSchema,
+          blogPostingSchema,
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Blog", path: "/blog" },
+            { name: title, path: `/blog/${slug}` },
+          ]),
+        ]}
       />
 
       <section className="on-cloth bg-cloth text-white">
@@ -169,7 +181,8 @@ export const BlogPostPage = () => {
 
       {img && (
         <div className={`${wrap} -mt-28 lg:-mt-60`}>
-          <img src={img} alt="" width={1344} height={640} decoding="async" className="aspect-[4/3] w-full rounded-lg object-cover sm:aspect-[2/1]" />
+          {/* cover-800.webp is the phone-sized copy of the cover in each post folder. */}
+          <img src={img} srcSet={smallCover ? `${smallCover} 800w, ${img} 1344w` : undefined} sizes="(min-width: 1344px) 1280px, calc(100vw - 2.5rem)" alt={title} width={1344} height={640} fetchPriority="high" decoding="async" className="aspect-[4/3] w-full rounded-lg object-cover sm:aspect-[2/1]" />
         </div>
       )}
 
@@ -178,6 +191,22 @@ export const BlogPostPage = () => {
           <Component />
         </MDXProvider>
       </article>
+
+      {articleProducts.length > 0 && (
+        <section className={`${wrap} pb-16 lg:pb-24`}>
+          <h2 className="font-heading text-4xl font-bold leading-none tracking-tight">Products in this article</h2>
+          <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {articleProducts.map((p) => (
+              <li key={p.slug}>
+                <Link to={`/products/${p.slug}`} className="group flex items-center gap-5">
+                  <Dish product={p} className="w-24 shrink-0" />
+                  <span className="font-heading text-2xl font-bold leading-tight decoration-leaf decoration-2 underline-offset-4 group-hover:underline">{p.title}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <CtaBand
         title="Ready to discuss a manufacturing requirement?"

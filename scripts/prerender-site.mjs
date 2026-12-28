@@ -55,7 +55,10 @@ export async function prerenderSite({ root, build: { outDir } }) {
         const imageEntry = image && (!localImage || existsSync(join(dist, new URL(image).pathname)))
           ? `\n    <image:image><image:loc>${image}</image:loc></image:image>`
           : '';
-        sitemap.push(`  <url>\n    <loc>${canonical}</loc>${imageEntry}\n  </url>`);
+        // Only articles carry a real edit date; a build date would teach Google to ignore lastmod.
+        const modified = head.match(/<meta property="article:modified_time" content="([^"]+)"/)?.[1];
+        const lastmod = modified ? `\n    <lastmod>${modified}</lastmod>` : '';
+        sitemap.push(`  <url>\n    <loc>${canonical}</loc>${lastmod}${imageEntry}\n  </url>`);
       }
     }
 

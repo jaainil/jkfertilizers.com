@@ -46,6 +46,8 @@ export interface ProductComparison {
 export interface Product {
   slug: string;
   title: string;
+  seoTitle?: string;
+  seoDescription?: string;
   imageUrl: string;
   summary: string;
   fit: string[];
@@ -101,8 +103,13 @@ export const products: Product[] = Object.entries(productModules).map(
 export const getProductBySlug = (slug: string): Product | undefined =>
   products.find((p) => p.slug === slug);
 
-export const getRelatedProducts = (slug: string): Product[] =>
-  products.filter((p) => p.slug !== slug);
+// Same-category products first, so related links stay on topic.
+export const getRelatedProducts = (slug: string): Product[] => {
+  const category = getProductBySlug(slug)?.category;
+  return products
+    .filter((p) => p.slug !== slug)
+    .sort((a, b) => Number(b.category === category) - Number(a.category === category));
+};
 
 // Returns all gallery images for a product slug, auto-discovered from its folder.
 export const getProductGallery = (slug: string): string[] => galleryBySlug[slug] ?? [];

@@ -31,7 +31,7 @@ export const ContactPage = () => (
   <>
     <SEOHead
       title="Contact J K Fertilizers | Anand Gujarat Fertilizer Plant"
-      description="Contact J K Fertilizers for organic fertilizer orders, bulk inquiries, and partnerships. Call 9825045894 or email sales@jkfertilizers.com. Located in Vasad, Anand, Gujarat, INDIA."
+      description="Contact J K Fertilizers in Vasad, Anand, Gujarat for bulk organic fertilizer orders. Call +91 98250 45894 or email sales@jkfertilizers.com."
       canonical="/contact"
       ogImage="/images/about-1.webp"
       keywords="contact J K Fertilizers, fertilizer order gujarat, organic fertilizer inquiry, fertilizer manufacturer contact anand gujarat, jkfertilizers.com"

@@ -20,18 +20,19 @@
     <link rel="api-catalog" href="https://jkfertilizers.com/.well-known/api-catalog" />
 
     <!-- ── Favicons ── -->
-    <link rel="icon" type="image/webp" href="/logo.webp" />
-    <link rel="apple-touch-icon" href="/logo.webp" />
-    <link rel="shortcut icon" href="/logo.webp" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- ── Fonts used above the fold, preloaded so text does not shift ── -->
+    <link rel="preload" as="font" type="font/woff2" href="/node_modules/@fontsource-variable/baloo-bhai-2/files/baloo-bhai-2-latin-wght-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/node_modules/@fontsource/hind-vadodara/files/hind-vadodara-latin-400-normal.woff2" crossorigin />
 
     <!-- ── Performance: DNS prefetch & Preconnect for Active Third Parties ── -->
     <link rel="dns-prefetch" href="//www.googletagmanager.com" />
     <link rel="dns-prefetch" href="//umami.altctrlreturn.com" />
     <link rel="preconnect" href="https://www.googletagmanager.com" />
     <link rel="preconnect" href="https://umami.altctrlreturn.com" />
-
-    <!-- Keep these candidates and sizes in sync with HomeHero. -->
-
 
     <!-- ── Google Analytics (GA4) ── -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-L1BQM1V3E3"></script>
@@ -46,131 +47,6 @@
     <!-- ── Umami Analytics ── -->
     <script defer src="https://umami.altctrlreturn.com/script.js" data-website-id="ae595efb-5c8b-4d9f-840a-44b0600696f2"></script>
 
-    <!-- ── WebMCP Tool Registration (W3C WebML WG / Chrome EPP) ── -->
-    <script>
-      (function() {
-        var tools = [
-          {
-            name: "search_products",
-            description: "Search J K Fertilizers organic fertilizers, base granules, and soil conditioners by keyword or category.",
-            inputSchema: {
-              type: "object",
-              properties: {
-                query: { type: "string", description: "Search query e.g. prom, organic manure, pdm, mycorrhiza, bio npk" },
-                category: { type: "string", description: "Optional category filter" }
-              }
-            },
-            execute: function(args) {
-              return { url: "https://jkfertilizers.com/products", query: args.query || "" };
-            }
-          },
-          {
-            name: "get_product_details",
-            description: "Retrieve technical specifications, active chemical assays, and packaging options for a specific fertilizer product.",
-            inputSchema: {
-              type: "object",
-              properties: {
-                slug: { type: "string", description: "Product slug e.g. organic-manure, prom, pdm, mycorrhiza-granules-biofertilizers" }
-              },
-              required: ["slug"]
-            },
-            execute: function(args) {
-              return { url: "https://jkfertilizers.com/products/" + args.slug };
-            }
-          },
-          {
-            name: "get_pricing_tiers",
-            description: "Get B2B volume pricing structure, MOQ, payment terms, and delivery options for wholesale fertilizer orders.",
-            inputSchema: {
-              type: "object",
-              properties: {
-                product: { type: "string", description: "Product name or category" }
-              }
-            },
-            execute: function() {
-              return { url: "https://jkfertilizers.com/pricing.md" };
-            }
-          },
-          {
-            name: "get_manufacturing_services",
-            description: "Query J K Fertilizers B2B services: contract manufacturing, granule technology, private labeling, and infrastructure leasing.",
-            inputSchema: {
-              type: "object",
-              properties: {
-                service: { type: "string", description: "Service slug" }
-              }
-            },
-            execute: function(args) {
-              return { url: "https://jkfertilizers.com/services/" + (args.service || "") };
-            }
-          },
-          {
-            name: "calculate_fertilizer_requirement",
-            description: "Calculate recommended organic manure, PROM, and PDM application quantities based on crop and acreage.",
-            inputSchema: {
-              type: "object",
-              properties: {
-                crop: { type: "string", description: "Crop name e.g. cotton, wheat, sugarcane, potato" },
-                acres: { type: "number", description: "Land area in acres" }
-              },
-              required: ["crop", "acres"]
-            },
-            execute: function(args) {
-              return { crop: args.crop, acres: args.acres, status: "calculated" };
-            }
-          },
-          {
-            name: "request_quotation",
-            description: "Submit an automated wholesale inquiry or quotation request to the J K Fertilizers sales team.",
-            inputSchema: {
-              type: "object",
-              properties: {
-                product: { type: "string", description: "Product name" },
-                quantity_mt: { type: "number", description: "Quantity in Metric Tons" },
-                contact_email: { type: "string", description: "Email address" }
-              },
-              required: ["product", "quantity_mt", "contact_email"]
-            },
-            execute: function(args) {
-              return { status: "received", product: args.product, quantity: args.quantity_mt };
-            }
-          }
-        ];
-
-        var toolMap = new Map();
-        tools.forEach(function(t) { toolMap.set(t.name, t); });
-
-        if (!navigator.modelContext) {
-          navigator.modelContext = {
-            registerTool: function(tool) {
-              toolMap.set(tool.name, tool);
-              return function() { toolMap.delete(tool.name); };
-            },
-            provideContext: function(ctx) {
-              if (ctx && ctx.tools) {
-                ctx.tools.forEach(function(t) { toolMap.set(t.name, t); });
-              }
-              return { tools: Array.from(toolMap.values()) };
-            },
-            get tools() { return Array.from(toolMap.values()); },
-            listTools: function() { return Array.from(toolMap.values()); }
-          };
-        }
-
-        window.modelContext = navigator.modelContext;
-
-        if (typeof navigator.modelContext.provideContext === "function") {
-          try {
-            navigator.modelContext.provideContext({ tools: tools });
-          } catch(e) {}
-        }
-        if (typeof navigator.modelContext.registerTool === "function") {
-          tools.forEach(function(t) {
-            try { navigator.modelContext.registerTool(t); } catch(e) {}
-          });
-        }
-      })();
-    </script>
   </head>
   <body>
     <div id="root"></div>

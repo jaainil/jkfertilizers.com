@@ -348,8 +348,8 @@ export const organizationSchema: Organization = {
     "@id": `${SITE_URL}/#logo`,
     url: LOGO_URL,
     contentUrl: LOGO_URL,
-    width: 200,
-    height: 60,
+    width: 400,
+    height: 400,
     caption: "J K Fertilizers Logo",
   },
   image: [
@@ -411,7 +411,6 @@ export const organizationSchema: Organization = {
       "@type": "ContactPoint",
       telephone: "+919825045894",
       contactType: "sales",
-      contactOption: "TollFree",
       areaServed: ["IN", "Worldwide"],
       availableLanguage: ["English", "Gujarati", "Hindi"],
       hoursAvailable: {
@@ -440,182 +439,6 @@ export const organizationSchema: Organization = {
     "https://www.facebook.com/jkfertilizers",
     "https://www.instagram.com/jkfertilizers",
   ],
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
-    name: "Organic Fertilizer Granule Products & Services",
-    itemListElement: [
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Product",
-          name: "Organic Manure",
-          url: `${SITE_URL}/products/organic-manure`,
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Product",
-          name: "PROM (Phosphate Rich Organic Manure)",
-          url: `${SITE_URL}/products/prom`,
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Product",
-          name: "PDM (Potash Derived from Molasses)",
-          url: `${SITE_URL}/products/pdm`,
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Product",
-          name: "Mycorrhiza Biofertilizer Granules",
-          url: `${SITE_URL}/products/mycorrhiza-granules-biofertilizers`,
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Product",
-          name: "Customized Coated Granules",
-          url: `${SITE_URL}/products/customized-coated-granules`,
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Product",
-          name: "Coated Base Granules Bio NPK",
-          url: `${SITE_URL}/products/coated-base-granules-bio-npk`,
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Product",
-          name: "Coated Base Granules Mycorrhiza",
-          url: `${SITE_URL}/products/coated-base-granules-mycorrhiza`,
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Product",
-          name: "Customized Base Granules",
-          url: `${SITE_URL}/products/customized-base-granules`,
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Product",
-          name: "Pancharatna Base Granules",
-          url: `${SITE_URL}/products/pancharatna-base-granules`,
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Product",
-          name: "Organic Carbon Base Granules",
-          url: `${SITE_URL}/products/organic-carbon-base-granules`,
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Product",
-          name: "Humic Based Granules",
-          url: `${SITE_URL}/products/humic-based-granules`,
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Product",
-          name: "Enriched Base Granules",
-          url: `${SITE_URL}/products/enriched-base-granules`,
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Product",
-          name: "Other Nutrients Base Granules",
-          url: `${SITE_URL}/products/other-nutrients-base-granules`,
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Product",
-          name: "Base Granules",
-          url: `${SITE_URL}/products/base-granules`,
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Product",
-          name: "Plant Available Silica",
-          url: `${SITE_URL}/products/plant-available-silica`,
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Product",
-          name: "Diatomite Silicon Granules",
-          url: `${SITE_URL}/products/diatomite-silicon`,
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Granule Technology",
-          url: `${SITE_URL}/services/granule-technology`,
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Infrastructure Leasing",
-          url: `${SITE_URL}/services/infrastructure-leasing`,
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Custom Packaging Solutions",
-          url: `${SITE_URL}/services/custom-packaging-solutions`,
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Job Work Services",
-          url: `${SITE_URL}/services/job-work-services`,
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Warehouse & Storage Solutions",
-          url: `${SITE_URL}/services/warehouse-storage`,
-        },
-      },
-    ],
-  },
-  numberOfEmployees: { "@type": "QuantitativeValue", value: 50 },
-  award: "FCO Approved Quality Management System",
   slogan: "FCO-Approved Organic Fertilizers & Granules: Vasad, Anand, Gujarat",
   areaServed: [
     { "@type": "Country", name: "India" },
@@ -639,12 +462,6 @@ export const organizationSchema: Organization = {
     "FCO Approved Quality Standards",
     "B2B Agricultural Supply",
     "Organic Farming",
-  ],
-  memberOf: [
-    {
-      "@type": "Organization",
-      name: "Fertilizer Association of India",
-    },
   ],
 };
 
@@ -680,70 +497,19 @@ export function breadcrumbSchema(items: BreadcrumbItem[]): BreadcrumbList {
 }
 
 /* ─────────────────────────────────────────────
-   4. Home Page FAQ
+   4. FAQ (always built from the FAQ shown on the page)
    ───────────────────────────────────────────── */
-export const homeFaqSchema: FAQPage = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
+export function buildFaqSchema(items: { q: string; a: string }[]): FAQPage {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map(({ q, a }) => ({
       "@type": "Question",
-      name: "What does J K Fertilizers manufacture?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "J K Fertilizers manufactures a complete range of organic fertilizers including Organic Manure, PDM (Potash Derived from Molasses), PROM (Phosphate Rich Organic Manure), Mycorrhiza Granules, Base Granules, Coated Granules, and specialty products. All products are FCO approved and manufactured in Vasad, Anand, Gujarat, INDIA.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Where is J K Fertilizers located?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "J K Fertilizers is located at NH. 48, Opp. IOC Petrol Pump, B/H Adas Bus Stop, Vasad, Dist: Anand, Gujarat - 388305 INDIA. Our factory is situated in Gujarat's agricultural heartland.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Does J K Fertilizers offer custom fertilizer formulation?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. J K Fertilizers specializes in custom manufacturing of organic fertilizers, coated granules, and base granules tailored to specific crop types, soil conditions, and customer requirements.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What is J K Fertilizers's daily production capacity?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "J K Fertilizers operates with high-capacity granulation plants, coating facilities, and processing lines capable of supplying large-scale domestic and international orders.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Does J K Fertilizers export fertilizers worldwide?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. J K Fertilizers supplies fertilizer brands, distributors, and corporate clients across India and exports to international markets worldwide. Contact sales@jkfertilizers.com for export specifications.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Are J K Fertilizers products FCO certified?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. All products manufactured by J K Fertilizers meet strict Fertilizer Control Order (FCO) compliance standards with full batch testing in our in-house laboratory.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How can I get a B2B quote from J K Fertilizers?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Request a B2B quote via our website at https://jkfertilizers.com/contact, by calling +91 98250 45894, or emailing sales@jkfertilizers.com. We provide comprehensive pricing for domestic and export delivery.",
-      },
-    },
-  ],
-};
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
+  };
+}
 
 /* ─────────────────────────────────────────────
    5. Quote-only product catalog
@@ -793,10 +559,6 @@ export function buildProductSchema(product: import('./products').Product): Produ
       "@type": "Country",
       name: "India",
     },
-    isSimilarTo: [
-      { "@type": "Product", name: "Organic Base Granules" },
-      { "@type": "Product", name: "Bio-Fertilizer Base Granules" },
-    ],
   };
 }
 
@@ -1008,8 +770,6 @@ export function buildBlogPostingSchema({ slug, title, excerpt, date, author, ima
     image: {
       "@type": "ImageObject",
       url: imageUrl,
-      width: 1200,
-      height: 630,
     },
     mainEntityOfPage: {
       "@type": "WebPage",
@@ -1023,12 +783,6 @@ export function buildBlogPostingSchema({ slug, title, excerpt, date, author, ima
     },
     inLanguage: "en-IN",
     keywords: tags ? tags.join(", ") : "organic fertilizer, agriculture, granule manufacturing, Gujarat India",
-    about: {
-      "@id": `${SITE_URL}/#organization`,
-    },
-    mentions: {
-      "@id": `${SITE_URL}/#organization`,
-    },
   };
 }
 
@@ -1160,14 +914,6 @@ export function buildServiceSchema({ slug, name, description, image }: BuildServ
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": serviceUrl,
-    },
-    breadcrumb: {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-        { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_URL}/services` },
-        { "@type": "ListItem", position: 3, name, item: serviceUrl },
-      ],
     },
   };
 }

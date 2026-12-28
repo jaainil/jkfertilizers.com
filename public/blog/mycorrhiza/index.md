@@ -80,7 +80,7 @@ Initial root penetration occurs within 3 to 7 days after seed germination. By da
 
 ---
 
-*J K Fertilizers manufactures FCO-compliant Mycorrhizal carrier granules delivering guaranteed \ge 100 IP/gm infectivity. [Contact our technical sales team](/contact) to discuss contract manufacturing, bulk base granules, and customized bio-fertilizer formulations.*
+*J K Fertilizers manufactures FCO-compliant Mycorrhizal carrier granules delivering guaranteed ≥ 100 IP/gm infectivity. [Contact our technical sales team](/contact) to discuss contract manufacturing, bulk base granules, and customized bio-fertilizer formulations.*
 
 ---
 - **Canonical URL:** https://jkfertilizers.com/blog/mycorrhiza

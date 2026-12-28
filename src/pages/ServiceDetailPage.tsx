@@ -7,7 +7,7 @@ import { PageHero } from "@/components/PageHero";
 import { SEOHead } from "@/components/SEOHead";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { getServiceBySlug, getAllServices, getServiceGallery } from "@/lib/content";
-import { organizationSchema, buildServiceSchema } from "@/data/seoSchemas";
+import { organizationSchema, buildServiceSchema, breadcrumbSchema } from "@/data/seoSchemas";
 import { useState } from "react";
 import { useModalFocus } from "@/hooks/useModalFocus";
 
@@ -229,7 +229,7 @@ export const ServiceDetailPage = () => {
 
   const serviceDetailSchema = buildServiceSchema({
     slug,
-    name: seoTitle || title,
+    name: title,
     description: seoDescription || description,
     image: finalImage,
   });
@@ -237,12 +237,20 @@ export const ServiceDetailPage = () => {
   return (
     <>
       <SEOHead
-        title={seoTitle || `${title} | J K Fertilizers Services`}
+        title={seoTitle || title}
         description={seoDescription || description}
         canonical={`/services/${slug}`}
         ogImage={finalImage}
         keywords={`${title}, fertilizer manufacturing services India, B2B fertilizer service Gujarat, contract manufacturing India`}
-        schema={[organizationSchema, serviceDetailSchema]}
+        schema={[
+          organizationSchema,
+          serviceDetailSchema,
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Services", path: "/services" },
+            { name: title, path: `/services/${slug}` },
+          ]),
+        ]}
       />
 
       <PageHero

@@ -62,7 +62,7 @@ In contrast, organic bio-fertilizers like PROM and PDM deliver **45% to 65% Nutr
 Yes. An integrated nutrient management (INM) strategy combining 50% organic fertilizers (such as PROM and PDM) with 50% chemical fertilizers routinely outperforms 100% chemical regimes by improving soil biological activity and reducing chemical phosphorus lockup.
 
 ### How do I know if an organic fertilizer is genuine and compliant?
-Always verify that the product has an FCO registration number, a C:N ratio below 20:1, guaranteed Organic Carbon \ge 7.9% (for PROM) or \ge 12% (for Organic Manure), and a Certificate of Analysis confirming heavy metals are well below statutory safety limits.
+Always verify that the product has an FCO registration number, a C:N ratio below 20:1, guaranteed Organic Carbon ≥ 7.9% (for PROM) or ≥ 12% (for Organic Manure), and a Certificate of Analysis confirming heavy metals are well below statutory safety limits.
 
 ---
 

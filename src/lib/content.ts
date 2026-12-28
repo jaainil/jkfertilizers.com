@@ -49,6 +49,9 @@ interface BlogPost {
   image?: string;
   topic?: string;
   tags?: string[];
+  seoTitle?: string;
+  seoDescription?: string;
+  relatedProducts?: string[];
   Component?: ComponentType;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   [key: string]: any;
@@ -82,6 +85,21 @@ export function getAllBlogs(): BlogPost[] {
  */
 export function getBlogBySlug(slug: string): BlogPost | undefined {
   return getAllBlogs().find((b) => b.slug === slug);
+}
+
+/** Articles that list this product in their `relatedProducts` frontmatter. */
+export function getBlogsForProduct(productSlug: string): BlogPost[] {
+  return getAllBlogs().filter((b) => b.relatedProducts?.includes(productSlug));
+}
+
+/** Other articles, the ones sharing the most related products and tags first. */
+export function getRelatedBlogs(slug: string): BlogPost[] {
+  const topics = (b?: BlogPost) => [...(b?.relatedProducts ?? []), ...(b?.tags ?? [])];
+  const current = new Set(topics(getBlogBySlug(slug)));
+  const shared = (b: BlogPost) => topics(b).filter((t) => current.has(t)).length;
+  return getAllBlogs()
+    .filter((b) => b.slug !== slug)
+    .sort((a, b) => shared(b) - shared(a));
 }
 
 /**

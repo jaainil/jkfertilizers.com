@@ -7,6 +7,8 @@ import { Dish } from "@/components/Dish";
 import { CtaBand, Heading, wrap } from "@/components/blocks";
 import { company } from "@/data/siteData";
 import { getProductBySlug, getRelatedProducts, getProductGallery, type Product } from "@/data/products";
+import { InsightCard } from "@/components/InsightCard";
+import { getBlogsForProduct } from "@/lib/content";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { SEOHead } from "@/components/SEOHead";
 import { organizationSchema, buildProductSchema, buildProductHowToSchema, breadcrumbSchema } from "@/data/seoSchemas";
@@ -42,7 +44,7 @@ const ProductHero = ({ product, onZoom }: ProductProps & { onZoom: () => void })
           </svg>
         ))}
         <button type="button" onClick={onZoom} aria-label="Zoom image" className="w-[74%] cursor-zoom-in rounded-full">
-          <Dish product={product} size="lg" eager className="w-full" />
+          <Dish product={product} size="lg" eager alt={`${product.title} made by J K Fertilizers`} className="w-full" />
         </button>
       </div>
     </div>
@@ -63,7 +65,7 @@ const ProductSpecs = ({ product, images, onOpenLightbox }: ProductProps & { imag
           {images.map((src, index) => (
             <li key={src}>
               <button type="button" onClick={() => onOpenLightbox(index)} aria-label={`Open photo ${index + 1} of ${images.length}`} className="block w-full cursor-zoom-in overflow-hidden rounded-lg">
-                <img src={src} alt="" width={240} height={240} loading="lazy" decoding="async" className="aspect-square w-full object-cover transition-transform duration-500 hover:scale-105" />
+                <img src={src} alt={`${product.title}, photo ${index + 1}`} width={240} height={240} loading="lazy" decoding="async" className="aspect-square w-full object-cover transition-transform duration-500 hover:scale-105" />
               </button>
             </li>
           ))}
@@ -285,6 +287,8 @@ export const ProductDetailPage = () => {
   // Related products (max 6)
   const related = getRelatedProducts(product.slug).slice(0, 6);
 
+  const articles = getBlogsForProduct(product.slug).slice(0, 3);
+
   // Gallery: get auto-discovered images for this product folder
   const gallery = getProductGallery(product.slug);
 
@@ -299,8 +303,8 @@ export const ProductDetailPage = () => {
   return (
     <>
       <SEOHead
-        title={product.title}
-        description={`View ${product.title} specifications, application guidance and bulk quote options from J K Fertilizers in Anand, Gujarat.`}
+        title={product.seoTitle || product.title}
+        description={product.seoDescription || product.summary}
         canonical={`/products/${product.slug}`}
         ogImage={product.imageUrl}
         ogType="product"
@@ -334,6 +338,14 @@ export const ProductDetailPage = () => {
         text="Talk to our team about quantities, custom formulations, and supply agreements."
         primary={{ label: "Request a quote", to: quoteUrl(product.title) }}
       />
+      {articles.length > 0 && (
+        <section className={`${wrap} pt-16 lg:pt-24`}>
+          <Heading>Read about {product.title}</Heading>
+          <div className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+            {articles.map((post) => <InsightCard key={post.slug} post={post} />)}
+          </div>
+        </section>
+      )}
       <RelatedProducts related={related} />
     </>
   );
