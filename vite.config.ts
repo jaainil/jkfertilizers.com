@@ -8,6 +8,7 @@ import remarkMdxFrontmatter from 'remark-mdx-frontmatter';
 import banner from 'vite-plugin-banner';
 import { VitePWA } from 'vite-plugin-pwa';
 import path from 'node:path';
+import { contentIndex } from './scripts/content-index.mjs';
 import { prerenderSite } from './scripts/prerender-site.mjs';
 
 const BUILD_DATE = new Date();
@@ -34,6 +35,8 @@ function staticPages(): Plugin {
 export default defineConfig(({ isSsrBuild, isPreview }) => ({
   appType: isPreview ? 'mpa' : 'spa',
   plugins: [
+    contentIndex(),
+
     mdx({
       remarkPlugins: [remarkFrontmatter, remarkMdxFrontmatter, remarkGfm],
       providerImportSource: '@mdx-js/react',

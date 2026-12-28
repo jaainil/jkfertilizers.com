@@ -5,7 +5,8 @@ import Fuse from "fuse.js";
 import { Button } from "@/components/ui/button";
 import { CtaBand, FactRows, Heading, wrap } from "@/components/blocks";
 import { ProductCard } from "@/components/ProductCard";
-import { products } from "@/data/products";
+import { productDetails as products } from "@/data/productDetails";
+import { Photo } from "@/components/Photo";
 import { SEOHead } from "@/components/SEOHead";
 import { organizationSchema, productsPageSchema, productsItemListSchema } from "@/data/seoSchemas";
 
@@ -16,7 +17,12 @@ const productHighlights = [
   { title: "Customized mineral base and coated carrier granules" },
 ];
 
-const fuseInstance = new Fuse(products, {
+/** Lets a typed "P2O5" find "P₂O₅". */
+const plainDigits = (text: string) => text.normalize("NFKD");
+
+const searchable: typeof products = JSON.parse(plainDigits(JSON.stringify(products)));
+
+const fuseInstance = new Fuse(searchable, {
   includeScore: true,
   threshold: 0.35,
   ignoreLocation: true,
@@ -48,7 +54,7 @@ export const ProductsPage = () => {
   // 1. Text search matches
   const searchMatches = useMemo(() => {
     if (!query.trim()) return products;
-    return fuseInstance.search(query.trim()).map((r) => r.item);
+    return fuseInstance.search(plainDigits(query.trim())).map((r) => products[r.refIndex]);
   }, [query]);
 
   // 2. Dynamically compute available categories & counts (only categories with > 0 products)
@@ -116,7 +122,7 @@ export const ProductsPage = () => {
             aria-label="Search products"
             value={query}
             onChange={(e) => handleSearchChange(e.target.value)}
-            placeholder="Search products (e.g. PROM, Silica)"
+            placeholder="Try PROM or silica"
             className="h-16 w-full rounded-full bg-white pl-14 pr-14 text-lg text-ink placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
           />
           {query && (
@@ -153,8 +159,8 @@ export const ProductsPage = () => {
         </ul>
       ) : (
         <div className="max-w-xl py-16">
-          <p className="font-heading text-3xl font-bold">No matching products found</p>
-          <p className="mt-3 type-body text-muted-foreground">Try a nutrient, a product name or a shorter word. We also make granules to order.</p>
+          <p className="font-heading text-3xl font-bold">{query ? `No products match "${query}"` : "No products to show"}</p>
+          <p className="mt-3 type-body text-muted-foreground">Try a product name, a nutrient or a shorter word. We also make granules to order.</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Button className="cursor-pointer" onClick={handleClearAll}>Show all products</Button>
             <Button asChild variant="outline"><Link to="/contact">Ask for a custom granule</Link></Button>
@@ -165,7 +171,7 @@ export const ProductsPage = () => {
 
     <section className="bg-white">
       <div className={`${wrap} grid gap-12 py-20 lg:grid-cols-2 lg:items-center lg:gap-20 lg:py-28`}>
-        <img src="/images/about-4.webp" alt="Granules in a glass bowl among rice stalks" width={1200} height={800} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-lg object-cover" />
+        <Photo src="/images/about-4.webp" alt="Granules in a glass bowl among rice stalks" width={1200} height={800} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-lg object-cover" />
         <div>
           <Heading>Agricultural Inputs Manufactured to FCO Specifications</Heading>
           <div className="mt-9"><FactRows items={productHighlights} /></div>
@@ -173,7 +179,7 @@ export const ProductsPage = () => {
       </div>
     </section>
 
-    <CtaBand title="Need it in bulk?" text="Send your product and tonnage. Technical sales replies within 24 hours, by email or phone." />
+    <CtaBand title="Need it in bulk?" text="Send your product and tonnage. We reply within 24 hours, by email or phone." />
   </>
   );
 };

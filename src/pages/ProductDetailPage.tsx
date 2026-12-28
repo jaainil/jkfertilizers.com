@@ -1,19 +1,21 @@
-import { useState, useEffect } from "react";
-import { useModalFocus } from "@/hooks/useModalFocus";
+import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ChevronLeft, ChevronRight, Phone, X } from "lucide-react";
+import { ChevronRight, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dish } from "@/components/Dish";
+import { Photo } from "@/components/Photo";
+import { PhotoViewer } from "@/components/PhotoViewer";
 import { CtaBand, Heading, wrap } from "@/components/blocks";
 import { company } from "@/data/siteData";
-import { getProductBySlug, getRelatedProducts, getProductGallery, type Product } from "@/data/products";
+import { getRelatedProducts, getProductGallery, type Product } from "@/data/products";
+import { getProductDetails, type ProductDetails } from "@/data/productDetails";
 import { InsightCard } from "@/components/InsightCard";
 import { getBlogsForProduct } from "@/lib/content";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { SEOHead } from "@/components/SEOHead";
 import { organizationSchema, buildProductSchema, buildProductHowToSchema, breadcrumbSchema } from "@/data/seoSchemas";
 
-type ProductProps = { product: Product };
+type ProductProps = { product: ProductDetails };
 
 const quoteUrl = (title: string) => `/contact?product=${encodeURIComponent(title)}#inquiry`;
 
@@ -44,7 +46,7 @@ const ProductHero = ({ product, onZoom }: ProductProps & { onZoom: () => void })
           </svg>
         ))}
         <button type="button" onClick={onZoom} aria-label="Zoom image" className="w-[74%] cursor-zoom-in rounded-full">
-          <Dish product={product} size="lg" eager alt={`${product.title} made by J K Fertilizers`} className="w-full" />
+          <Dish product={product} size="lg" sizes="(min-width: 640px) 25rem, 68vw" eager alt={`${product.title} made by J K Fertilizers`} className="w-full" />
         </button>
       </div>
     </div>
@@ -65,7 +67,7 @@ const ProductSpecs = ({ product, images, onOpenLightbox }: ProductProps & { imag
           {images.map((src, index) => (
             <li key={src}>
               <button type="button" onClick={() => onOpenLightbox(index)} aria-label={`Open photo ${index + 1} of ${images.length}`} className="block w-full cursor-zoom-in overflow-hidden rounded-lg">
-                <img src={src} alt={`${product.title}, photo ${index + 1}`} width={240} height={240} loading="lazy" decoding="async" className="aspect-square w-full object-cover transition-transform duration-500 hover:scale-105" />
+                <Photo src={src} sizes="(min-width: 640px) 9rem, 30vw" alt={`${product.title}, photo ${index + 1}`} width={240} height={240} loading="lazy" decoding="async" className="aspect-square w-full object-cover transition-transform duration-500 hover:scale-105" />
               </button>
             </li>
           ))}
@@ -125,7 +127,7 @@ const ProductBenefits = ({ product }: ProductProps) => {
   );
 };
 
-const ProductComparisonTable = ({ comparison }: { comparison?: Product["comparison"] }) => {
+const ProductComparisonTable = ({ comparison }: { comparison?: ProductDetails["comparison"] }) => {
   if (!comparison?.rows?.length) return null;
   const headers = {
     feature: comparison.headers?.feature || "Feature",
@@ -173,7 +175,7 @@ const RelatedProducts = ({ related }: { related: Product[] }) => (
       {related.map((p) => (
         <li key={p.slug}>
           <Link to={`/products/${p.slug}`} className="group block">
-            <Dish product={p} size="lg" className="w-full" />
+            <Dish product={p} size="lg" sizes="(min-width: 1024px) 13rem, (min-width: 640px) 30vw, 44vw" className="w-full" />
             <span className="mt-3 block text-lg font-semibold leading-snug underline-offset-4 group-hover:underline">{p.title}</span>
           </Link>
         </li>
@@ -182,103 +184,11 @@ const RelatedProducts = ({ related }: { related: Product[] }) => (
   </section>
 );
 
-interface ProductLightboxProps {
-  isOpen: boolean;
-  onClose: () => void;
-  images: string[];
-  activeIndex: number;
-  setActiveIndex: React.Dispatch<React.SetStateAction<number>>;
-  title: string;
-}
-
-const ProductLightbox = ({
-  isOpen,
-  onClose,
-  images,
-  activeIndex,
-  setActiveIndex,
-  title,
-}: ProductLightboxProps) => {
-  const dialogRef = useModalFocus(isOpen, onClose);
-  useEffect(() => {
-    if (!isOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "ArrowLeft") setActiveIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
-      if (e.key === "ArrowRight") setActiveIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [isOpen, images.length, onClose, setActiveIndex]);
-
-  if (!isOpen || !images || images.length === 0) return null;
-
-  return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-3 sm:p-4 animate-in fade-in"
-      role="dialog"
-      aria-modal="true"
-      aria-label={`${title} image viewer`}
-      ref={dialogRef}
-      tabIndex={-1}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
-      {/* Close button */}
-      <button
-        onClick={onClose}
-        className="absolute right-3 top-3 sm:right-6 sm:top-6 rounded-full bg-white/10 p-2.5 sm:p-3 text-white hover:bg-white/20 transition-colors duration-200 cursor-pointer"
-        aria-label="Close lightbox"
-      >
-        <X className="h-5 w-5 sm:h-6 sm:w-6" />
-      </button>
-
-      {/* Navigation left */}
-      {images.length > 1 && (
-        <button
-          onClick={() => setActiveIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1))}
-          className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 rounded-full bg-white/10 p-2.5 sm:p-3 text-white hover:bg-white/20 transition-colors duration-200 cursor-pointer"
-          aria-label="Previous image"
-        >
-          <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6" />
-        </button>
-      )}
-
-      {/* Main Showcase Image */}
-      <div className="max-h-[85vh] max-w-[95vw] sm:max-w-[85vw] overflow-hidden rounded-xl bg-neutral-900 border border-white/10 shadow-2xl flex flex-col justify-center items-center">
-        <img
-          src={images[activeIndex]}
-          alt={`${title} slide`}
-          decoding="async"
-          className="max-h-[70vh] sm:max-h-[75vh] w-auto max-w-full object-contain"
-        />
-        {/* Caption */}
-        <div className="w-full bg-neutral-900/90 py-2.5 sm:py-3 text-center type-label font-medium text-white/80 border-t border-white/5 text-xs sm:text-sm">
-          Image {activeIndex + 1} of {images.length}: {title}
-        </div>
-      </div>
-
-      {/* Navigation right */}
-      {images.length > 1 && (
-        <button
-          onClick={() => setActiveIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1))}
-          className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 rounded-full bg-white/10 p-2.5 sm:p-3 text-white hover:bg-white/20 transition-colors duration-200 cursor-pointer"
-          aria-label="Next image"
-        >
-          <ChevronRight className="h-5 w-5 sm:h-6 sm:w-6" />
-        </button>
-      )}
-    </div>
-  );
-};
-
 export const ProductDetailPage = () => {
   const { slug } = useParams<{ slug: string }>();
-  const product = slug ? getProductBySlug(slug) : undefined;
-  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
-  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const product = getProductDetails(slug);
+  // Tied to the product, so going back to another one never leaves its viewer open.
+  const [openPhoto, setOpenPhoto] = useState<{ slug: string; index: number } | null>(null);
 
   if (!product) {
     return <NotFoundPage />;
@@ -296,8 +206,7 @@ export const ProductDetailPage = () => {
   const allImages = gallery && gallery.length > 0 ? gallery : [product.imageUrl];
 
   const handleOpenLightbox = (index: number) => {
-    setSelectedImageIndex(index);
-    setLightboxOpen(true);
+    setOpenPhoto({ slug: product.slug, index });
   };
 
   return (
@@ -325,14 +234,15 @@ export const ProductDetailPage = () => {
       <ProductHowToApply product={product} />
       <ProductBenefits product={product} />
       <ProductComparisonTable comparison={product.comparison} />
-      <ProductLightbox
-        isOpen={lightboxOpen}
-        onClose={() => setLightboxOpen(false)}
-        images={allImages}
-        activeIndex={selectedImageIndex}
-        setActiveIndex={setSelectedImageIndex}
-        title={product.title}
-      />
+      {openPhoto?.slug === product.slug && (
+        <PhotoViewer
+          images={allImages}
+          index={openPhoto.index}
+          onIndexChange={(index) => setOpenPhoto({ slug: product.slug, index })}
+          onClose={() => setOpenPhoto(null)}
+          title={product.title}
+        />
+      )}
       <CtaBand
         title={`Interested in ${product.title}?`}
         text="Talk to our team about quantities, custom formulations, and supply agreements."

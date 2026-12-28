@@ -4,7 +4,6 @@ import { LoaderCircle, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { toast } from "@/components/ui/sonner";
 
 interface InquiryFormProps {
   title?: string;
@@ -14,9 +13,20 @@ interface InquiryFormProps {
   formId?: string;
 }
 
+const FIELD_LABELS: Record<string, string> = {
+  name: "Name",
+  company: "Company",
+  email: "Email",
+  phone: "Phone",
+  interest: "Inquiry type",
+  message: "What do you need?",
+};
+
+const CALL_OR_EMAIL = "call us on +91 98250 45894 or email info@jkfertilizers.com";
+
 export const InquiryForm = ({
-  title = "Start your B2B inquiry",
-  description = "Tell us what you need and our team will reply within 24 hours.",
+  title = "Send an inquiry",
+  description = "For a quote, include the product, quantity and delivery location. We reply within 24 hours.",
   className = "",
   submitLabel = "Send inquiry",
   formId = "mjybrvgp",
@@ -24,9 +34,20 @@ export const InquiryForm = ({
   const [submitting, setSubmitting] = useState(false);
   const [succeeded, setSucceeded] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-  const [consent, setConsent] = useState(true);
+  const [consent, setConsent] = useState(false);
 
   const messageRef = useRef<HTMLTextAreaElement>(null);
+  const nameRef = useRef<HTMLInputElement>(null);
+  const consentRef = useRef<HTMLInputElement>(null);
+  const receivedRef = useRef<HTMLHeadingElement>(null);
+  const wasSent = useRef(false);
+
+  // The form and its confirmation replace each other, which would drop keyboard focus.
+  useEffect(() => {
+    if (succeeded) receivedRef.current?.focus();
+    else if (wasSent.current) nameRef.current?.focus();
+    wasSent.current = succeeded;
+  }, [succeeded]);
 
   // The homepage quote form hands over ?product= and ?tonnes=.
   useEffect(() => {
@@ -41,12 +62,13 @@ export const InquiryForm = ({
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (submitting) return;
     setErrorMessage("");
 
     if (!consent) {
-      const msg = "Please check the consent box to allow us to contact you.";
+      const msg = "Tick the consent box so we can contact you about your inquiry.";
       setErrorMessage(msg);
-      toast.error(msg);
+      consentRef.current?.focus();
       return;
     }
 
@@ -67,25 +89,24 @@ export const InquiryForm = ({
           Accept: "application/json",
         },
         body: JSON.stringify(data),
+        signal: AbortSignal.timeout(20000),
       });
 
       const result = await response.json().catch(() => ({}));
 
       if (response.ok) {
         setSucceeded(true);
-        toast.success("Inquiry sent successfully! Our team will contact you shortly.");
       } else {
-        const errorText =
-          result?.errors?.map((err: { message: string }) => err.message).join(", ") ||
-          result?.error ||
-          "We couldn't send your inquiry. Please call us directly at +91 98250 45894 or email info@jkfertilizers.com.";
-        setErrorMessage(errorText);
-        toast.error(errorText);
+        const fields = (result?.errors ?? []).map((err: { field?: string }) => err.field && (FIELD_LABELS[err.field] ?? err.field)).filter(Boolean);
+        setErrorMessage(
+          fields.length
+            ? `Your inquiry wasn't sent. Check these fields and try again: ${fields.join(", ")}`
+            : `Your inquiry wasn't sent. Try again in a few minutes, or ${CALL_OR_EMAIL}.`,
+        );
       }
-    } catch (err) {
-      const fallbackMsg = "Network error. Please call our team directly at +91 9825045894 or email info@jkfertilizers.com.";
-      setErrorMessage(fallbackMsg);
-      toast.error(fallbackMsg);
+    } catch {
+      // The connection can drop after the inquiry arrives, so this does not claim it was lost.
+      setErrorMessage(`We couldn't confirm that your inquiry was sent. Check your connection and try again, or ${CALL_OR_EMAIL}.`);
     } finally {
       setSubmitting(false);
     }
@@ -93,10 +114,10 @@ export const InquiryForm = ({
 
   if (succeeded) {
     return (
-      <div className={`on-light rounded-lg bg-white p-8 text-ink space-y-4 ${className}`} aria-live="polite">
-        <h2 className="font-heading text-3xl font-bold">Inquiry received</h2>
+      <div className={`on-light rounded-lg bg-white p-8 text-ink space-y-4 ${className}`}>
+        <h2 ref={receivedRef} tabIndex={-1} className="scroll-mt-28 font-heading text-3xl font-bold outline-none">Inquiry received</h2>
         <p className="type-body text-muted-foreground max-w-md">
-          Our technical sales team will reply within 24 hours. Need an answer sooner? Call us at{" "}
+          We'll reply within 24 hours. Need an answer sooner? Call{" "}
           <a href="tel:+919825045894" className="font-semibold text-primary hover:underline">+91 98250 45894</a>.
         </p>
         <Button
@@ -106,7 +127,7 @@ export const InquiryForm = ({
           }}
           className="cursor-pointer"
         >
-          Send Another Inquiry
+          Send another inquiry
         </Button>
       </div>
     );
@@ -131,10 +152,12 @@ export const InquiryForm = ({
         <div className="space-y-1.5">
           <label className="text-base font-semibold" htmlFor="name">Name</label>
           <Input
+            ref={nameRef}
             id="name"
             name="name"
+            autoComplete="name"
+            maxLength={100}
             placeholder="Your full name"
-           
             required
             data-testid="inquiry-form-name-input"
           />
@@ -144,8 +167,9 @@ export const InquiryForm = ({
           <Input
             id="company"
             name="company"
+            autoComplete="organization"
+            maxLength={150}
             placeholder="Company or farm name"
-           
             data-testid="inquiry-form-company-input"
           />
         </div>
@@ -155,8 +179,9 @@ export const InquiryForm = ({
             id="email"
             name="email"
             type="email"
+            autoComplete="email"
+            maxLength={254}
             placeholder="name@company.com"
-           
             required
             data-testid="inquiry-form-email-input"
           />
@@ -169,8 +194,9 @@ export const InquiryForm = ({
             type="tel"
             inputMode="tel"
             autoComplete="tel"
+            pattern="[\p{Nd}+\(\)\-.\s]{7,20}"
+            title="Enter a phone number, for example +91 98250 45894"
             placeholder="+91 98250 45894"
-           
             required
             data-testid="inquiry-form-phone-input"
           />
@@ -182,25 +208,28 @@ export const InquiryForm = ({
         <select
           id="interest"
           name="interest"
-          defaultValue="Distributor / B2B partnership"
+          defaultValue="Product quote or bulk order"
           className="h-12 w-full rounded-lg border border-input bg-white px-3 text-base"
           data-testid="inquiry-form-interest-select"
         >
-          <option>Distributor / B2B partnership</option>
-          <option>Custom formulation requirement</option>
+          <option>Product quote or bulk order</option>
+          <option>Advice for my crop</option>
+          <option>Custom formulation</option>
           <option>Contract manufacturing</option>
-          <option>Packaging / private label support</option>
-          <option>Plant visit / capability discussion</option>
+          <option>Packaging or private label</option>
+          <option>Distributor or partnership</option>
+          <option>Plant visit</option>
         </select>
       </div>
 
       <div className="mt-3 space-y-1.5 sm:mt-4">
-        <label className="text-base font-semibold" htmlFor="message">Project details</label>
+        <label className="text-base font-semibold" htmlFor="message">What do you need?</label>
         <Textarea
           ref={messageRef}
           id="message"
           name="message"
-          placeholder="Tell us about your product, expected volume, or partnership requirement."
+          maxLength={5000}
+          placeholder="For example: PROM, 20 tonnes, delivered to Rajkot"
           className="min-h-36"
           required
           data-testid="inquiry-form-message-textarea"
@@ -212,9 +241,12 @@ export const InquiryForm = ({
         data-testid="inquiry-form-consent-wrapper"
       >
         <input
+          ref={consentRef}
           type="checkbox"
           name="consent"
           checked={consent}
+          aria-invalid={errorMessage !== "" && !consent}
+          aria-describedby={errorMessage && !consent ? "inquiry-error" : undefined}
           onChange={(e) => {
             setConsent(e.target.checked);
             if (e.target.checked) setErrorMessage("");
@@ -228,7 +260,7 @@ export const InquiryForm = ({
       </label>
 
       {errorMessage && (
-        <div role="alert" className="mt-3 flex items-center gap-2 rounded-lg border border-destructive/40 bg-destructive/10 p-3.5 text-base font-medium text-destructive">
+        <div id="inquiry-error" role="alert" className="mt-3 flex items-center gap-2 rounded-lg border border-destructive/40 bg-destructive/10 p-3.5 text-base font-medium text-destructive">
           <AlertCircle className="h-4 w-4 shrink-0" />
           <span>{errorMessage}</span>
         </div>
@@ -238,8 +270,9 @@ export const InquiryForm = ({
         <Button
           type="submit"
           size="lg"
-          className="w-full cursor-pointer sm:w-auto"
-          disabled={submitting}
+          className="w-full cursor-pointer aria-disabled:opacity-50 sm:w-auto"
+          // Not `disabled`: that would throw keyboard focus away while sending.
+          aria-disabled={submitting}
           data-testid="inquiry-form-submit-button"
         >
           {submitting ? (
@@ -251,9 +284,6 @@ export const InquiryForm = ({
             submitLabel
           )}
         </Button>
-        <p className="type-body-sm text-muted-foreground" data-testid="inquiry-form-status-message">
-          Priority response for product, manufacturing, and distribution inquiries.
-        </p>
       </div>
     </form>
   );

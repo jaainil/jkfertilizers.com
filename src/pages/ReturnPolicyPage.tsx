@@ -101,7 +101,7 @@ export const ReturnPolicyPage = () => (
           <h2 className="font-heading text-3xl font-bold">Need Return Assistance?</h2>
           <p className="mt-2 type-body">Have an order number or questions about a product batch? Our support desk replies within 24 hours.</p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <Button asChild><Link to="/contact">Contact Support</Link></Button>
+            <Button asChild><Link to="/contact">Contact us</Link></Button>
             <Button asChild variant="outline"><a href="mailto:sales@jkfertilizers.com">Email Sales Team</a></Button>
           </div>
         </div>

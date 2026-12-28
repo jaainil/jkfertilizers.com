@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/PageHero";
+import { Photo } from "@/components/Photo";
 import { CtaBand, FactRows, Heading, wrap } from "@/components/blocks";
 import { SEOHead } from "@/components/SEOHead";
 import { organizationSchema, portfolioPageSchema, portfolioItemListSchema } from "@/data/seoSchemas";
@@ -85,18 +86,18 @@ export const PortfolioPage = () => (
       imageSrc="/images/about-3.webp"
       imageAlt="J K Fertilizers building in Vasad"
       primaryCta={<Button asChild variant="haldi" size="lg"><Link to="/products">View all products</Link></Button>}
-      secondaryCta={<Button asChild variant="outlineLight" size="lg"><Link to="/contact">Get in touch</Link></Button>}
+      secondaryCta={<Button asChild variant="outlineLight" size="lg"><Link to="/contact">Contact us</Link></Button>}
     />
 
     <section className={`${wrap} py-20 lg:py-28`}>
       <Heading>What the plant makes possible</Heading>
       <ul className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-6">
         {portfolioItems.map((item, i) => {
-          // Rows of two wide, then three narrow, so the plant photos get the space.
-          const wide = [0, 1, 5, 6].includes(i);
+          // Three narrow only in the second row, so nine items fill every row.
+          const wide = [0, 1, 5, 6, 7, 8].includes(i);
           return (
             <li key={item.title} className={wide ? "lg:col-span-3" : "lg:col-span-2"}>
-              <img src={item.image} alt="" width={800} height={600} loading="lazy" decoding="async" className={`w-full rounded-lg object-cover ${wide ? "aspect-[16/10]" : "aspect-[4/3]"}`} />
+              <Photo src={item.image} sizes={`(min-width: 1024px) ${wide ? 41 : 27}rem, (min-width: 640px) 47vw, calc(100vw - 2.5rem)`} alt="" width={800} height={600} loading="lazy" decoding="async" className={`w-full rounded-lg object-cover ${wide ? "aspect-[16/10]" : "aspect-[4/3]"}`} />
               <h3 className="mt-4 font-heading text-2xl font-bold leading-tight">{item.title}</h3>
               <p className="mt-2 max-w-[56ch] type-body-sm text-muted-foreground">{item.desc}</p>
             </li>

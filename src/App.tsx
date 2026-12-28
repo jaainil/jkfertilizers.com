@@ -4,9 +4,9 @@ import { useLocation, useRoutes } from "react-router-dom";
 import ReactGA from "react-ga4";
 
 import { SiteShell } from "@/components/SiteShell";
-import { RouteProgressBar } from "@/components/RouteProgressBar";
+import { PageLoadingBar } from "@/components/PageLoadingBar";
 import { PageTransition } from "@/components/PageTransition";
-import { Toaster } from "@/components/ui/sonner";
+import { PageErrorBoundary } from "@/components/PageErrorBoundary";
 import { HomePage } from "@/components/HomePage";
 
 const AboutPage = lazy(() => import("@/pages/AboutPage").then(({ AboutPage }) => ({ default: AboutPage })));
@@ -59,15 +59,18 @@ export const staticPagePaths = routes
 
 const AppRoutes = () => {
   const page = useRoutes(routes);
+  const { pathname } = useLocation();
 
   return (
     <SiteShell>
-      <RouteProgressBar />
+      <PageLoadingBar />
       <AnalyticsTracker />
       <PageTransition>
-        <Suspense fallback={<p role="status" className="mx-auto min-h-[50vh] max-w-7xl px-4 py-12 text-muted-foreground">Loading page…</p>}>
-          {page}
-        </Suspense>
+        <PageErrorBoundary resetKey={pathname}>
+          <Suspense fallback={<p role="status" className="mx-auto min-h-[50vh] max-w-7xl px-4 py-12 text-muted-foreground">Loading page…</p>}>
+            {page}
+          </Suspense>
+        </PageErrorBoundary>
       </PageTransition>
     </SiteShell>
   );
@@ -77,7 +80,6 @@ export default function App() {
   return (
     <HelmetProvider>
       <AppRoutes />
-      <Toaster position="top-right" />
     </HelmetProvider>
   );
 }

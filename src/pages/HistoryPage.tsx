@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/PageHero";
+import { Photo } from "@/components/Photo";
 import { CtaBand, Heading, wrap } from "@/components/blocks";
 import { SEOHead } from "@/components/SEOHead";
 import { organizationSchema, historyPageSchema } from "@/data/seoSchemas";
@@ -74,7 +75,7 @@ export const HistoryPage = () => (
       description="Two decades of continuous investment in granulation engineering, quality testing, and agricultural manufacturing infrastructure."
       imageSrc="/images/drone-view-3.webp"
       imageAlt="Aerial view of the J K Fertilizers manufacturing complex among fields"
-      primaryCta={<Button asChild variant="haldi" size="lg"><Link to="/contact">Work with us</Link></Button>}
+      primaryCta={<Button asChild variant="haldi" size="lg"><Link to="/contact">Contact us</Link></Button>}
       secondaryCta={<Button asChild variant="outlineLight" size="lg"><Link to="/about">Our team and values</Link></Button>}
     />
 
@@ -84,11 +85,11 @@ export const HistoryPage = () => (
         {timeline.map((item, index) => (
           <li key={item.year} className="group grid gap-6 lg:grid-cols-[14rem_26px_1fr] lg:gap-10">
             <p className="font-heading text-6xl font-extrabold leading-none tracking-tight text-leaf-deep lg:pt-1 lg:text-right lg:text-7xl">{item.year}</p>
-            <div aria-hidden="true" className="hidden bg-[radial-gradient(circle,transparent_2.5px,var(--color-cloth)_3px_5.5px,transparent_6px)] bg-size-[26px_22px] bg-repeat-y lg:block" />
+            <div aria-hidden="true" className="hidden bg-[radial-gradient(circle,transparent_2.5px,var(--color-cloth)_3px_5.5px,transparent_6px)] bg-size-[26px_22px] bg-repeat-round lg:block" />
             <div className={`grid gap-6 sm:grid-cols-2 sm:gap-10 ${index < timeline.length - 1 ? "lg:pb-20" : ""}`}>
-              <img src={item.image} alt="" width={800} height={600} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-lg object-cover" />
+              <Photo src={item.image} sizes="(min-width: 1024px) 31rem, (min-width: 640px) 46vw, calc(100vw - 2.5rem)" alt="" width={800} height={600} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-lg object-cover" />
               <div>
-                <h3 className="font-heading text-3xl font-bold leading-tight">{item.title}</h3>
+                <h3 className="font-heading text-3xl font-bold leading-tight text-balance">{item.title}</h3>
                 <p className="mt-3 max-w-[48ch] type-body-sm text-muted-foreground">{item.description}</p>
               </div>
             </div>
@@ -104,7 +105,7 @@ export const HistoryPage = () => (
         <ul className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2">
           {machineryGallery.map((item) => (
             <li key={item.title}>
-              <img src={item.src} alt="" width={800} height={500} loading="lazy" decoding="async" className="aspect-[16/10] w-full rounded-lg object-cover" />
+              <Photo src={item.src} sizes="(min-width: 1024px) 41rem, (min-width: 640px) 47vw, calc(100vw - 2.5rem)" alt="" width={800} height={500} loading="lazy" decoding="async" className="aspect-[16/10] w-full rounded-lg object-cover" />
               <h3 className="mt-4 font-heading text-2xl font-bold">{item.title}</h3>
               <p className="mt-1 max-w-[52ch] type-body-sm text-white/85">{item.desc}</p>
             </li>
@@ -116,8 +117,8 @@ export const HistoryPage = () => (
     <CtaBand
       title="Twenty years of granulation, one address"
       text="The same Vasad plant has run since 2006. Ask us for the capacity, specifications, and lead times that fit your requirement."
-      primary={{ label: "Contact our team", to: "/contact" }}
-      secondary={{ label: "Explore our products", to: "/products" }}
+      primary={{ label: "Contact us", to: "/contact" }}
+      secondary={{ label: "View products", to: "/products" }}
     />
   </>
 );

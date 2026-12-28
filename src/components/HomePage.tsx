@@ -1,10 +1,11 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowRight, ChevronLeft, ChevronRight, Phone } from "lucide-react";
-import { products, getProductBySlug, getProductDish, type Product } from "@/data/products";
+import { products, getProductBySlug, type Product } from "@/data/products";
 import { BandhaniField } from "@/components/BandhaniField";
-import { Dish } from "@/components/Dish";
+import { Dish, preloadDish } from "@/components/Dish";
 import { InquiryForm } from "@/components/InquiryForm";
+import { Photo } from "@/components/Photo";
 import { InsightCard } from "@/components/InsightCard";
 import { ServiceRows } from "@/components/ServiceRows";
 import { FactRows, Faqs, Heading, Quotes, wrap } from "@/components/blocks";
@@ -12,20 +13,16 @@ import { SEOHead } from "@/components/SEOHead";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { organizationSchema, websiteSchema, buildFaqSchema } from "@/data/seoSchemas";
-import { company as site } from "@/data/siteData";
+import { company } from "@/data/siteData";
 import { getAllBlogs } from "@/lib/content";
 import plantFloor from "@/content/services/job-work-services/DSC00459-scaled.webp";
 
-const company = {
-  name: "J K Fertilizers",
+const home = {
   heroTitle: "Organic Fertilizer & Granule Manufacturer in Gujarat",
   heroSubtitle:
     "Manufacturing FCO-approved Organic Manure, PROM, PDM, and custom mineral-coated granules with 700 MT/day processing capacity in Vasad, Anand.",
   aboutDetails:
     "Founded in 2006 in Anand, Gujarat, J K Fertilizers manufactures FCO-approved organic fertilizers, mineral base granules, and customized bio-inoculated products. With a 700 MT/day processing complex in Vasad, we supply bulk agricultural inputs, private-label packaging, and toll manufacturing for agribusiness brands across India.",
-  phoneRaw: "+919825045894",
-  founder: "Mr. Akash Dadhania",
-  founderTitle: "Founder & Director",
 };
 
 const insightPosts = getAllBlogs().slice(0, 3);
@@ -71,6 +68,8 @@ const faqs = [
 
 const firstProduct = Math.max(0, products.findIndex((p) => p.slug === "pancharatna-base-granules"));
 
+const CENTRE_DISH = "(min-width: 1024px) 14rem, (min-width: 640px) 11rem, 8rem";
+
 const HomeHero = () => {
   const [active, setActive] = useState(firstProduct);
   const [touched, setTouched] = useState(false);
@@ -81,21 +80,21 @@ const HomeHero = () => {
     setActive(index);
   };
 
-  // Fetch the large dishes after the first pick so later switches are instant.
+  // After the first pick, fetch the dishes on either side so the arrows feel instant.
   useEffect(() => {
     if (!touched) return;
-    products.forEach((p) => { new Image().src = getProductDish(p, "lg"); });
-  }, [touched]);
+    for (const by of [1, -1]) preloadDish(products[(active + by + products.length) % products.length], CENTRE_DISH);
+  }, [touched, active]);
 
   return (
     <section className="on-cloth relative overflow-hidden bg-cloth text-white" data-testid="home-hero">
       <div className={`${wrap} relative grid gap-6 pb-10 pt-10 lg:min-h-[44rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:pb-16 lg:pt-14`}>
         <div className="relative z-10 self-center">
-          <h1 className="font-heading type-hero-h1 font-extrabold">{company.heroTitle}</h1>
-          <p className="mt-6 max-w-[46ch] type-body text-white/90">{company.heroSubtitle}</p>
+          <h1 className="font-heading type-hero-h1 font-extrabold">{home.heroTitle}</h1>
+          <p className="mt-6 max-w-[46ch] type-body text-white/90">{home.heroSubtitle}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button asChild variant="haldi" size="lg" id="home-primary-action">
-              <Link to="/products">Explore products</Link>
+              <Link to="/products">View products</Link>
             </Button>
             <Button asChild variant="outlineLight" size="lg">
               <a href={`tel:${company.phoneRaw}`}><Phone aria-hidden="true" /> Call us</a>
@@ -109,7 +108,7 @@ const HomeHero = () => {
             <BandhaniField index={active} className="absolute inset-0 aspect-square w-full" />
             <div className="absolute left-0 top-0 aspect-square w-full">
               <Link to={`/products/${product.slug}`} className="absolute left-1/2 top-1/2 block w-[31%] -translate-x-1/2 -translate-y-1/2 rounded-full" aria-label={`See ${product.title}`}>
-                <Dish key={product.slug} product={product} size="lg" eager className={touched ? "dish-roll w-full" : "w-full"} />
+                <Dish key={product.slug} product={product} size="lg" sizes={CENTRE_DISH} eager className={touched ? "dish-roll w-full" : "w-full"} />
               </Link>
               <ul aria-label="Choose a product">
                 {products.map((p, i) => {
@@ -141,7 +140,7 @@ const HomeHero = () => {
         </div>
 
         <div className="relative z-10 lg:absolute lg:bottom-5 lg:right-8 lg:rounded-[2.25rem] lg:bg-cloth-deep lg:p-3">
-          <p className="mb-2 text-center text-base font-semibold">Pick a dish to see what we make</p>
+          <p className="mb-2 text-center text-base font-semibold">Pick a product to see its granules</p>
           <div className="flex items-center justify-center gap-2 lg:justify-end">
             <button type="button" onClick={() => choose((active + products.length - 1) % products.length)} aria-label="Previous product" className="grid size-12 shrink-0 cursor-pointer place-items-center rounded-full bg-cloth-deep lg:bg-cloth hover:bg-leaf hover:text-ink lg:hover:bg-leaf">
               <ChevronLeft aria-hidden="true" className="size-6" />
@@ -179,7 +178,7 @@ const HomeRoutes = () => {
         <div aria-hidden="true" className="dot-border" />
         <div className="px-5 pb-16 pt-12 sm:px-8 lg:ml-auto lg:max-w-[35rem] lg:py-20 lg:pr-14">
           <h2 className="font-heading type-section-h2 font-bold">Buying in bulk?</h2>
-          <p className="mt-4 type-body">Pick a product and a quantity. Technical sales replies within 24 hours.</p>
+          <p className="mt-4 type-body">Pick a product and a quantity. We reply within 24 hours.</p>
           <form onSubmit={submit} className="mt-8 grid gap-5">
             <label className="grid gap-2 font-semibold">
               Product
@@ -207,7 +206,7 @@ const HomeRoutes = () => {
                   <Dish product={p} className="w-full" />
                   <span>
                     <span className="block font-heading text-2xl font-bold leading-tight underline-offset-4 group-hover:underline">{p.title}</span>
-                    {p.howToApply[0] && <span className="mt-1 block text-base leading-snug">{p.howToApply[0].detail}</span>}
+                    {p.firstStep && <span className="mt-1 block text-base leading-snug">{p.firstStep}</span>}
                   </span>
                 </Link>
               </li>
@@ -236,7 +235,7 @@ const HomeProducts = () => {
               {products.filter((p) => p.category === name).map((p) => (
                 <li key={p.slug}>
                   <Link to={`/products/${p.slug}`} className="group block">
-                    <Dish product={p} size="lg" className="w-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-[24deg] motion-reduce:transform-none" />
+                    <Dish product={p} size="lg" sizes="(min-width: 1024px) 15rem, (min-width: 640px) 30vw, 44vw" className="w-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-[24deg] motion-reduce:transform-none" />
                     <span className="mt-3 block text-lg font-semibold leading-snug underline-offset-4 group-hover:underline">{p.title}</span>
                   </Link>
                 </li>
@@ -252,13 +251,13 @@ const HomeProducts = () => {
 const HomePlant = () => (
   <section className="on-cloth bg-cloth text-white">
     <div className="relative">
-      <img src={plantFloor} alt="Workers beside the rotary drum granulation line at the Vasad plant" width={1600} height={900} loading="lazy" decoding="async" className="h-[24rem] w-full object-cover sm:h-[34rem] lg:h-[44rem]" />
+      <Photo src={plantFloor} sizes="(min-width: 640px) max(100vw, 52rem), 36rem" alt="Workers beside the rotary drum granulation line at the Vasad plant" width={1600} height={900} loading="lazy" decoding="async" className="h-[24rem] w-full object-cover sm:h-[34rem] lg:h-[44rem]" />
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 bg-cloth"><div className="dot-border" /></div>
     </div>
     <div className={`${wrap} grid gap-8 py-16 lg:grid-cols-[1fr_1.2fr] lg:gap-20 lg:py-24`}>
       <Heading>Manufacturing in Vasad since 2006</Heading>
       <div className="max-w-[62ch]">
-        <p className="type-body">{company.aboutDetails}</p>
+        <p className="type-body">{home.aboutDetails}</p>
         <p className="mt-5 type-body">
           We are a manufacturer, not a trader: every granule is produced at our Vasad plant, coated to customer specification, and tested per batch. Stock is kept in 100,000 sq ft of covered warehousing.
         </p>
@@ -271,7 +270,7 @@ const HomePlant = () => (
 
 const HomeTesting = () => (
   <section className={`${wrap} grid gap-12 py-20 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:gap-20 lg:py-28`}>
-    <img src="/images/dsc00371.webp" alt="Testing bench in the J K Fertilizers laboratory" width={1200} height={800} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-lg object-cover" />
+    <Photo src="/images/dsc00371.webp" alt="Testing bench in the J K Fertilizers laboratory" width={1200} height={800} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-lg object-cover" />
     <div>
       <Heading lead="We run batch-level QC in our own lab. Every lot gets these three checks before dispatch.">Tested before it leaves the plant</Heading>
       <div className="mt-10"><FactRows items={batchChecks} /></div>
@@ -329,18 +328,14 @@ const HomeContact = () => (
           Tell us what you need
         </Heading>
         <p className="mt-10">
-          <a href={`tel:${company.phoneRaw}`} className="font-heading text-4xl font-extrabold text-haldi hover:underline lg:text-5xl">{site.phoneDisplay}</a>
+          <a href={`tel:${company.phoneRaw}`} className="font-heading text-4xl font-extrabold text-haldi hover:underline lg:text-5xl">{company.phoneDisplay}</a>
         </p>
-        <p className="mt-3 flex flex-col items-start gap-1 text-lg">
-          {site.emails.map((email) => <a key={email} href={`mailto:${email}`} className="underline underline-offset-4 hover:text-haldi">{email}</a>)}
+        <p className="mt-3 flex flex-col items-start text-lg">
+          {company.emails.map((email) => <a key={email} href={`mailto:${email}`} className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-haldi">{email}</a>)}
         </p>
-        <address className="mt-6 max-w-[38ch] type-body not-italic text-white/90">{site.address}</address>
+        <address className="mt-6 max-w-[38ch] type-body not-italic text-white/90">{company.address}</address>
       </div>
-      <InquiryForm
-        title="Send us a message"
-        description="Share your product specs, expected tonnage, or partnership requirement. Our technical sales team will reply within 24 hours."
-        submitLabel="Send inquiry"
-      />
+      <InquiryForm />
     </div>
   </section>
 );

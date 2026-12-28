@@ -5,7 +5,7 @@
 
 const SITE_URL = "https://jkfertilizers.com";
 const LOGO_URL = `${SITE_URL}/logo.webp`;
-const OG_IMAGE_URL = `${SITE_URL}/og-image.webp`;
+const OG_IMAGE_URL = `${SITE_URL}/og/home.jpg`;
 
 // ─── Schema.org Type Definitions ───────────────────────────────────────────────
 
@@ -514,7 +514,7 @@ export function buildFaqSchema(items: { q: string; a: string }[]): FAQPage {
 /* ─────────────────────────────────────────────
    5. Quote-only product catalog
    ───────────────────────────────────────────── */
-export function buildProductSchema(product: import('./products').Product): Product {
+export function buildProductSchema(product: import('./productDetails').ProductDetails): Product {
   return {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -566,7 +566,7 @@ export function buildProductSchema(product: import('./products').Product): Produ
 /* ─────────────────────────────────────────────
    6. Product HowTo schema builder
    ───────────────────────────────────────────── */
-export function buildProductHowToSchema(product: import('./products').Product): HowTo | null {
+export function buildProductHowToSchema(product: import('./productDetails').ProductDetails): HowTo | null {
   if (!product.howToApply || product.howToApply.length === 0) return null;
   return {
     "@context": "https://schema.org",
@@ -1096,9 +1096,9 @@ export const commitmentPageSchema = {
   "@type": "WebPage",
   "@id": `${SITE_URL}/commitment#commitmentpage`,
   url: `${SITE_URL}/commitment`,
-  name: "Our Commitment to Sustainability & Quality: J K Fertilizers",
+  name: "Fertilizer Quality Testing & FCO Approval: J K Fertilizers",
   description:
-    "J K Fertilizers' commitment to sustainable soil fertility, FCO-approved organic manufacturing, and reliable B2B supply. Anand, Gujarat.",
+    "See how J K Fertilizers tests every production run: raw materials, moisture and crush strength. FCO-approved manufacturing in Vasad, Anand, Gujarat.",
   mainEntity: { "@id": `${SITE_URL}/#organization` },
   inLanguage: "en-IN",
   breadcrumb: {

@@ -9,65 +9,19 @@
  * Then run `bun run sitemap` to regenerate sitemap.xml.
  */
 
-import type { ComponentType } from "react";
+import productIndex from "virtual:content/products";
 
-export interface HowToApplyStep {
-  step: string;
-  title: string;
-  detail: string;
-}
-
-export interface ProductBenefit {
-  title: string;
-  detail: string;
-}
-
-export interface ProductSpec {
-  label: string;
-  value: string;
-}
-
-export interface ComparisonRow {
-  feature: string;
-  traditional: string;
-  ours: string;
-}
-
-export interface ProductComparison {
-  title?: string;
-  headers?: {
-    feature?: string;
-    traditional?: string;
-    ours?: string;
-  };
-  rows: ComparisonRow[];
-}
-
+/** What menus and cards need. Specifications and long text are in productDetails.ts. */
 export interface Product {
   slug: string;
   title: string;
-  seoTitle?: string;
-  seoDescription?: string;
   imageUrl: string;
-  summary: string;
   fit: string[];
   category: string;
   tagline: string;
-  description: string;
-  howToApply: HowToApplyStep[];
-  benefits: ProductBenefit[];
-  specs: ProductSpec[];
-  comparison?: ProductComparison;
-  gallery?: string[];
-  Component?: ComponentType;
+  /** Detail of the first "how to apply" step: the dose, for the organic fertilizers. */
+  firstStep?: string;
 }
-
-interface ProductModule {
-  frontmatter: Record<string, unknown>;
-  default: ComponentType;
-}
-
-const productModules = import.meta.glob("../content/products/*/index.mdx", { eager: true });
 
 // Auto-discover images from each product folder — adding a file to the folder
 // automatically includes it in the gallery.
@@ -88,17 +42,11 @@ for (const [path, url] of Object.entries(imageModules)) {
 }
 for (const imgs of Object.values(galleryBySlug)) imgs.sort();
 
-export const products: Product[] = Object.entries(productModules).map(
-  ([path, mod]: [string, ProductModule]) => {
-    const slug = path.replace("../content/products/", "").replace("/index.mdx", "");
-    const fm = { ...mod.frontmatter } as Record<string, unknown>;
-    // imageUrl may be a local filename inside the product folder — resolve it.
-    if (typeof fm.imageUrl === "string" && !fm.imageUrl.startsWith("/")) {
-      fm.imageUrl = urlByFile[slug]?.[fm.imageUrl] ?? "";
-    }
-    return { slug, ...fm, Component: mod.default } as Product;
-  }
-);
+export const products = Object.entries(productIndex).map(([slug, card]) => {
+  // imageUrl may be a local filename inside the product folder — resolve it.
+  const imageUrl = String(card.imageUrl ?? "");
+  return { slug, ...card, imageUrl: imageUrl.startsWith("/") ? imageUrl : urlByFile[slug]?.[imageUrl] ?? "" } as Product;
+});
 
 export const getProductBySlug = (slug: string): Product | undefined =>
   products.find((p) => p.slug === slug);

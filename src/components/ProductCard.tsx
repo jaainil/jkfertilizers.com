@@ -4,10 +4,11 @@ import type { Product } from "@/data/products";
 
 /** Catalogue entry: the dish is the picture, the key spec sits under the name. */
 export const ProductCard = ({ product }: { product: Product }) => (
-  <Link to={`/products/${product.slug}`} className="group flex h-full gap-5 sm:block" aria-label={`View details and specifications for ${product.title}`}>
+  <Link to={`/products/${product.slug}`} className="group flex h-full gap-5 sm:block" aria-label={product.title}>
     <Dish
       product={product}
       size="lg"
+      sizes="(min-width: 640px) 18rem, 7rem"
       className="w-28 shrink-0 self-start transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-[24deg] motion-reduce:transform-none sm:w-full sm:max-w-72"
     />
     <span className="block sm:mt-5">

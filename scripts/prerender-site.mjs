@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build } from 'vite';
+import { createShareImages } from './share-images.mjs';
 
 const SITE_URL = 'https://jkfertilizers.com';
 
@@ -22,7 +23,8 @@ export async function prerenderSite({ root, build: { outDir } }) {
         rolldownOptions: { output: { entryFileNames: 'renderer.mjs' } },
       },
     });
-    const { pagePaths, renderDocument } = await import(pathToFileURL(join(output, 'renderer.mjs')).href);
+    const { pagePaths, renderDocument, shareCard } = await import(pathToFileURL(join(output, 'renderer.mjs')).href);
+    const drawShareImage = await createShareImages({ root, dist, shareCard });
     const sitemap = [];
 
     for (const path of pagePaths) {
@@ -49,8 +51,9 @@ export async function prerenderSite({ root, build: { outDir } }) {
       await writeFile(file, page);
 
       if (path !== '/404' && !head.includes('content="noindex')) {
-        // React already XML-escapes attribute values. Use the deployed image URL, not the MDX filename.
-        const image = head.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+        // The page's own photo, for image search. React already XML-escapes attribute values.
+        const image = head.match(/<meta name="thumbnail" content="([^"]+)"/)?.[1];
+        await drawShareImage({ path, main, photoUrl: image });
         const localImage = image?.startsWith(`${SITE_URL}/`);
         const imageEntry = image && (!localImage || existsSync(join(dist, new URL(image).pathname)))
           ? `\n    <image:image><image:loc>${image}</image:loc></image:image>`

@@ -45,7 +45,7 @@ For distribution networks operating across multiple states, the critical operati
 - Residual moisture percentage
 - Granule crush strength (kg/granule)
 - Bulk density (g/cc)
-- Active nutrient percentage (total N, P2O5, K2O, organic carbon, or mycorrhizal propagule counts)
+- Active nutrient percentage (total N, P₂O₅, K₂O, organic carbon, or mycorrhizal propagule counts)
 - Authorized laboratory sign-off
 
 When a retail dealer or farmer raises a technical query, comprehensive lot records enable prompt technical resolution.

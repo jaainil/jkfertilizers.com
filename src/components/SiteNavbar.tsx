@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useModalFocus } from "@/hooks/useModalFocus";
 import { Link, NavLink } from "react-router-dom";
 import { ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
@@ -30,11 +30,11 @@ interface NavItem {
 const navMenu: NavItem[] = [
   { label: "Home", path: "/", tKey: "nav.home" },
   {
-    label: "About Us",
+    label: "About us",
     tKey: "nav.about",
     children: [
-      { label: "About Us", path: "/about", tKey: "nav.about", description: "Our legacy, vision, and team commitment" },
-      { label: "Our History", path: "/history", tKey: "nav.history", description: "Milestones and growth since 2006" },
+      { label: "About us", path: "/about", tKey: "nav.about", description: "Our legacy, vision, and team commitment" },
+      { label: "Our history", path: "/history", tKey: "nav.history", description: "Milestones and growth since 2006" },
     ],
   },
   {
@@ -42,9 +42,9 @@ const navMenu: NavItem[] = [
     tKey: "nav.product",
     children: [],
   },
-  { label: "Our Services", path: "/services", tKey: "nav.services" },
+  { label: "Our services", path: "/services", tKey: "nav.services" },
   { label: "Blog", path: "/blog", tKey: "nav.blog" },
-  { label: "Contact Us", path: "/contact", tKey: "nav.contact" },
+  { label: "Contact us", path: "/contact", tKey: "nav.contact" },
 ];
 
 // Categories to merge into a single "Organic & Bio" column.
@@ -73,65 +73,133 @@ function buildMegaMenuGroups(): MegaMenuGroup[] {
   return orderedKeys.map((title) => ({ title, items: byCategory[title] }));
 }
 
-const panelState =
-  "invisible absolute top-full z-50 opacity-0 transition-[opacity,visibility] duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100";
-
 interface DesktopMenuProps {
-  menuForceClosed: boolean;
-  handleLinkClick: () => void;
+  label: string;
+  to: string;
+  className?: string;
+  panelClassName: string;
+  children: ReactNode;
 }
 
-const ProductsMenu = ({ menuForceClosed, handleLinkClick }: DesktopMenuProps) => (
-  <div className="group">
-    <NavLink to="/products" className={navLink}>
-      Products <ChevronDown aria-hidden="true" className="size-4" />
-    </NavLink>
-    <div className={`${panelState} inset-x-0 ${menuForceClosed ? "hidden" : ""}`} onClick={handleLinkClick}>
-      <div className="on-light bg-white text-ink shadow-[0_24px_40px_-12px_rgba(14,42,27,0.35)]">
-        <div className="mx-auto grid max-w-7xl grid-cols-[1fr_1fr_2fr] gap-10 px-8 py-8">
-          {buildMegaMenuGroups().map((group) => (
-            <div key={group.title}>
-              <p className="font-heading text-xl font-bold text-leaf-deep">{group.title}</p>
-              <ul className={`mt-3 grid gap-x-6 gap-y-1 ${group.items.length > 5 ? "grid-cols-2" : ""}`}>
-                {group.items.map((item) => (
-                  <li key={item.path}>
-                    <NavLink to={item.path} className="flex items-center gap-3 rounded-lg py-1.5 pr-2 text-base font-medium leading-snug hover:text-leaf-deep">
-                      <Dish product={item.product} className="size-10 shrink-0" />
-                      {item.label}
-                    </NavLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-        <div aria-hidden="true" className="dot-border [--dot:var(--color-cloth)]" />
+/**
+ * A link with a menu. The mouse opens it on hover; keyboard and touch use the arrow button,
+ * so tabbing along the bar does not run through every link inside. Escape always closes it.
+ */
+const DesktopMenu = ({ label, to, className = "", panelClassName, children }: DesktopMenuProps) => {
+  const [open, setOpen] = useState<false | "hover" | "click">(false);
+  const root = useRef<HTMLDivElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const leaving = useRef<number>(undefined);
+  const panelId = useId();
+
+  const close = () => {
+    clearTimeout(leaving.current);
+    setOpen(false);
+  };
+
+  useEffect(() => () => clearTimeout(leaving.current), []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (panel.current?.contains(document.activeElement)) toggle.current?.focus();
+      setOpen(false);
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      if (!root.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [open]);
+
+  return (
+    <div
+      ref={root}
+      className={`flex items-center ${className}`}
+      onPointerEnter={(e) => {
+        if (e.pointerType !== "mouse") return;
+        clearTimeout(leaving.current);
+        setOpen((v) => v || "hover");
+      }}
+      // The delay lets the pointer cross the gap between the bar and the panel.
+      onPointerLeave={(e) => {
+        if (e.pointerType === "mouse") leaving.current = window.setTimeout(close, 200);
+      }}
+      onBlur={(e) => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) close();
+      }}
+    >
+      <NavLink to={to} onClick={close} className={(state) => `${navLink(state)} pr-0! xl:pr-0!`}>{label}</NavLink>
+      <button
+        ref={toggle}
+        type="button"
+        aria-label={`${label} menu`}
+        aria-expanded={Boolean(open)}
+        aria-controls={panelId}
+        onClick={() => setOpen((v) => (v === "click" ? false : "click"))}
+        className="grid h-11 w-7 cursor-pointer place-items-center rounded-full"
+      >
+        <ChevronDown aria-hidden="true" className={`size-4 transition-transform motion-reduce:transition-none ${open ? "rotate-180" : ""}`} />
+      </button>
+      <div
+        ref={panel}
+        id={panelId}
+        className={`absolute top-full z-50 transition-[opacity,visibility] duration-150 ${open ? "visible opacity-100" : "invisible opacity-0"} ${panelClassName}`}
+        onClick={(e) => (e.target as HTMLElement).closest("a") && close()}
+      >
+        {children}
       </div>
     </div>
-  </div>
-);
+  );
+};
 
-const DropdownSubmenu = ({ item, menuForceClosed, handleLinkClick }: DesktopMenuProps & { item: NavItem }) => (
-  <div className="group relative">
-    <NavLink to={item.children![0].path} className={navLink}>
-      {item.label} <ChevronDown aria-hidden="true" className="size-4" />
-    </NavLink>
-    <div className={`${panelState} left-0 w-80 ${menuForceClosed ? "hidden" : ""}`} onClick={handleLinkClick}>
-      <div className="on-light bg-white p-3 text-ink shadow-[0_24px_40px_-12px_rgba(14,42,27,0.35)]">
-        {item.children?.map((subItem) => (
-          <NavLink
-            key={subItem.path}
-            to={subItem.path}
-            className="block rounded-lg px-4 py-3 hover:bg-muted"
-            data-testid={`nav-sublink-${subItem.label.toLowerCase()}`}
-          >
-            <span className="font-heading text-lg font-bold">{subItem.label}</span>
-            {subItem.description && <span className="block text-base text-muted-foreground">{subItem.description}</span>}
-          </NavLink>
+const ProductsMenu = () => (
+  <DesktopMenu label="Products" to="/products" panelClassName="inset-x-0">
+    <div className="on-light bg-white text-ink shadow-[0_24px_40px_-12px_rgba(14,42,27,0.35)]">
+      <div className="mx-auto grid max-w-7xl grid-cols-[1fr_1fr_2fr] gap-10 px-8 py-8">
+        {buildMegaMenuGroups().map((group) => (
+          <div key={group.title}>
+            <p className="font-heading text-xl font-bold text-leaf-deep">{group.title}</p>
+            <ul className={`mt-3 grid gap-x-6 gap-y-1 ${group.items.length > 5 ? "grid-cols-2" : ""}`}>
+              {group.items.map((item) => (
+                <li key={item.path}>
+                  <NavLink to={item.path} className="flex items-center gap-3 rounded-lg py-1.5 pr-2 text-base font-medium leading-snug hover:text-leaf-deep">
+                    <Dish product={item.product} className="size-10 shrink-0" />
+                    {item.label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
       </div>
+      <div aria-hidden="true" className="dot-border [--dot:var(--color-cloth)]" />
     </div>
-  </div>
+  </DesktopMenu>
+);
+
+const DropdownSubmenu = ({ item }: { item: NavItem }) => (
+  <DesktopMenu label={item.label} to={item.children![0].path} className="relative" panelClassName="left-0 w-80">
+    <div className="on-light bg-white p-3 text-ink shadow-[0_24px_40px_-12px_rgba(14,42,27,0.35)]">
+      {item.children?.map((subItem) => (
+        <NavLink
+          key={subItem.path}
+          to={subItem.path}
+          className="block rounded-lg px-4 py-3 hover:bg-muted"
+          data-testid={`nav-sublink-${subItem.label.toLowerCase()}`}
+        >
+          <span className="font-heading text-lg font-bold">{subItem.label}</span>
+          {subItem.description && <span className="block text-base text-muted-foreground">{subItem.description}</span>}
+        </NavLink>
+      ))}
+    </div>
+  </DesktopMenu>
 );
 
 const Brand = ({ onClick }: { onClick?: () => void }) => (
@@ -253,8 +321,6 @@ const MobileNavDrawer = ({ mobileOpen, onMobileToggle }: MobileNavDrawerProps) =
 };
 
 export const SiteNavbar = ({ onMobileToggle, mobileOpen }: { onMobileToggle: () => void; mobileOpen: boolean }) => {
-  const [menuForceClosed, setMenuForceClosed] = useState(false);
-
   useEffect(() => {
     if (!mobileOpen) return;
     const desktop = window.matchMedia("(min-width: 1024px)");
@@ -264,12 +330,6 @@ export const SiteNavbar = ({ onMobileToggle, mobileOpen }: { onMobileToggle: () 
     return () => desktop.removeEventListener("change", closeOnDesktop);
   }, [mobileOpen, onMobileToggle]);
 
-  const handleLinkClick = () => {
-    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
-    setMenuForceClosed(true);
-    setTimeout(() => setMenuForceClosed(false), 300);
-  };
-
   return (
     <>
       <header className="sticky top-0 z-40 bg-leaf text-ink">
@@ -278,10 +338,10 @@ export const SiteNavbar = ({ onMobileToggle, mobileOpen }: { onMobileToggle: () 
           <nav aria-label="Main" className="hidden items-center lg:flex" data-testid="desktop-navigation">
             {navMenu.filter((item) => item.path !== "/").map((item) => {
               if (item.tKey === "nav.product") {
-                return <ProductsMenu key={item.label} menuForceClosed={menuForceClosed} handleLinkClick={handleLinkClick} />;
+                return <ProductsMenu key={item.label} />;
               }
               if (item.children) {
-                return <DropdownSubmenu key={item.label} item={item} menuForceClosed={menuForceClosed} handleLinkClick={handleLinkClick} />;
+                return <DropdownSubmenu key={item.label} item={item} />;
               }
               return (
                 <NavLink key={item.path} to={item.path!} className={navLink} data-testid={`nav-link-${item.label.toLowerCase()}`}>

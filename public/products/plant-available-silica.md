@@ -3,7 +3,7 @@
 > **Manufacturer:** J K Fertilizers | **Location:** Anand, Gujarat, India | **Compliance:** FCO Approved
 
 ## Summary
-High-bioavailability silica base granules engineered to release soluble monosilicic acid (H4SiO4) that reinforces cell walls, prevents cereal lodging, and boosts abiotic stress tolerance.
+High-bioavailability silica base granules engineered to release soluble monosilicic acid (H₄SiO₄) that reinforces cell walls, prevents cereal lodging, and boosts abiotic stress tolerance.
 
 
 

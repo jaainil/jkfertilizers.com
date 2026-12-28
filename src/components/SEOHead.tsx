@@ -2,7 +2,6 @@ import { Helmet } from "react-helmet-async";
 
 const SITE_URL = "https://jkfertilizers.com";
 const SITE_NAME = "J K Fertilizers";
-const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.webp`;
 const DEFAULT_TWITTER_HANDLE = "@JKFertilizers";
 const DEFAULT_KEYWORDS =
   "organic fertilizer manufacturer India, J K Fertilizers, organic manure, PDM fertilizer, PROM fertilizer, mycorrhiza granules, fertilizer manufacturer Gujarat, coated granules, base granules, organic fertilizer Anand, FCO approved fertilizer";
@@ -19,6 +18,7 @@ interface SEOHeadProps {
   title?: string;
   description?: string;
   canonical?: string;
+  /** The page's own photo. The build turns it into the share picture and lists it in the sitemap. */
   ogImage?: string;
   ogType?: string;
   keywords?: string;
@@ -32,7 +32,7 @@ export function SEOHead({
   title,
   description,
   canonical,
-  ogImage = DEFAULT_OG_IMAGE,
+  ogImage,
   ogType = "website",
   keywords,
   schema,
@@ -53,8 +53,9 @@ export function SEOHead({
     ? `${SITE_URL}${canonical === "/" ? "/index" : canonical}.md`
     : undefined;
 
-  const image = ogImage.startsWith("/") || /^https?:\/\//i.test(ogImage) ? ogImage : DEFAULT_OG_IMAGE;
-  const ogImageUrl = new URL(image, SITE_URL).href;
+  // Drawn during the build by scripts/share-images.mjs.
+  const ogImageUrl = `${SITE_URL}/og${canonical && canonical !== "/" && !noindex ? canonical : "/home"}.jpg`;
+  const photoUrl = ogImage && /^(\/|https?:\/\/)/i.test(ogImage) ? new URL(ogImage, SITE_URL).href : undefined;
   const ogImageAlt = title || SITE_NAME;
 
   const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
@@ -127,13 +128,10 @@ export function SEOHead({
       {/* ── Open Graph — Image ── */}
       <meta property="og:image" content={ogImageUrl} />
       <meta property="og:image:secure_url" content={ogImageUrl} />
-      {ogImageUrl === DEFAULT_OG_IMAGE && (
-        <>
-          <meta property="og:image:type" content="image/webp" />
-          <meta property="og:image:width" content="1200" />
-          <meta property="og:image:height" content="630" />
-        </>
-      )}
+      <meta property="og:image:type" content="image/jpeg" />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      {photoUrl && <meta name="thumbnail" content={photoUrl} />}
       <meta property="og:image:alt" content={ogImageAlt} />
 
       {/* ── Open Graph — Business ── */}

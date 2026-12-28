@@ -46,7 +46,7 @@ Competitors may sell organic inputs; few offer the same combination of *FCO-cert
 - Services catalog (Granule Technology, Infrastructure Leasing, Custom Packaging Solutions, Job Work Services, Warehouse & Storage) with detail pages.
 - Blog with MDX articles, listing and post views.
 - Static pages: About, History, Portfolio, Commitment, Privacy, Return/Refund Policy, Contact, 404.
-- Inquiry flow via `@formspree/react` (`InquiryForm`) with direct phone (`tel:+919825045894`) and email (`info@jkfertilizers.com`, `sales@jkfertilizers.com`) fallbacks; alt phones +919825045892 / +919825045891 on record.
+- Inquiry flow via Formspree (`InquiryForm`) with direct phone (`tel:+919825045894`) and email (`info@jkfertilizers.com`, `sales@jkfertilizers.com`) fallbacks; alt phones +919825045892 / +919825045891 on record.
 - Search headroom: client-side Fuse.js product search and WebMCP `search_products` / `get_product_details` intents.
 - PWA (autoUpdate), image optimization, prerendered HTML, GA4 + Umami analytics.
 

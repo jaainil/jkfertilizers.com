@@ -1,15 +1,18 @@
 import { useParams, Link } from "react-router-dom";
 import { MDXProvider } from "@mdx-js/react";
-import { X, ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CtaBand, wrap } from "@/components/blocks";
 import { PageHero } from "@/components/PageHero";
 import { SEOHead } from "@/components/SEOHead";
 import { NotFoundPage } from "@/pages/NotFoundPage";
-import { getServiceBySlug, getAllServices, getServiceGallery } from "@/lib/content";
+import { getServiceBySlug, getAllServices, getServiceGallery, lazyBodies } from "@/lib/content";
 import { organizationSchema, buildServiceSchema, breadcrumbSchema } from "@/data/seoSchemas";
 import { useState } from "react";
-import { useModalFocus } from "@/hooks/useModalFocus";
+import { PhotoViewer } from "@/components/PhotoViewer";
+import { Photo } from "@/components/Photo";
+
+const bodies = lazyBodies(import.meta.glob("../content/services/*/index.mdx"));
 
 /** Prose component map for service MDX content */
 const mdxComponents = {
@@ -69,40 +72,35 @@ const ServiceImageGallery = ({ images, title }: { images: string[]; title: strin
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
-  const dialogRef = useModalFocus(lightboxOpen, () => setLightboxOpen(false));
-
   if (!images || images.length === 0) return null;
 
-  const nextImage = (e?: React.MouseEvent) => {
-    e?.stopPropagation();
+  const nextImage = () => {
     setActiveIndex((prev) => (prev + 1) % images.length);
   };
 
-  const prevImage = (e?: React.MouseEvent) => {
-    e?.stopPropagation();
+  const prevImage = () => {
     setActiveIndex((prev) => (prev - 1 + images.length) % images.length);
   };
 
   return (
     <div>
-      <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-muted">
+      <div className="on-cloth group relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-muted">
         {/* Main image */}
-        <img
+        <Photo
           src={images[activeIndex]}
-          alt={`${title} - Gallery Image ${activeIndex + 1}`}
+          alt={`${title}, photo ${activeIndex + 1} of ${images.length}`}
           width={800}
           height={450}
-          fetchPriority="high"
+          loading="lazy"
           decoding="async"
-          className="h-full w-full object-cover transition-transform duration-500 cursor-zoom-in"
+          className="h-full w-full cursor-zoom-in object-cover"
           onClick={() => setLightboxOpen(true)}
         />
 
-        {/* Hover zoom-in hint */}
         <button
           onClick={() => setLightboxOpen(true)}
-          className="absolute right-4 top-4 rounded-full bg-black/50 p-2.5 text-white hover:bg-black/70 hover:scale-105 transition-[opacity,transform,background-color] duration-300 flex items-center justify-center cursor-pointer"
-          aria-label="View Fullscreen"
+          className="absolute right-4 top-4 grid size-12 cursor-pointer place-items-center rounded-full bg-cloth text-white transition-colors hover:bg-leaf hover:text-ink"
+          aria-label="Open photo full screen"
         >
           <Maximize2 className="h-4.5 w-4.5" />
         </button>
@@ -112,15 +110,15 @@ const ServiceImageGallery = ({ images, title }: { images: string[]; title: strin
           <>
             <button
               onClick={prevImage}
-              className="absolute left-4 top-1/2 -translate-y-1/2 rounded-full bg-black/50 p-3 text-white hover:bg-black/70 hover:scale-105 transition-[opacity,transform,background-color] duration-300 flex items-center justify-center cursor-pointer"
-              aria-label="Previous image"
+              className="absolute left-4 top-1/2 -translate-y-1/2 grid size-12 cursor-pointer place-items-center rounded-full bg-cloth text-white transition-colors hover:bg-leaf hover:text-ink"
+              aria-label="Previous photo"
             >
               <ChevronLeft className="h-6 w-6" />
             </button>
             <button
               onClick={nextImage}
-              className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full bg-black/50 p-3 text-white hover:bg-black/70 hover:scale-105 transition-[opacity,transform,background-color] duration-300 flex items-center justify-center cursor-pointer"
-              aria-label="Next image"
+              className="absolute right-4 top-1/2 -translate-y-1/2 grid size-12 cursor-pointer place-items-center rounded-full bg-cloth text-white transition-colors hover:bg-leaf hover:text-ink"
+              aria-label="Next photo"
             >
               <ChevronRight className="h-6 w-6" />
             </button>
@@ -128,7 +126,7 @@ const ServiceImageGallery = ({ images, title }: { images: string[]; title: strin
         )}
 
         {/* Image index badge */}
-        <div className="absolute bottom-4 left-4 rounded-full bg-black/60 px-3 py-1.5 type-label font-semibold text-white tracking-wide select-none">
+        <div className="absolute bottom-4 left-4 rounded-full bg-cloth px-3 py-1.5 type-label font-semibold tabular-nums text-white select-none">
           {activeIndex + 1} / {images.length}
         </div>
       </div>
@@ -140,15 +138,18 @@ const ServiceImageGallery = ({ images, title }: { images: string[]; title: strin
             <button
               key={idx}
               onClick={() => setActiveIndex(idx)}
-              className={`relative aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-lg border-2 transition-[border-color,transform,box-shadow,opacity] duration-300 snap-start hover:opacity-90 cursor-pointer ${
+              aria-label={`Show photo ${idx + 1} of ${images.length}`}
+              aria-current={idx === activeIndex ? "true" : undefined}
+              className={`relative aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-lg border-2 transition-[border-color,opacity] duration-300 snap-start hover:opacity-90 cursor-pointer ${
                 idx === activeIndex
                   ? "border-cloth"
                   : "border-transparent opacity-60"
               }`}
             >
-              <img
+              <Photo
                 src={img}
-                alt={`${title} Thumbnail ${idx + 1}`}
+                sizes="6rem"
+                alt=""
                 width={96}
                 height={72}
                 loading="lazy"
@@ -160,56 +161,8 @@ const ServiceImageGallery = ({ images, title }: { images: string[]; title: strin
         </div>
       )}
 
-      {/* Fullscreen Lightbox Modal */}
       {lightboxOpen && (
-        <div 
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-3 sm:p-4 animate-in fade-in"
-          ref={dialogRef}
-          tabIndex={-1}
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${title} photos`}
-          onClick={() => setLightboxOpen(false)}
-        >
-          <button
-            onClick={() => setLightboxOpen(false)}
-            className="absolute right-3 top-3 sm:right-6 sm:top-6 rounded-full bg-white/10 p-2.5 sm:p-3 text-white hover:bg-white/20 transition-colors duration-200 cursor-pointer"
-            aria-label="Close"
-          >
-            <X className="h-5 w-5 sm:h-6 sm:w-6" />
-          </button>
-
-          {images.length > 1 && (
-            <>
-              <button
-                onClick={prevImage}
-                className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 rounded-full bg-white/10 p-2.5 sm:p-4 text-white hover:bg-white/20 transition-colors duration-200 flex items-center justify-center cursor-pointer"
-                aria-label="Previous"
-              >
-                <ChevronLeft className="h-6 w-6 sm:h-8 sm:w-8" />
-              </button>
-              <button
-                onClick={nextImage}
-                className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 rounded-full bg-white/10 p-2.5 sm:p-4 text-white hover:bg-white/20 transition-colors duration-200 flex items-center justify-center cursor-pointer"
-                aria-label="Next"
-              >
-                <ChevronRight className="h-6 w-6 sm:h-8 sm:w-8" />
-              </button>
-            </>
-          )}
-
-          <div className="max-h-[85vh] max-w-[95vw] sm:max-w-[90vw]" onClick={(e) => e.stopPropagation()}>
-            <img
-              src={images[activeIndex]}
-              alt={title}
-              decoding="async"
-              className="max-h-[80vh] sm:max-h-[85vh] max-w-[95vw] sm:max-w-[90vw] rounded-2xl object-contain shadow-2xl select-none"
-            />
-            <p className="mt-3 sm:mt-4 text-center type-body-sm text-white/60 tracking-wider font-medium select-none text-xs sm:text-sm">
-              {activeIndex + 1} / {images.length}
-            </p>
-          </div>
-        </div>
+        <PhotoViewer images={images} index={activeIndex} onIndexChange={setActiveIndex} onClose={() => setLightboxOpen(false)} title={title} />
       )}
     </div>
   );
@@ -221,7 +174,8 @@ export const ServiceDetailPage = () => {
 
   if (!service) return <NotFoundPage />;
 
-  const { Component, title, description, image, imageSrc, seoTitle, seoDescription } = service;
+  const Body = bodies[slug];
+  const { title, description, image, imageSrc, seoTitle, seoDescription } = service;
   const finalImage = image || imageSrc;
 
   // Other services for the sidebar nav
@@ -262,14 +216,14 @@ export const ServiceDetailPage = () => {
         secondaryCta={<Button asChild variant="outlineLight" size="lg"><Link to="/services">All services</Link></Button>}
       />
 
-      <div className={`${wrap} grid gap-14 py-16 lg:grid-cols-[1fr_1fr] lg:gap-20 lg:py-24`}>
+      <div className={`${wrap} grid grid-cols-1 gap-14 py-16 lg:grid-cols-2 lg:gap-20 lg:py-24`}>
         <article className="[&>p:first-child]:mt-0 [&>p:first-child]:text-xl [&>p:first-child]:text-foreground">
           <MDXProvider components={mdxComponents}>
-            <Component />
+            <Body />
           </MDXProvider>
         </article>
         <div className="lg:sticky lg:top-24 lg:self-start">
-          <ServiceImageGallery images={getServiceGallery(slug || "")} title={title} />
+          <ServiceImageGallery key={slug} images={getServiceGallery(slug || "")} title={title} />
         </div>
       </div>
 
@@ -286,7 +240,7 @@ export const ServiceDetailPage = () => {
         </div>
       </nav>
 
-      <CtaBand title="Ready to get started?" text="Our team responds within 24 hours." primary={{ label: "Contact us", to: "/contact" }} />
+      <CtaBand title={`Ask about ${title}`} text="Tell us what you need. We reply within 24 hours, by email or phone." primary={{ label: "Contact us", to: "/contact" }} />
     </>
   );
 };

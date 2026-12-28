@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { wrap } from "@/components/blocks";
+import { Photo } from "@/components/Photo";
 
 interface PageHeroProps {
   title: string;
@@ -26,7 +27,9 @@ export const PageHero = ({ title, description, imageSrc, imageAlt = "", primaryC
       </div>
       {imageSrc && (
         <div className="relative -mx-5 sm:mx-0 lg:absolute lg:inset-y-0 lg:right-0 lg:w-[44vw]">
-          <img
+          <Photo
+            // Tall and cropped on desktop, so the height decides how wide the photo must be.
+            sizes="(min-width: 1024px) max(44vw, 65rem), 100vw"
             src={imageSrc}
             alt={imageAlt}
             fetchPriority="high"

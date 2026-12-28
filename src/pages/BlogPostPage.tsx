@@ -3,13 +3,16 @@ import { useParams, Link } from "react-router-dom";
 import { MDXProvider } from "@mdx-js/react";
 import { ArrowLeft } from "lucide-react";
 import { Dish } from "@/components/Dish";
+import { Photo } from "@/components/Photo";
 import { InsightCard } from "@/components/InsightCard";
 import { CtaBand, wrap } from "@/components/blocks";
 import { SEOHead } from "@/components/SEOHead";
 import { NotFoundPage } from "@/pages/NotFoundPage";
-import { getBlogBySlug, getRelatedBlogs, getBlogImage } from "@/lib/content";
+import { getBlogBySlug, getRelatedBlogs, getBlogImage, lazyBodies } from "@/lib/content";
 import { getProductBySlug } from "@/data/products";
 import { organizationSchema, buildBlogPostingSchema, breadcrumbSchema } from "@/data/seoSchemas";
+
+const bodies = lazyBodies(import.meta.glob("../content/blog/*/index.mdx"));
 
 /** Base Prose component map — styles raw MDX output to match site design */
 const baseMdxComponents = {
@@ -73,6 +76,13 @@ const baseMdxComponents = {
       {...props}
     />
   ),
+  // Formulas are sentences as much as equations, so they wrap instead of scrolling sideways.
+  pre: (props) => (
+    <pre
+      className="my-8 whitespace-pre-wrap rounded-lg bg-white p-4 leading-relaxed [overflow-wrap:anywhere] sm:p-5 [&>code]:bg-transparent [&>code]:p-0 [&>code]:text-base"
+      {...props}
+    />
+  ),
   table: (props) => (
     <div className="my-8 overflow-x-auto rounded-lg bg-white">
       <table className="w-full text-left type-body-sm border-collapse" {...props} />
@@ -104,12 +114,13 @@ export const BlogPostPage = () => {
         }
         return (
           <figure className="my-8 overflow-hidden rounded-lg bg-white">
-            <img
+            <Photo
               className="w-full max-h-[30rem] object-cover"
               loading="lazy"
               decoding="async"
               {...props}
               src={resolvedSrc}
+              sizes="(min-width: 640px) 42rem, calc(100vw - 2.5rem)"
             />
             {props.alt && (
               <figcaption className="px-4 py-2.5 type-body-sm text-muted-foreground">
@@ -125,7 +136,8 @@ export const BlogPostPage = () => {
 
   if (!post) return <NotFoundPage />;
 
-  const { Component, title, excerpt, topic, dateDisplay, author, img, date, tags, seoTitle, seoDescription, relatedProducts } = post;
+  const Body = bodies[slug];
+  const { title, excerpt, topic, dateDisplay, author, img, date, tags, seoTitle, seoDescription, relatedProducts } = post;
 
   const smallCover = getBlogImage(slug, "cover-800.webp");
   const related = getRelatedBlogs(slug).slice(0, 3);
@@ -188,7 +200,7 @@ export const BlogPostPage = () => {
 
       <article className="mx-auto max-w-[46rem] px-5 py-14 sm:px-8 lg:py-20">
         <MDXProvider components={mdxComponents}>
-          <Component />
+          <Body />
         </MDXProvider>
       </article>
 
@@ -209,8 +221,8 @@ export const BlogPostPage = () => {
       )}
 
       <CtaBand
-        title="Ready to discuss a manufacturing requirement?"
-        text="Our team responds within 24 hours. Share your brief and we'll follow up with the right technical or commercial conversation."
+        title="Have a question about your crop or order?"
+        text="Tell us what you need. We reply within 24 hours, by email or phone."
         primary={{ label: "Contact us", to: "/contact" }}
         secondary={{ label: "View products", to: "/products" }}
       />

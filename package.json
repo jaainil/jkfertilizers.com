@@ -9,20 +9,18 @@
     "markdown": "node scripts/generate-markdown.mjs",
     "skills": "node scripts/generate-skills-index.mjs",
     "optimize-images": "bash scripts/optimize-images.sh",
+    "typecheck": "tsc --noEmit",
+    "image-sizes": "bash scripts/make-image-sizes.sh",
     "preview": "vite preview"
   },
   "dependencies": {
-    "@dietrichgebert/ponytail": "^5.3.3",
     "@fontsource-variable/baloo-bhai-2": "^6.0.1",
     "@fontsource/hind-vadodara": "^6.0.0",
-    "@formspree/react": "^3.0.0",
     "@mdx-js/react": "^3.1.1",
     "@mdx-js/rollup": "^3.1.1",
     "@radix-ui/react-slot": "^1.5.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "embla-carousel-autoplay": "^8.6.0",
-    "embla-carousel-react": "^8.6.0",
     "fuse.js": "^7.5.0",
     "lucide-react": "^1.83.0",
     "react": "^19.3.1",
@@ -33,7 +31,6 @@
     "remark-frontmatter": "^5.0.0",
     "remark-gfm": "^4.0.1",
     "remark-mdx-frontmatter": "^6.0.0",
-    "sonner": "^2.0.8",
     "tailwind-merge": "^3.7.1",
     "tailwindcss-animate": "^1.0.7"
   },
@@ -43,12 +40,13 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
-    "eslint": "10.16.0",
     "tailwindcss": "^4.3.5",
+    "takumi-js": "^2.24.2",
     "typescript": "^7.0.2",
     "vite": "^8.4.0",
     "vite-plugin-banner": "^0.8.1",
-    "vite-plugin-pwa": "^2.0.0"
+    "vite-plugin-pwa": "^2.0.0",
+    "yaml": "^2.9.1"
   },
   "overrides": {
     "estree-walker": "2.0.2"

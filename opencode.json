@@ -1,6 +1,3 @@
 {
-  "$schema": "https://app.kilo.ai/config.json",
-  "plugin": [
-    "@dietrichgebert/ponytail"
-  ]
+  "$schema": "https://app.kilo.ai/config.json"
 }

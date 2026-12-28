@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/PageHero";
+import { Photo } from "@/components/Photo";
 import { CtaBand, FactRows, Heading, wrap } from "@/components/blocks";
 import { SEOHead } from "@/components/SEOHead";
 import { organizationSchema, commitmentPageSchema } from "@/data/seoSchemas";
@@ -32,37 +33,28 @@ const commitments = [
   },
 ];
 
-const infoCards = [
-  {
-    title: "100% Organic Products",
-    desc: "FCO-certified organic manures and biofertilizers that build soil organic carbon reserves.",
-  },
-  {
-    title: "Laboratory Quality Checks",
-    desc: "Testing of raw inputs, in-process moisture, and finished particle crush strength on every production run.",
-  },
-  {
-    title: "Environmental Stewardship",
-    desc: "Formulations engineered to restore soil biology, reduce chemical runoff, and support balanced agriculture.",
-  },
+const checks = [
+  { title: "Raw materials", desc: "Tested before they go into production." },
+  { title: "Moisture", desc: "Checked while granules are being made." },
+  { title: "Crush strength", desc: "Measured on finished granules." },
 ];
 
 export const CommitmentPage = () => (
   <>
     <SEOHead
-      title="Sustainability & Quality Commitment | J K Fertilizers"
-      description="J K Fertilizers' commitment to sustainable soil fertility, FCO-approved organic manufacturing, and reliable B2B supply. Anand, Gujarat."
+      title="Fertilizer Quality Testing & FCO Approval | J K Fertilizers"
+      description="See how J K Fertilizers tests every production run: raw materials, moisture and crush strength. FCO-approved manufacturing in Vasad, Anand, Gujarat."
       canonical="/commitment"
       ogImage="/images/commitment-1.webp"
       keywords="J K Fertilizers commitment, sustainable agriculture, organic farming commitment, eco-friendly fertilizers, quality assurance"
       schema={[organizationSchema, commitmentPageSchema]}
     />
     <PageHero
-      title="Quality Assurance & Sustainable Manufacturing"
+      title="Fertilizer Quality Testing & Sustainable Manufacturing"
       description="At J K Fertilizers, our manufacturing standards prioritize soil carbon restoration, FCO regulatory compliance, and dependable supply for agribusiness partners across India."
       imageSrc="/images/commitment-1.webp"
       imageAlt="Feed hopper and conveyor at the J K Fertilizers plant"
-      primaryCta={<Button asChild variant="haldi" size="lg"><Link to="/contact">Get in touch</Link></Button>}
+      primaryCta={<Button asChild variant="haldi" size="lg"><Link to="/contact">Contact us</Link></Button>}
       secondaryCta={<Button asChild variant="outlineLight" size="lg"><Link to="/products">View products</Link></Button>}
     />
 
@@ -76,18 +68,18 @@ export const CommitmentPage = () => (
     <section className="on-cloth bg-cloth text-white">
       <div className="grid lg:grid-cols-[1.1fr_1fr]">
         <div className="px-5 py-16 sm:px-8 lg:ml-auto lg:max-w-[44rem] lg:py-24 lg:pr-16">
-          <Heading lead="Batch-level quality control, FCO-certified formulations, and written specifications for every bulk contract.">What we check, and why</Heading>
-          <div className="mt-10"><FactRows light items={infoCards} /></div>
+          <Heading lead="We run these checks on every production run at our Vasad plant.">How we test our fertilizer</Heading>
+          <div className="mt-10"><FactRows light items={checks} /></div>
         </div>
-        <img src="/images/lab.webp" alt="Samples in dishes under a laboratory microscope" width={1200} height={900} loading="lazy" decoding="async" className="aspect-[4/3] h-full w-full object-cover" />
+        <Photo sizes="(min-width: 1024px) max(50vw, 72rem), 100vw" src="/images/lab.webp" alt="Samples in dishes under a laboratory microscope" width={1200} height={900} loading="lazy" decoding="async" className="aspect-[4/3] h-full w-full object-cover" />
       </div>
     </section>
 
     <section className={`${wrap} py-20 lg:py-28`}>
       <Heading>Inside the plant</Heading>
       <div className="mt-10 grid gap-4 sm:grid-cols-[1.6fr_1fr]">
-        <img src="/images/commitment-2.webp" alt="Loader turning organic fertilizer heaps at the Vasad plant" width={1200} height={800} loading="lazy" decoding="async" className="aspect-[16/10] h-full w-full rounded-lg object-cover" />
-        <img src="/images/commitment-3.webp" alt="Coating pans and feed hoppers at the Vasad plant" width={800} height={800} loading="lazy" decoding="async" className="aspect-[4/3] h-full w-full rounded-lg object-cover" />
+        <Photo sizes="(min-width: 1024px) 50rem, (min-width: 640px) 60vw, calc(100vw - 2.5rem)" src="/images/commitment-2.webp" alt="Loader turning organic fertilizer heaps at the Vasad plant" width={1200} height={800} loading="lazy" decoding="async" className="aspect-[16/10] h-full w-full rounded-lg object-cover" />
+        <Photo sizes="(min-width: 640px) 40vw, calc(100vw - 2.5rem)" src="/images/commitment-3.webp" alt="Coating pans and feed hoppers at the Vasad plant" width={800} height={800} loading="lazy" decoding="async" className="aspect-[4/3] h-full w-full rounded-lg object-cover" />
       </div>
     </section>
 

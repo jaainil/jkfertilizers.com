@@ -87,7 +87,7 @@ In India, Phosphate Rich Organic Manure is regulated under the **Fertilizer Cont
 | **pH (1:5 Solution)** | Not more than 6.7 | 6.5 – 6.7 (Neutral-buffered) |
 | **Conductivity (1:5 Solution)** | Less than 8.2 dS/m | Below 4.5 dS/m (Safe for seedlings) |
 | **Particle Sizing** | Min. 90% passing 4mm sieve | Uniform 2–4 mm round granules |
-| **Heavy Metals (Pb, Cd, As, Cr)** | Below statutory safety ceilings | Verified strictly below 10% safety limit |
+| **Heavy Metals (Pb, Cd, As, Cr)** | Below statutory safety ceilings | Verified within FCO limits |
 
 ---
 

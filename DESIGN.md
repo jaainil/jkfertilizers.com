@@ -131,7 +131,7 @@ The system rejects the cream-and-rounded-card organic brochure. Photographs show
 The logo's two greens and a turmeric yellow at full strength, resting on a white that leans green.
 
 ### Primary
-- **Cloth Green** (`cloth`): the logo's dark green and the default field for page heroes, the plant story, contact sections and the mobile menu. It is also the default button, the focus outline and text caret on light grounds, the tied dots on leaf, haldi and white, and the 2px top rule on specifications, service rows and questions. The shared `--primary`, `--secondary` and `--ring` tokens are the same green, written as `hsl(148 94% 18%)`.
+- **Cloth Green** (`cloth`): the logo's dark green and the default field for page heroes, the plant story, contact sections and the mobile menu. It is also the default button, the focus outline and text caret on light grounds, the tied dots on leaf, haldi and white, and the 2px top rule on specifications, service rows and questions. The shared `--primary` and `--ring` tokens are the same green, written as `hsl(148 94% 18%)`.
 - **Deep Cloth** (`cloth-deep`): the bulk-buyer panel, the footer, the dish picker in the home hero, and the hover state of the default button.
 
 ### Secondary
@@ -139,7 +139,7 @@ The logo's two greens and a turmeric yellow at full strength, resting on a white
 - **Deep Leaf** (`leaf-deep`): leaf made dark enough to read on white (5.9:1), cool white (5.4:1) and pale leaf (4.9:1). Used for links, category names, icons, years and selected filters on light grounds. It is a text colour, not a field.
 
 ### Tertiary
-- **Haldi Yellow** (`haldi`): the main action on green, tied dots on green, highlighted text and link hovers on green, the closing call-to-action band, the visit panel on the contact page, the help panel on policy pages, text selection and the route progress bar.
+- **Haldi Yellow** (`haldi`): the main action on green, tied dots on green, highlighted text and link hovers on green, the closing call-to-action band, the visit panel on the contact page, the help panel on policy pages, text selection and the page loading bar.
 
 ### Neutral
 - **Ink** (`ink`): text on light, leaf and haldi grounds. A green-black, never pure black.
@@ -242,7 +242,7 @@ White boxes with 8px corners and a 1px Field Line outline, 48px tall, 1rem text.
 - **Labels** sit above in semibold; "(optional)" is marked in Moss Grey at normal weight.
 - **On Deep Cloth** (home quote form) fields are 56px tall with no border, since the white box already stands out.
 - **Search** in the catalogue is a 64px white pill with a Deep Leaf icon and a round clear button.
-- **Error:** an alert row with an icon and Alert Red text. **Sending:** the button is disabled and shows a spinner with "Sending...".
+- **Error:** an alert row with an icon and Alert Red text. **Sending:** the button is marked `aria-disabled`, keeps focus and shows a spinner with "Sending...".
 
 ### Panels
 White, 8px corners, no border, no shadow, 24px padding on phones and 36px above. Used for the inquiry form on cloth and the specification list on cool white.
@@ -251,6 +251,7 @@ White, 8px corners, no border, no shadow, 24px padding on phones and 36px above.
 - **Desktop:** a sticky leaf band with ink text: the logo in a 48px white circle, the company name in Baloo 800, semibold links and a Cloth Green call button. Hover and the current page get a 2px Cloth Green underline, 8px below the text.
 - **Menus:** white, square-cornered panels that fade in over 150ms on hover or keyboard focus. The Products menu spans the full width, lists every product beside its dish, and ends in a Cloth Green dot border.
 - **Mobile:** a full-screen Cloth Green sheet under a leaf top bar, opening as a circle from the menu button (500ms). Rows are 56px tall in Baloo 1.5rem, with a call button and a quote button fixed at the bottom.
+- **Page loading:** a 6px Deep Cloth strip at the top of the window with a moving haldi bar, shown only when the next page takes longer than 200ms.
 - **Footer:** Deep Cloth with a haldi dot border on top; the logo sits in a white disc inside three rings of dots, beside the company name, with the main phone number large in haldi. Links are grouped by product category, services, policies and company; under 640px each group folds behind its title. Links are 44px tall (36px from 1024px up), and turn haldi and underline on hover.
 
 ### Filters

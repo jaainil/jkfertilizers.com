@@ -165,7 +165,7 @@ export const PrivacyPage = () => (
           <h2 className="font-heading text-3xl font-bold">Have Questions?</h2>
           <p className="mt-2 type-body">Our privacy and client assistance team is available Monday to Saturday to answer inquiries regarding your information.</p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <Button asChild><Link to="/contact">Contact Support</Link></Button>
+            <Button asChild><Link to="/contact">Contact us</Link></Button>
             <Button asChild variant="outline"><a href="tel:+919825045894">Call 98250 45894</a></Button>
           </div>
         </div>

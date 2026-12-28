@@ -35,7 +35,7 @@ Immobile Soil Phosphate [Ca₃(PO₄)₂ / Fe-P] + Hyphal Phosphatase Enzymes
 ```
 
 ### 1. Enhanced Phosphorus and Micronutrient Transport
-Orthophosphate ions move through soil primarily via slow diffusion (10^{-12} to 10^{-15} m^2/s), creating a localized phosphorus depletion zone around bare root hairs. AMF hyphae grow past this depletion zone, secreting acid phosphatases that hydrolyze organic phosphorus and mobilize locked zinc (Zn²⁺) and iron (Fe³⁺).
+Orthophosphate ions move through soil primarily via slow diffusion (10⁻¹² to 10⁻¹⁵ m²/s), creating a localized phosphorus depletion zone around bare root hairs. AMF hyphae grow past this depletion zone, secreting acid phosphatases that hydrolyze organic phosphorus and mobilize locked zinc (Zn²⁺) and iron (Fe³⁺).
 
 ### 2. Drought Tolerance and Hydraulic Lift
 The microscopic diameter of fungal hyphae (2 to 5 \mum) enables penetration of microscopic soil pores where capillary moisture remains trapped during moisture stress. Mycorrhizal plants maintain higher leaf water potential, elevated stomatal conductance, and reduced drought-induced wilting.

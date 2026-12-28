@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/PageHero";
+import { Photo } from "@/components/Photo";
 import { InquiryForm } from "@/components/InquiryForm";
 import { ServiceRows } from "@/components/ServiceRows";
 import { Heading, Quotes, wrap } from "@/components/blocks";
@@ -74,7 +75,7 @@ export const ServicesPage = () => (
       imageSrc={drum}
       imageAlt="Rotary drum granulation line at the Vasad plant"
       primaryCta={<Button asChild variant="haldi" size="lg"><a href="#inquiry">Discuss a requirement</a></Button>}
-      secondaryCta={<Button asChild variant="outlineLight" size="lg"><Link to="/products">See product lines</Link></Button>}
+      secondaryCta={<Button asChild variant="outlineLight" size="lg"><Link to="/products">View products</Link></Button>}
     />
 
     <section className={`${wrap} py-20 lg:py-28`}>
@@ -102,7 +103,7 @@ export const ServicesPage = () => (
     </section>
 
     <section className={`${wrap} grid gap-12 py-20 lg:grid-cols-2 lg:gap-20 lg:py-28`}>
-      <img src="/images/granulation-plant.webp" alt="Granulation machinery at the Vasad plant" width={1200} height={900} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-lg object-cover" />
+      <Photo src="/images/granulation-plant.webp" alt="Granulation machinery at the Vasad plant" width={1200} height={900} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-lg object-cover" />
       <div>
         <Heading lead="At J K Fertilizers, our processing operations support agricultural companies with custom recipe blending, rotary drum granulation, and private-label packaging backed by in-house laboratory testing.">
           Industrial scale granulation with laboratory verification
@@ -127,12 +128,12 @@ export const ServicesPage = () => (
         <div>
           <Heading lead="Send your product and tonnage. Our team replies within 24 hours with commercial terms or a technical follow-up.">Request a quote</Heading>
           <p className="mt-10"><a href={`tel:${company.phoneRaw}`} className="font-heading text-4xl font-extrabold text-haldi hover:underline lg:text-5xl">{company.phoneDisplay}</a></p>
-          <p className="mt-3 flex flex-col items-start gap-1 text-lg">
-            {company.emails.map((email) => <a key={email} href={`mailto:${email}`} className="underline underline-offset-4 hover:text-haldi">{email}</a>)}
+          <p className="mt-3 flex flex-col items-start text-lg">
+            {company.emails.map((email) => <a key={email} href={`mailto:${email}`} className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-haldi">{email}</a>)}
           </p>
           <address className="mt-6 max-w-[38ch] type-body not-italic text-white/90">{company.address}</address>
         </div>
-        <InquiryForm title="Send us a message" description="Fill in your details and we'll get back to you within 24 hours." submitLabel="Send message" />
+        <InquiryForm description="For a quote, include the product, quantity and delivery location." />
       </div>
     </section>
   </>

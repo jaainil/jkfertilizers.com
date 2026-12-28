@@ -1,6 +1,7 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { InsightCard } from "@/components/InsightCard";
-import { CtaBand, FactRows, Heading, wrap } from "@/components/blocks";
+import { CtaBand, Heading, wrap } from "@/components/blocks";
 import { SEOHead } from "@/components/SEOHead";
 import { organizationSchema, blogPageSchema } from "@/data/seoSchemas";
 import { getAllBlogs } from "@/lib/content";
@@ -8,20 +9,12 @@ import { getAllBlogs } from "@/lib/content";
 const allPosts = getAllBlogs();
 const categories = ["All", ...Array.from(new Set(allPosts.map((p) => p.topic).filter(Boolean)))];
 
-const audienceCards = [
-  {
-    title: "For Distributors",
-    desc: "Show buyers that your manufacturing partner can protect consistency, scale, and response speed across market demand cycles.",
-  },
-  {
-    title: "For Fertilizer Brands",
-    desc: "Position custom recipe granules as a strategic manufacturing advantage, not just an operational detail.",
-  },
-  {
-    title: "For Procurement Teams",
-    desc: "Highlight quality checks, process clarity, and dispatch discipline to reduce vendor uncertainty during evaluation.",
-  },
-];
+const startHere = [
+  { reader: "Growers", slug: "choose-the-right-fertilizer" },
+  { reader: "Distributors", slug: "quality-systems-for-large-distribution" },
+  { reader: "Fertilizer brands", slug: "stronger-base-granule-brand-promise" },
+  { reader: "Procurement teams", slug: "b2b-supply-non-negotiables" },
+].map(({ reader, slug }) => ({ reader, slug, title: allPosts.find((post) => post.slug === slug)?.title }));
 
 export const BlogPage = () => {
   const [activeCategory, setActiveCategory] = useState("All");
@@ -42,7 +35,7 @@ export const BlogPage = () => {
       <div className={`${wrap} py-12 lg:py-20`}>
         <h1 className="max-w-4xl font-heading type-page-h1 font-extrabold">Organic Fertilizer &amp; Soil Health Articles</h1>
         <p className="mt-6 max-w-[58ch] type-body text-white/90">
-          Explore our latest insights on sustainable agriculture, organic fertilizer technology, and manufacturing innovations for our B2B partners.
+          Guides to organic fertilizers, coated granules and soil health, plus advice on buying in bulk.
         </p>
       </div>
       <div aria-hidden="true" className="dot-border" />
@@ -56,7 +49,7 @@ export const BlogPage = () => {
             type="button"
             onClick={() => setActiveCategory(cat)}
             aria-pressed={activeCategory === cat}
-            className={`min-h-11 cursor-pointer text-lg font-semibold decoration-[3px] underline-offset-8 hover:text-leaf-deep ${activeCategory === cat ? "text-leaf-deep underline" : ""}`}
+            className={`min-h-11 min-w-11 cursor-pointer text-left text-lg font-semibold decoration-[3px] underline-offset-8 hover:text-leaf-deep ${activeCategory === cat ? "text-leaf-deep underline" : ""}`}
           >
             {cat}
           </button>
@@ -73,8 +66,15 @@ export const BlogPage = () => {
 
     <section className="bg-white">
       <div className={`${wrap} grid gap-10 py-20 lg:grid-cols-[1fr_1.4fr] lg:gap-20`}>
-        <Heading>Insights for every B2B stakeholder</Heading>
-        <FactRows items={audienceCards} />
+        <Heading>Where to start</Heading>
+        <dl className="border-t border-border">
+          {startHere.map(({ reader, slug, title }) => (
+            <div key={slug} className="grid gap-x-8 gap-y-1 border-b border-border py-5 sm:grid-cols-[minmax(0,2fr)_minmax(0,5fr)]">
+              <dt className="font-heading text-xl font-bold leading-snug">{reader}</dt>
+              <dd><Link to={`/blog/${slug}`} className="inline-flex min-h-11 items-center text-lg font-semibold leading-snug text-leaf-deep underline underline-offset-4 hover:text-ink sm:min-h-0">{title}</Link></dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
 
@@ -82,7 +82,7 @@ export const BlogPage = () => {
       title="Reading is one thing. Walking the plant is another."
       text="Site visits at our Vasad facility can be scheduled on working days. See the granulation lines before you commit to a supplier."
       primary={{ label: "Book a site visit", to: "/contact" }}
-      secondary={{ label: "View our products", to: "/products" }}
+      secondary={{ label: "View products", to: "/products" }}
     />
   </>
   );

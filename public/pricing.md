@@ -37,7 +37,7 @@ J K Fertilizers operates on a business-to-business (B2B) model supplying fertili
 | :--- | :--- | :--- | :--- | :--- |
 | **Organic & Bio Fertilizers** | Organic Manure, PROM (Phosphate Rich Organic Manure), PDM (Potash Derived from Molasses), Mycorrhiza Biofertilizer | 25 kg / 40 kg / 50 kg HDPE Bags, 1 MT Jumbo Bags | 10 MT | Soil enrichment, chemical DAP/MOP replacement, organic farming |
 | **Coated Base Granules** | Bio NPK Coated Granules, Mycorrhiza Coated Granules, Customized Biological Coated Granules | 25 kg / 50 kg HDPE Bags, Jumbo Bags | 10 MT | High-efficiency active delivery, custom microbial inoculation |
-| **Base Granule Carriers** | Standard Base Granules, Pancharatna (5-in-1), Organic Carbon Granules, Humic Based Granules, Enriched Mineral Granules | 50 kg Woven Polypropylene Bags / Bulk Loose | 15 MT | Foundation carrier for fertilizer blenders and coating operations |
+| **Base Granule Carriers** | Standard Base Granules, Pancharatna (5-in-1), Organic Carbon Granules, Humic Based Granules, Enriched Mineral Granules | 50 kg Woven Polypropylene Bags / Bulk Loose | 10 MT | Foundation carrier for fertilizer blenders and coating operations |
 | **Mineral & Silica Inputs** | Diatomite Silicon Granules, Plant Available Silica | 25 kg / 50 kg Bags | 10 MT | Crop pest resistance, structural strength, drought tolerance |
 
 ---

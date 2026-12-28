@@ -15,15 +15,15 @@ export const NotFoundPage = () => (
     />
     <section className="on-cloth bg-cloth text-white">
       <div className={`${wrap} py-20 lg:py-28`}>
-        <h1 className="font-heading type-page-h1 font-extrabold">Page Not Found</h1>
+        <h1 className="font-heading type-page-h1 font-extrabold">Page not found</h1>
         <p className="mt-6 max-w-[56ch] type-body text-white/90">
-          Sorry, we couldn't find the page you're looking for. The link may be broken or the page may have been moved to another location.
+          The page may have moved, or the link may be wrong. Go to the home page, or choose a product below.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <Button asChild variant="haldi" size="lg"><Link to="/">Back to home</Link></Button>
+          <Button asChild variant="haldi" size="lg"><Link to="/">Go to home page</Link></Button>
           <Button asChild variant="outlineLight" size="lg"><Link to="/contact">Contact us</Link></Button>
         </div>
-        <h2 className="mt-16 font-heading text-2xl font-bold">Looking for a product?</h2>
+        <h2 className="mt-16 font-heading text-2xl font-bold">Products</h2>
         <ul className="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
           {products.map((p) => (
             <li key={p.slug}>

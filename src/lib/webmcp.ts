@@ -180,7 +180,7 @@ export const jkFertilizerTools: WebMCPTool[] = [
         },
       },
     },
-    execute: async (args) => {
+    execute: async () => {
       return {
         facility_capacity: '700 MT per day processing capacity',
         covered_warehousing: '100,000+ sq. ft. dry storage',

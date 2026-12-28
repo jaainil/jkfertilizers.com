@@ -54,7 +54,7 @@ As internal hydrostatic pressure builds, dissolved nutrient ions diffuse gradual
 | Coating Technology | Coating Material Chemistry | Release Mechanism | Mechanical Crush Strength | Environmental Biodegradability |
 | :--- | :--- | :--- | :--- | :--- |
 | **Polymer / Resin Coating** | Polyurethane / Alkyd resin films | Temperature-dependent diffusion | High (Above 4.5 kg) | Slow breakdown (potential microplastic residue) |
-| **Elemental Sulfur Coating** | Molten elemental sulfur (S^0) | Microbial oxidation of sulfur shell | Moderate (3.0 to 3.5 kg) | 100% natural oxidation to sulfate (SO₄²⁻) |
+| **Elemental Sulfur Coating** | Molten elemental sulfur (S⁰) | Microbial oxidation of sulfur shell | Moderate (3.0 to 3.5 kg) | 100% natural oxidation to sulfate (SO₄²⁻) |
 | **Functional Mineral Matrix** | Gypsum (CaSO₄·2H₂O) / Diatomite / Silica | Capillary moisture regulation | Very High (4.0 to 5.5 kg) | 100% biodegradable; enriches soil minerals |
 | **Bio-Oil / Wax Anti-Caking** | Vegetable fatty acids + mineral wax | Surface hydrophobic seal | Prevents surface dusting | 100% biodegradable within 30 days |
 

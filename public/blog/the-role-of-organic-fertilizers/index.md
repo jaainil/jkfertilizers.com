@@ -56,7 +56,7 @@ Humified organic matter acts like a sponge, retaining up to its own dry weight i
 | **Water Retention Capacity** | Low; high runoff and rapid profile drying | High; improves available water holding capacity by 25–40% |
 | **Nitrous Oxide (N₂O) Emissions**| High; rapid synthetic nitrate/urea denitrification | Low; slow-release nitrogen mineralization |
 | **Microbial Biomass Carbon (MBC)** | Suppresses native microbial populations | Multiplies MBC (Above 300 mg C/kg soil), actinomycetes, and VAM |
-| **Soil Bulk Density & Crusting** | Increases bulk density (Above 1.55 g/cm^3), hard crust | Lowers bulk density (1.25 to 1.35 g/cm^3), loose crumb structure |
+| **Soil Bulk Density & Crusting** | Increases bulk density (Above 1.55 g/cm³), hard crust | Lowers bulk density (1.25 to 1.35 g/cm³), loose crumb structure |
 | **Drought Resilience Buffer** | Crops wilt within 4 to 6 days without irrigation | Crops endure 10 to 14 days of dry spells without permanent wilting |
 
 ---

@@ -159,12 +159,13 @@ J K Fertilizers provides end-to-end contract manufacturing and infrastructure se
   },
   {
     path: '/commitment',
-    title: 'Sustainability & Quality Commitment',
-    description: 'Environmental stewardship and rigorous FCO quality assurance.',
-    content: `# Sustainability & Quality Commitment
+    title: 'Fertilizer Quality Testing & FCO Approval',
+    description: 'How J K Fertilizers tests every production run, and what buyers can hold us to.',
+    content: `# Fertilizer Quality Testing & FCO Approval
 
 - **100% Organic & Eco-Friendly:** Zero chemical fillers, zero synthetic heavy metal contaminants.
 - **FCO Compliance:** Strict adherence to the Fertilizer Control Order (FCO), 1985 guidelines.
+- **Tested Every Production Run:** Raw materials, moisture, and finished granule crush strength.
 - **Circular Economy:** Utilizing organic by-products and renewable mineral sources to promote soil regeneration.`
   },
   {

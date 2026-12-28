@@ -107,8 +107,8 @@ export const SiteFooter = () => (
           <div className="mt-4 grid gap-x-10 gap-y-3 text-base sm:grid-cols-[auto_1fr]">
             <div className="flex flex-col items-start">
               <p className="flex gap-x-5">
-                <a href={`tel:${company.phoneAlt}`} className={link}>9825045892</a>
-                <a href={`tel:${company.phoneAlt2}`} className={link}>9825045891</a>
+                <a href={`tel:${company.phoneAlt}`} className={link}>98250 45892</a>
+                <a href={`tel:${company.phoneAlt2}`} className={link}>98250 45891</a>
               </p>
               <p className="flex flex-col items-start" data-testid="footer-email-card">
                 {company.emails.map((email) => <a key={email} href={`mailto:${email}`} className={link}>{email}</a>)}
@@ -116,7 +116,7 @@ export const SiteFooter = () => (
             </div>
             <div className="text-white/85 sm:pt-1.5">
               <address className="max-w-[34ch] type-body-sm not-italic" data-testid="footer-address-card">{addressStart}, <span className="whitespace-nowrap">Gujarat{addressEnd}</span></address>
-              <p className="mt-2 type-body-sm">Mon - Sat: 9AM - 6PM</p>
+              <p className="mt-2 type-body-sm">Mon – Sat, 9:00 AM – 6:00 PM</p>
             </div>
           </div>
         </div>

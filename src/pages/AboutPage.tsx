@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/PageHero";
+import { Photo } from "@/components/Photo";
 import { CtaBand, FactRows, Heading, wrap } from "@/components/blocks";
 import { SEOHead } from "@/components/SEOHead";
 import { organizationSchema, aboutPageSchema } from "@/data/seoSchemas";
@@ -49,8 +50,8 @@ export const AboutPage = () => (
       description="Supplying FCO-approved organic manures, biofertilizers, and custom carrier granules from our 700 MT/day processing facility in Vasad, Anand."
       imageSrc={mixers}
       imageAlt="Workers filling sacks beside the mixers at the Vasad plant"
-      primaryCta={<Button asChild variant="haldi" size="lg"><Link to="/contact">Talk to our team</Link></Button>}
-      secondaryCta={<Button asChild variant="outlineLight" size="lg"><Link to="/products">View our products</Link></Button>}
+      primaryCta={<Button asChild variant="haldi" size="lg"><Link to="/contact">Contact us</Link></Button>}
+      secondaryCta={<Button asChild variant="outlineLight" size="lg"><Link to="/products">View products</Link></Button>}
     />
 
     <section className={`${wrap} grid gap-12 py-20 lg:grid-cols-[1fr_1.1fr] lg:gap-20 lg:py-28`}>
@@ -65,7 +66,7 @@ export const AboutPage = () => (
       </div>
       <div className="grid grid-cols-2 gap-3">
         {gallery.map(({ src, alt, className }) => (
-          <img key={src} src={src} alt={alt} width={800} height={600} loading="lazy" decoding="async" className={`w-full rounded-lg object-cover ${className}`} />
+          <Photo key={src} src={src} alt={alt} width={800} height={600} loading="lazy" decoding="async" className={`w-full rounded-lg object-cover ${className}`} />
         ))}
       </div>
     </section>
@@ -97,7 +98,7 @@ export const AboutPage = () => (
 
     <section className="on-cloth bg-cloth text-white">
       <div className="grid lg:grid-cols-2">
-        <img src="/images/j-k-infra.webp" alt="Granulation hall at the J K Fertilizers plant" width={1200} height={800} loading="lazy" decoding="async" className="aspect-[4/3] h-full w-full object-cover" />
+        <Photo sizes="(min-width: 1024px) 50vw, 100vw" src="/images/j-k-infra.webp" alt="Granulation hall at the J K Fertilizers plant" width={1200} height={800} loading="lazy" decoding="async" className="aspect-[4/3] h-full w-full object-cover" />
         <div className="px-5 py-16 sm:px-8 lg:max-w-[42rem] lg:py-24 lg:pl-16">
           <Heading>Walk the plant</Heading>
           <p className="mt-6 type-body text-white/90">
@@ -115,6 +116,6 @@ export const AboutPage = () => (
       </div>
     </section>
 
-    <CtaBand title="Request a quote" text="Send your product and tonnage requirement. Our technical sales team replies within 24 hours." />
+    <CtaBand title="Request a quote" text="Send your product and tonnage requirement. We reply within 24 hours, by email or phone." />
   </>
 );
