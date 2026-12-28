@@ -1,0 +1,465 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-28T13:00:23Z",
+  "title": "Design System: J K Fertilizers",
+  "extensions": {
+    "colorMeta": {
+      "cloth": {
+        "role": "primary",
+        "displayName": "Cloth Green",
+        "canonical": "#035A2C",
+        "tonalRamp": [
+          "oklch(15% 0.048 152)",
+          "oklch(27% 0.074 152)",
+          "oklch(38% 0.100 152)",
+          "oklch(50% 0.106 152)",
+          "oklch(61% 0.100 152)",
+          "oklch(73% 0.079 152)",
+          "oklch(84% 0.048 152)",
+          "oklch(95% 0.021 152)"
+        ]
+      },
+      "cloth-deep": {
+        "role": "primary",
+        "displayName": "Deep Cloth",
+        "canonical": "#023D1E",
+        "tonalRamp": [
+          "oklch(15% 0.035 153)",
+          "oklch(27% 0.055 153)",
+          "oklch(38% 0.075 153)",
+          "oklch(50% 0.079 153)",
+          "oklch(61% 0.075 153)",
+          "oklch(73% 0.059 153)",
+          "oklch(84% 0.035 153)",
+          "oklch(95% 0.016 153)"
+        ]
+      },
+      "leaf": {
+        "role": "secondary",
+        "displayName": "Leaf Green",
+        "canonical": "#A3C636",
+        "tonalRamp": [
+          "oklch(15% 0.076 122)",
+          "oklch(27% 0.118 122)",
+          "oklch(38% 0.161 122)",
+          "oklch(50% 0.169 122)",
+          "oklch(61% 0.161 122)",
+          "oklch(73% 0.127 122)",
+          "oklch(84% 0.076 122)",
+          "oklch(95% 0.034 122)"
+        ]
+      },
+      "leaf-deep": {
+        "role": "secondary",
+        "displayName": "Deep Leaf",
+        "canonical": "#47700F",
+        "tonalRamp": [
+          "oklch(15% 0.058 131)",
+          "oklch(27% 0.090 131)",
+          "oklch(38% 0.122 131)",
+          "oklch(50% 0.129 131)",
+          "oklch(61% 0.122 131)",
+          "oklch(73% 0.096 131)",
+          "oklch(84% 0.058 131)",
+          "oklch(95% 0.026 131)"
+        ]
+      },
+      "haldi": {
+        "role": "tertiary",
+        "displayName": "Haldi Yellow",
+        "canonical": "#F4B81C",
+        "tonalRamp": [
+          "oklch(15% 0.073 83)",
+          "oklch(27% 0.114 83)",
+          "oklch(38% 0.154 83)",
+          "oklch(50% 0.162 83)",
+          "oklch(61% 0.154 83)",
+          "oklch(73% 0.122 83)",
+          "oklch(84% 0.073 83)",
+          "oklch(95% 0.032 83)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#0E2A1B",
+        "tonalRamp": [
+          "oklch(15% 0.020 157)",
+          "oklch(27% 0.031 157)",
+          "oklch(38% 0.042 157)",
+          "oklch(50% 0.045 157)",
+          "oklch(61% 0.042 157)",
+          "oklch(73% 0.033 157)",
+          "oklch(84% 0.020 157)",
+          "oklch(95% 0.009 157)"
+        ]
+      },
+      "background": {
+        "role": "neutral",
+        "displayName": "Cool White",
+        "canonical": "hsl(110 24% 96%)",
+        "tonalRamp": [
+          "oklch(15% 0.004 139)",
+          "oklch(27% 0.005 139)",
+          "oklch(38% 0.007 139)",
+          "oklch(50% 0.008 139)",
+          "oklch(61% 0.007 139)",
+          "oklch(73% 0.006 139)",
+          "oklch(84% 0.004 139)",
+          "oklch(95% 0.002 139)"
+        ]
+      },
+      "surface-card": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "oklch(15% 0.000 89)",
+          "oklch(27% 0.000 89)",
+          "oklch(38% 0.000 89)",
+          "oklch(50% 0.000 89)",
+          "oklch(61% 0.000 89)",
+          "oklch(73% 0.000 89)",
+          "oklch(84% 0.000 89)",
+          "oklch(95% 0.000 89)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Pale Leaf",
+        "canonical": "hsl(108 22% 91%)",
+        "tonalRamp": [
+          "oklch(15% 0.007 139)",
+          "oklch(27% 0.011 139)",
+          "oklch(38% 0.015 139)",
+          "oklch(50% 0.016 139)",
+          "oklch(61% 0.015 139)",
+          "oklch(73% 0.012 139)",
+          "oklch(84% 0.007 139)",
+          "oklch(95% 0.003 139)"
+        ]
+      },
+      "muted-foreground": {
+        "role": "neutral",
+        "displayName": "Moss Grey",
+        "canonical": "hsl(148 18% 29%)",
+        "tonalRamp": [
+          "oklch(15% 0.018 160)",
+          "oklch(27% 0.027 160)",
+          "oklch(38% 0.037 160)",
+          "oklch(50% 0.039 160)",
+          "oklch(61% 0.037 160)",
+          "oklch(73% 0.029 160)",
+          "oklch(84% 0.018 160)",
+          "oklch(95% 0.008 160)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Rule Green",
+        "canonical": "hsl(125 14% 80%)",
+        "tonalRamp": [
+          "oklch(15% 0.011 147)",
+          "oklch(27% 0.016 147)",
+          "oklch(38% 0.022 147)",
+          "oklch(50% 0.023 147)",
+          "oklch(61% 0.022 147)",
+          "oklch(73% 0.018 147)",
+          "oklch(84% 0.011 147)",
+          "oklch(95% 0.005 147)"
+        ]
+      },
+      "input": {
+        "role": "neutral",
+        "displayName": "Field Line",
+        "canonical": "hsl(130 12% 46%)",
+        "tonalRamp": [
+          "oklch(15% 0.021 150)",
+          "oklch(27% 0.033 150)",
+          "oklch(38% 0.045 150)",
+          "oklch(50% 0.047 150)",
+          "oklch(61% 0.045 150)",
+          "oklch(73% 0.036 150)",
+          "oklch(84% 0.021 150)",
+          "oklch(95% 0.009 150)"
+        ]
+      },
+      "destructive": {
+        "role": "neutral",
+        "displayName": "Alert Red",
+        "canonical": "hsl(0 68% 42%)",
+        "tonalRamp": [
+          "oklch(15% 0.082 26)",
+          "oklch(27% 0.127 26)",
+          "oklch(38% 0.173 26)",
+          "oklch(50% 0.182 26)",
+          "oklch(61% 0.173 26)",
+          "oklch(73% 0.136 26)",
+          "oklch(84% 0.082 26)",
+          "oklch(95% 0.036 26)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "hero-h1": {
+        "displayName": "Hero",
+        "purpose": "The home headline only."
+      },
+      "page-h1": {
+        "displayName": "Page title",
+        "purpose": "One per inner page."
+      },
+      "section-h2": {
+        "displayName": "Section heading",
+        "purpose": "Opens most sections."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Leads and running text; 1.1875rem from 1024px."
+      },
+      "body-sm": {
+        "displayName": "Small body",
+        "purpose": "Descriptions inside rows, cards and tables."
+      }
+    },
+    "shadows": [
+      {
+        "name": "menu-drop",
+        "value": "0 24px 40px -12px rgba(14,42,27,0.35)",
+        "purpose": "Desktop navigation panels."
+      },
+      {
+        "name": "floating-button",
+        "value": "0 4px 16px rgba(2,61,30,0.3)",
+        "purpose": "Back-to-top button."
+      },
+      {
+        "name": "floating-button-hover",
+        "value": "0 8px 24px rgba(2,61,30,0.35)",
+        "purpose": "Back-to-top button on hover."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-roll",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Dish roll, dish turn and mobile menu reveal."
+      },
+      {
+        "name": "dish-roll",
+        "value": "0.8s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Centre dish enters from rotate(-70deg) scale(0.82) with a 3px blur; off with reduced motion."
+      },
+      {
+        "name": "dish-turn",
+        "value": "700ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "24 degree turn on hover; off with reduced motion."
+      },
+      {
+        "name": "re-tie",
+        "value": "700ms per ring, 45ms stagger, 1105ms total, quartic ease-out",
+        "purpose": "Bandhani Field changes motif from the centre out; drawn at once with reduced motion."
+      },
+      {
+        "name": "menu-reveal",
+        "value": "500ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Mobile menu opens as a circle from the menu button; off with reduced motion."
+      },
+      {
+        "name": "menu-fade",
+        "value": "150ms",
+        "purpose": "Desktop menu panels."
+      },
+      {
+        "name": "icon-shift",
+        "value": "300ms",
+        "purpose": "Question plus turns 45 degrees; service arrow slides 8px."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "root-112.5",
+        "value": "2000px"
+      },
+      {
+        "name": "root-125",
+        "value": "2560px"
+      },
+      {
+        "name": "root-150",
+        "value": "3840px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Default Button",
+      "kind": "button",
+      "refersTo": "button-default",
+      "description": "Main action on light, leaf and haldi grounds.",
+      "html": "<button class=\"ds-btn-cloth\">Send inquiry</button>",
+      "css": ".ds-btn-cloth { display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 48px; padding: 10px 28px; border: 0; border-radius: 9999px; font-family: 'Hind Vadodara', sans-serif; font-size: 1rem; font-weight: 600; white-space: nowrap; cursor: pointer; transition: color 0.15s, background-color 0.15s, border-color 0.15s; background: var(--color-cloth); color: #fff; } .ds-btn-cloth:hover, .ds-btn-cloth:active { background: var(--color-cloth-deep); } .ds-btn-cloth:focus-visible { outline: 2px solid var(--color-cloth); outline-offset: 3px; } .ds-btn-cloth:disabled { opacity: 0.5; pointer-events: none; }"
+    },
+    {
+      "name": "Haldi Button",
+      "kind": "button",
+      "refersTo": "button-haldi",
+      "description": "Main action on Cloth Green and Deep Cloth.",
+      "html": "<div class=\"ds-on-cloth\"><button class=\"ds-btn-haldi\">Explore products</button></div>",
+      "css": ".ds-on-cloth { padding: 24px; background: var(--color-cloth); } .ds-btn-haldi { display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 48px; padding: 10px 28px; border: 0; border-radius: 9999px; font-family: 'Hind Vadodara', sans-serif; font-size: 1rem; font-weight: 600; white-space: nowrap; cursor: pointer; transition: color 0.15s, background-color 0.15s, border-color 0.15s; background: var(--color-haldi); color: var(--color-ink); } .ds-btn-haldi:hover, .ds-btn-haldi:active { background: #fff; } .ds-btn-haldi:focus-visible { outline: 2px solid var(--color-haldi); outline-offset: 3px; } .ds-btn-haldi:disabled { opacity: 0.5; pointer-events: none; }"
+    },
+    {
+      "name": "Outline Light Button",
+      "kind": "button",
+      "refersTo": "button-outline-light",
+      "description": "Second action on Cloth Green.",
+      "html": "<div class=\"ds-on-cloth\"><button class=\"ds-btn-outline-light\">Call us</button></div>",
+      "css": ".ds-on-cloth { padding: 24px; background: var(--color-cloth); } .ds-btn-outline-light { display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 48px; padding: 10px 28px; border: 0; border-radius: 9999px; font-family: 'Hind Vadodara', sans-serif; font-size: 1rem; font-weight: 600; white-space: nowrap; cursor: pointer; transition: color 0.15s, background-color 0.15s, border-color 0.15s; background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.7); } .ds-btn-outline-light:hover, .ds-btn-outline-light:active { background: #fff; color: var(--color-ink); } .ds-btn-outline-light:focus-visible { outline: 2px solid var(--color-haldi); outline-offset: 3px; } .ds-btn-outline-light:disabled { opacity: 0.5; pointer-events: none; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Second action on light and haldi grounds.",
+      "html": "<button class=\"ds-btn-outline\">See our services</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 48px; padding: 10px 28px; border: 0; border-radius: 9999px; font-family: 'Hind Vadodara', sans-serif; font-size: 1rem; font-weight: 600; white-space: nowrap; cursor: pointer; transition: color 0.15s, background-color 0.15s, border-color 0.15s; background: transparent; color: var(--color-cloth); border: 2px solid var(--color-cloth); } .ds-btn-outline:hover, .ds-btn-outline:active { background: var(--color-cloth); color: #fff; } .ds-btn-outline:focus-visible { outline: 2px solid var(--color-cloth); outline-offset: 3px; } .ds-btn-outline:disabled { opacity: 0.5; pointer-events: none; }"
+    },
+    {
+      "name": "Form Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labelled text field, used on white panels.",
+      "html": "<label class=\"ds-field\">Company <span class=\"ds-field-note\">(optional)</span><input class=\"ds-input\" type=\"text\" placeholder=\"Company name\"></label>",
+      "css": ".ds-field { display: block; font-family: 'Hind Vadodara', sans-serif; font-size: 1rem; font-weight: 600; color: var(--color-ink); } .ds-field-note { font-weight: 400; color: hsl(148 18% 29%); } .ds-input { display: block; box-sizing: border-box; width: 100%; height: 48px; margin-top: 6px; padding: 4px 12px; border: 1px solid hsl(130 12% 46%); border-radius: 8px; background: #fff; font-family: 'Hind Vadodara', sans-serif; font-size: 1rem; color: var(--color-ink); caret-color: var(--color-cloth); } .ds-input::placeholder { color: hsl(148 18% 29%); } .ds-input:focus-visible { outline: 2px solid var(--color-cloth); outline-offset: 3px; } .ds-input:disabled { opacity: 0.5; cursor: not-allowed; }"
+    },
+    {
+      "name": "Navigation Band",
+      "kind": "nav",
+      "refersTo": "navbar",
+      "description": "Sticky leaf band with a Cloth Green underline for hover and the current page.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-brand\" href=\"#\">J K Fertilizers</a><span class=\"ds-nav-links\"><a class=\"ds-nav-link ds-nav-link-active\" href=\"#\">Our Services</a><a class=\"ds-nav-link\" href=\"#\">Blog</a><a class=\"ds-nav-link\" href=\"#\">Contact Us</a></span></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 32px; background: var(--color-leaf); color: var(--color-ink); } .ds-nav a { color: var(--color-ink); text-decoration: none; } .ds-nav-brand { font-family: 'Baloo Bhai 2 Variable', 'Hind Vadodara', sans-serif; font-size: 1.625rem; font-weight: 800; line-height: 1; letter-spacing: -0.025em; } .ds-nav-links { display: flex; } .ds-nav a.ds-nav-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-family: 'Hind Vadodara', sans-serif; font-size: 1.0625rem; font-weight: 600; text-decoration-color: var(--color-cloth); text-decoration-thickness: 2px; text-underline-offset: 8px; } .ds-nav a.ds-nav-link:hover, .ds-nav a.ds-nav-link:active, .ds-nav a.ds-nav-link-active { text-decoration-line: underline; } .ds-nav a:focus-visible { outline: 2px solid var(--color-cloth); outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Filters",
+      "kind": "chip",
+      "description": "Category filters as plain text over a green rule.",
+      "html": "<div class=\"ds-filters\"><button class=\"ds-filter ds-filter-on\" aria-pressed=\"true\">All (16)</button><button class=\"ds-filter\" aria-pressed=\"false\">Base Granules</button></div>",
+      "css": ".ds-filters { display: flex; flex-wrap: wrap; gap: 4px 28px; padding-bottom: 12px; border-bottom: 2px solid var(--color-cloth); } .ds-filter { min-height: 44px; padding: 0; border: 0; background: none; font-family: 'Baloo Bhai 2 Variable', 'Hind Vadodara', sans-serif; font-size: 1.25rem; font-weight: 700; color: var(--color-ink); cursor: pointer; text-decoration-thickness: 3px; text-underline-offset: 8px; } .ds-filter:hover, .ds-filter:active, .ds-filter-on { color: var(--color-leaf-deep); } .ds-filter-on { text-decoration-line: underline; } .ds-filter:focus-visible { outline: 2px solid var(--color-cloth); outline-offset: 3px; }"
+    },
+    {
+      "name": "Product Dish Card",
+      "kind": "card",
+      "description": "Round dish of granules with text beneath, no container. The granules here are drawn; the site uses a photograph.",
+      "html": "<a class=\"ds-dish-card\" href=\"#\"><span class=\"ds-dish\"></span><span class=\"ds-dish-title\">Organic Manure</span><span class=\"ds-dish-text\">The product tagline sits here.</span></a>",
+      "css": ".ds-dish-card { display: block; width: 240px; color: var(--color-ink); text-decoration: none; } .ds-dish { display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 5px 5px, #e6dfd0 0 3.5px, transparent 4px) 0 0 / 10px 10px, radial-gradient(circle at 5px 5px, #b9ae9a 0 4px, transparent 4.5px) 5px 5px / 10px 10px, #6d6558; transition: transform 0.7s cubic-bezier(0.16,1,0.3,1); } .ds-dish-title { display: block; margin-top: 20px; font-family: 'Baloo Bhai 2 Variable', 'Hind Vadodara', sans-serif; font-size: 1.5rem; font-weight: 700; line-height: 1.25; text-decoration-color: var(--color-leaf); text-decoration-thickness: 2px; text-underline-offset: 4px; } .ds-dish-text { display: block; margin-top: 8px; font-family: 'Hind Vadodara', sans-serif; font-size: 1rem; line-height: 1.6; color: hsl(148 18% 29%); } .ds-dish-card:hover .ds-dish, .ds-dish-card:active .ds-dish { transform: rotate(24deg); } .ds-dish-card:hover .ds-dish-title { text-decoration-line: underline; } .ds-dish-card:focus-visible { outline: 2px solid var(--color-cloth); outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { .ds-dish-card:hover .ds-dish, .ds-dish-card:active .ds-dish { transform: none; } }"
+    },
+    {
+      "name": "Dot Border",
+      "kind": "custom",
+      "description": "Row of tied dots on the first edge of a dyed section.",
+      "html": "<div class=\"ds-cloth\"><div class=\"ds-dots-haldi\"></div></div><div class=\"ds-haldi\"><div class=\"ds-dots-cloth\"></div></div>",
+      "css": ".ds-cloth { height: 72px; background: var(--color-cloth); } .ds-haldi { height: 72px; background: var(--color-haldi); } .ds-dots-haldi { height: 26px; background: radial-gradient(circle, transparent 2.5px, var(--color-haldi) 3px 5.5px, transparent 6px) center / 22px 26px repeat-x; } .ds-dots-cloth { height: 26px; background: radial-gradient(circle, transparent 2.5px, var(--color-cloth) 3px 5.5px, transparent 6px) center / 22px 26px repeat-x; }"
+    },
+    {
+      "name": "Ruled Fact Rows",
+      "kind": "custom",
+      "description": "A claim and its reason, side by side between rules.",
+      "html": "<dl class=\"ds-facts\"><div class=\"ds-fact\"><dt>Fact title</dt><dd>What it means and why it matters.</dd></div><div class=\"ds-fact\"><dt>Second fact</dt><dd>One explanation per row.</dd></div></dl>",
+      "css": ".ds-facts { margin: 0; border-top: 1px solid hsl(125 14% 80%); color: var(--color-ink); } .ds-fact { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,7fr); gap: 4px 32px; padding: 20px 0; border-bottom: 1px solid hsl(125 14% 80%); } .ds-fact dt { font-family: 'Baloo Bhai 2 Variable', 'Hind Vadodara', sans-serif; font-size: 1.25rem; font-weight: 700; line-height: 1.375; } .ds-fact dd { margin: 0; font-family: 'Hind Vadodara', sans-serif; font-size: 1rem; line-height: 1.6; opacity: 0.85; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Bandhani Cloth",
+    "overview": "A granule is a dot, and Gujarat already makes pictures from dots. The site is built like tied-and-dyed cloth: flat, saturated fields of deep green, leaf green and turmeric yellow, edged by rows of hollow tied dots, with the plant's real granules shown in round dishes. On the home page the product range is the pattern itself. Sixteen dishes ring a large one, and picking a dish re-ties the dots around them.\n\nBoth greens are taken straight from the logo, so the cloth is dyed in the brand's own colours. The owner rejected an earlier pink field as off-brand. Colour covers whole sections, not small accents. Between the dyed fields sit quiet cool-white and pure-white sections where specifications, tables and long text are read. Those sections use thin rules and wide columns instead of boxes. Heavy, rounded Baloo Bhai 2 headings match the round dots and dishes; Hind Vadodara keeps the detail plain. Both families cover Gujarati and Latin.\n\nThe system rejects the cream-and-rounded-card organic brochure. Photographs show the actual plant, lab and product.",
+    "keyCharacteristics": [
+      "Full-width fields of deep green, leaf and haldi, alternating with cool white and white",
+      "Hollow tied dots as the one ornament, always drawn as rings",
+      "Round dishes of real granules as the product picture",
+      "Heavy, tight, rounded headings over plain, generous body text",
+      "Ruled rows for facts, specifications, services and questions",
+      "Flat surfaces; only floating layers cast a shadow"
+    ],
+    "rules": [
+      {
+        "name": "The Whole Cloth Rule",
+        "body": "Dye a full section or none of it. Cloth, leaf and haldi arrive as full-width fields (or as the two halves of one split section), never as gradients or tints. The one contained exception is the haldi help panel that ends a policy page.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink On Bright Rule",
+        "body": "Leaf and haldi carry ink text (7.8:1 and 8.6:1), never white. Haldi may itself be text only on Cloth Green (4.7:1) and Deep Cloth (6.9:1). Cloth Green on leaf reaches 4.3:1, so it is for dots, underlines and button fills there, not small text.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Action Colour Rule",
+        "body": "Haldi buttons lead on Cloth Green and Deep Cloth. Cloth Green buttons lead on white, cool white, leaf and haldi.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Headings, labels and buttons are set in normal case at normal or tight tracking. Nothing is set in spaced capitals, and headings stand without a small label above them.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Specification values and counts use tabular numerals so columns line up.",
+        "section": "typography"
+      },
+      {
+        "name": "The Bleed Rule",
+        "body": "Large pictures run off an edge. The home motif passes the right side of the screen, page-hero photographs fill the right 44vw on desktop and the full width on phones, and the plant photograph spans the page.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Cloth Rule",
+        "body": "Sections, cards, panels, photographs and buttons in the page have no shadow. If it does not float over content, it does not cast one.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Hollow Dot Rule",
+        "body": "Every ornamental dot has an open centre. Solid dots, blobs and scattered confetti are not bandhani.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** open dyed sections with the 26px dot border, in haldi on cloth, and in Cloth Green on leaf or haldi.",
+      "**Do** mark Cloth Green and Deep Cloth sections `on-cloth` and white panels or menus inside them `on-light`, so the focus outline stays visible. Leaf and haldi sections need neither.",
+      "**Do** show products as round dishes of their real granules, with an actual photograph for each product.",
+      "**Do** put facts and specifications in ruled rows, with the value or reason beside the name.",
+      "**Do** keep reading text at 1rem or larger and controls at least 44px tall.",
+      "**Do** switch off the dish roll, dish turn, dot re-tying and mobile menu reveal when the visitor prefers reduced motion.",
+      "**Do** keep the logo unchanged, on its white circle when it sits on a dyed field."
+    ],
+    "donts": [
+      "**Don't** return to cream grounds and grids of rounded, bordered or shadowed cards.",
+      "**Don't** set white or haldi text on leaf, white text on haldi, or haldi text on light grounds.",
+      "**Don't** put a shadow on anything that stays in the page flow.",
+      "**Don't** fill in the tied dots or use them as scattered decoration behind text.",
+      "**Don't** use leaf as text on light grounds (2:1); use Deep Leaf. Keep Deep Leaf off leaf and haldi fields, where it falls to about 3:1.",
+      "**Don't** bring in a field colour from outside the logo greens and haldi.",
+      "**Don't** set small spaced capitals above headings."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "f0aa1768e9123b6c89b0515874f51812387bd58ec7fa5586aaa3b52937d2dc49"
+  }
+}

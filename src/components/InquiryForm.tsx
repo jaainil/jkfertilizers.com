@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { LoaderCircle, Send, CheckCircle2, AlertCircle } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { LoaderCircle, AlertCircle } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -25,6 +25,19 @@ export const InquiryForm = ({
   const [succeeded, setSucceeded] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [consent, setConsent] = useState(true);
+
+  const messageRef = useRef<HTMLTextAreaElement>(null);
+
+  // The homepage quote form hands over ?product= and ?tonnes=.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const product = params.get("product");
+    const tonnes = params.get("tonnes");
+    const message = messageRef.current;
+    if (product && message && !message.value) {
+      message.value = `Product: ${product}\n${tonnes ? `Quantity: ${tonnes} tonnes\n` : ""}Delivery location: `;
+    }
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -80,12 +93,9 @@ export const InquiryForm = ({
 
   if (succeeded) {
     return (
-      <div className={`rounded-2xl border border-border bg-surface-card p-6 shadow-card sm:rounded-3xl sm:p-8 text-center space-y-4 ${className}`} aria-live="polite">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary">
-          <CheckCircle2 className="h-8 w-8" />
-        </div>
-        <h3 className="font-heading type-card-title font-bold text-foreground">Inquiry received</h3>
-        <p className="type-body text-muted-foreground max-w-md mx-auto">
+      <div className={`on-light rounded-lg bg-white p-8 text-ink space-y-4 ${className}`} aria-live="polite">
+        <h2 className="font-heading text-3xl font-bold">Inquiry received</h2>
+        <p className="type-body text-muted-foreground max-w-md">
           Our technical sales team will reply within 24 hours. Need an answer sooner? Call us at{" "}
           <a href="tel:+919825045894" className="font-semibold text-primary hover:underline">+91 98250 45894</a>.
         </p>
@@ -94,7 +104,7 @@ export const InquiryForm = ({
             setSucceeded(false);
             setErrorMessage("");
           }}
-          className="mt-4 rounded-full bg-primary px-6 text-primary-foreground hover:bg-primary/90 cursor-pointer"
+          className="cursor-pointer"
         >
           Send Another Inquiry
         </Button>
@@ -104,14 +114,14 @@ export const InquiryForm = ({
 
   return (
     <form
-      className={`rounded-2xl border border-border bg-surface-card p-5 shadow-card sm:rounded-3xl sm:p-6 lg:p-8 text-foreground ${className}`}
+      className={`on-light rounded-lg bg-white p-6 text-ink sm:p-9 ${className}`}
       onSubmit={handleSubmit}
       data-testid="inquiry-form"
     >
       <div className="space-y-2 sm:space-y-3">
-        <h3 className="font-heading type-card-title font-bold text-foreground" data-testid="inquiry-form-title">
+        <h2 className="font-heading text-3xl font-bold" data-testid="inquiry-form-title">
           {title}
-        </h3>
+        </h2>
         <p className="type-body text-muted-foreground" data-testid="inquiry-form-description">
           {description}
         </p>
@@ -119,40 +129,40 @@ export const InquiryForm = ({
 
       <div className="mt-5 grid gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-4">
         <div className="space-y-1.5">
-          <label className="text-sm font-medium text-foreground" htmlFor="name">Name</label>
+          <label className="text-base font-semibold" htmlFor="name">Name</label>
           <Input
             id="name"
             name="name"
             placeholder="Your full name"
-            className="h-12 rounded-xl border-border bg-muted text-foreground"
+           
             required
             data-testid="inquiry-form-name-input"
           />
         </div>
         <div className="space-y-1.5">
-          <label className="text-sm font-medium text-foreground" htmlFor="company">Company <span className="font-normal text-muted-foreground">(optional)</span></label>
+          <label className="text-base font-semibold" htmlFor="company">Company <span className="font-normal text-muted-foreground">(optional)</span></label>
           <Input
             id="company"
             name="company"
             placeholder="Company or farm name"
-            className="h-12 rounded-xl border-border bg-muted text-foreground"
+           
             data-testid="inquiry-form-company-input"
           />
         </div>
         <div className="space-y-1.5">
-          <label className="text-sm font-medium text-foreground" htmlFor="email">Email</label>
+          <label className="text-base font-semibold" htmlFor="email">Email</label>
           <Input
             id="email"
             name="email"
             type="email"
             placeholder="name@company.com"
-            className="h-12 rounded-xl border-border bg-muted text-foreground"
+           
             required
             data-testid="inquiry-form-email-input"
           />
         </div>
         <div className="space-y-1.5">
-          <label className="text-sm font-medium text-foreground" htmlFor="phone">Phone</label>
+          <label className="text-base font-semibold" htmlFor="phone">Phone</label>
           <Input
             id="phone"
             name="phone"
@@ -160,7 +170,7 @@ export const InquiryForm = ({
             inputMode="tel"
             autoComplete="tel"
             placeholder="+91 98250 45894"
-            className="h-12 rounded-xl border-border bg-muted text-foreground"
+           
             required
             data-testid="inquiry-form-phone-input"
           />
@@ -168,12 +178,12 @@ export const InquiryForm = ({
       </div>
 
       <div className="mt-3 space-y-1.5 sm:mt-4">
-        <label className="text-sm font-medium text-foreground" htmlFor="interest">Inquiry type</label>
+        <label className="text-base font-semibold" htmlFor="interest">Inquiry type</label>
         <select
           id="interest"
           name="interest"
           defaultValue="Distributor / B2B partnership"
-          className="h-12 w-full rounded-xl border border-border bg-muted px-4 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/10"
+          className="h-12 w-full rounded-lg border border-input bg-white px-3 text-base"
           data-testid="inquiry-form-interest-select"
         >
           <option>Distributor / B2B partnership</option>
@@ -185,19 +195,20 @@ export const InquiryForm = ({
       </div>
 
       <div className="mt-3 space-y-1.5 sm:mt-4">
-        <label className="text-sm font-medium text-foreground" htmlFor="message">Project details</label>
+        <label className="text-base font-semibold" htmlFor="message">Project details</label>
         <Textarea
+          ref={messageRef}
           id="message"
           name="message"
           placeholder="Tell us about your product, expected volume, or partnership requirement."
-          className="min-h-[120px] rounded-xl border-border bg-muted text-foreground sm:min-h-[140px]"
+          className="min-h-36"
           required
           data-testid="inquiry-form-message-textarea"
         />
       </div>
 
       <label
-        className="mt-3 flex items-start gap-3 rounded-xl border border-border bg-muted p-3 text-sm leading-6 text-muted-foreground sm:mt-4 sm:rounded-2xl sm:p-4 cursor-pointer"
+        className="mt-5 flex cursor-pointer items-start gap-3 text-base leading-snug text-muted-foreground"
         data-testid="inquiry-form-consent-wrapper"
       >
         <input
@@ -208,7 +219,7 @@ export const InquiryForm = ({
             setConsent(e.target.checked);
             if (e.target.checked) setErrorMessage("");
           }}
-          className="mt-0.5 h-4 w-4 rounded border-primary text-primary cursor-pointer"
+          className="mt-0.5 size-5 shrink-0 cursor-pointer accent-cloth"
           data-testid="inquiry-form-consent-checkbox"
         />
         <span data-testid="inquiry-form-consent-text">
@@ -217,7 +228,7 @@ export const InquiryForm = ({
       </label>
 
       {errorMessage && (
-        <div role="alert" className="mt-3 flex items-center gap-2 rounded-xl border border-destructive/20 bg-destructive/10 p-3.5 text-xs font-medium text-destructive">
+        <div role="alert" className="mt-3 flex items-center gap-2 rounded-lg border border-destructive/40 bg-destructive/10 p-3.5 text-base font-medium text-destructive">
           <AlertCircle className="h-4 w-4 shrink-0" />
           <span>{errorMessage}</span>
         </div>
@@ -226,7 +237,8 @@ export const InquiryForm = ({
       <div className="mt-5 flex flex-col gap-3 sm:mt-6 sm:flex-row sm:items-center sm:justify-between">
         <Button
           type="submit"
-          className="h-12 w-full rounded-full bg-primary px-6 text-primary-foreground transition hover:bg-primary/90 sm:w-auto cursor-pointer"
+          size="lg"
+          className="w-full cursor-pointer sm:w-auto"
           disabled={submitting}
           data-testid="inquiry-form-submit-button"
         >
@@ -236,10 +248,7 @@ export const InquiryForm = ({
               Sending...
             </>
           ) : (
-            <>
-              <Send className="h-4 w-4" />
-              {submitLabel}
-            </>
+            submitLabel
           )}
         </Button>
         <p className="type-body-sm text-muted-foreground" data-testid="inquiry-form-status-message">

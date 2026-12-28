@@ -9,8 +9,7 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
 
-  /* Widen the content container from 1280px → 1440px */
-  --width-7xl: 90rem;
+  --container-7xl: 84rem;
 
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
@@ -46,17 +45,19 @@
   --color-chart-4: hsl(var(--chart-4));
   --color-chart-5: hsl(var(--chart-5));
 
+  /* Dyed-cloth colours */
+  --color-leaf: #A3C636; /* the two logo greens: leaf and cloth */
+  --color-leaf-deep: #47700F; /* leaf for text on white */
+  --color-haldi: #F4B81C;
+  --color-cloth: #035A2C;
+  --color-cloth-deep: #023D1E;
+  --color-ink: #0E2A1B;
+
   --color-surface-card: var(--surface-card);
   --color-surface-overlay: var(--surface-overlay);
 
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
-  --animate-marquee: marquee 28s linear infinite;
-
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
 
   @keyframes accordion-down {
     from { height: 0; }
@@ -86,128 +87,74 @@
 }
 
 @utility font-heading {
-  font-family: 'Outfit Variable', 'Outfit', sans-serif;
-}
-
-@utility font-accent {
-  font-family: 'Playfair Display Variable', 'Playfair Display', serif;
+  font-family: 'Baloo Bhai 2 Variable', 'Hind Vadodara', sans-serif;
 }
 
 @utility text-balance {
   text-wrap: balance;
 }
 
-/*
-  ── Standardised Type Scale ──────────────────────────────────────────
-  Use these instead of raw text-* classes so every element type is
-  consistent across every component.
-
-  LABEL      → column headers, category badges, CTA micro-links
-  CAPTION    → overlay card labels, date stamps, footer meta, attribution
-  BODY-SM    → card descriptions, benefit list items, overlay body copy
-  BODY       → main section body paragraphs, nav links, form descriptions
-  CARD-TITLE → h3 inside cards (ExpertiseCard, ServiceCard, ProductCard,
-                InsightCard, InquiryForm title)
-  SECTION-H2 → all in-page h2 headings (HomePage sections, Footer CTA)
-  PAGE-H1    → inner-page hero h1 (PageHero)
-  HERO-H1    → homepage main hero h1 only
-  ─────────────────────────────────────────────────────────────────── */
-
-/* 12px fixed — badges, pills, micro-labels */
+/* ── Type scale ── */
 @utility type-label {
-  font-size: 0.75rem;   /* 12px */
-  line-height: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
 }
 
-/* 11px fixed — very tight overlay labels only */
-@utility type-caption {
-  font-size: 0.6875rem; /* 11px */
-  line-height: 1rem;
-}
-
-/* 13px → 14px — card bodies, overlay body, benefit items */
 @utility type-body-sm {
-  font-size: 0.8125rem; /* 13px */
-  line-height: 1.625rem;
-  @media (min-width: 640px) {
-    font-size: 0.875rem; /* 14px */
-    line-height: 1.75rem;
-  }
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
-/* 14px → 16px — main body paragraphs, nav links, form text */
 @utility type-body {
-  font-size: 0.875rem;  /* 14px */
-  line-height: 1.75rem;
-  @media (min-width: 640px) {
-    font-size: 1rem;    /* 16px */
-    line-height: 1.875rem;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  @media (min-width: 1024px) {
+    font-size: 1.1875rem;
   }
 }
 
-/* 18px → 20px → 22px — card h3 titles */
 @utility type-card-title {
-  font-size: 1.125rem;  /* 18px */
-  line-height: 1.4;
-  @media (min-width: 640px) {
-    font-size: 1.25rem; /* 20px */
-  }
+  font-size: 1.375rem;
+  line-height: 1.2;
   @media (min-width: 1024px) {
-    font-size: 1.375rem; /* 22px */
+    font-size: 1.625rem;
   }
 }
 
-/* 28px → 36px → 44px — section h2 */
 @utility type-section-h2 {
-  font-size: 1.75rem;   /* 28px */
-  line-height: 1.15;
-  @media (min-width: 640px) {
-    font-size: 2.25rem; /* 36px */
-  }
-  @media (min-width: 1024px) {
-    font-size: 2.75rem; /* 44px */
-  }
+  font-size: clamp(2.125rem, 1.4rem + 3vw, 3.75rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
-/* 28px → 38px → 52px — inner page h1 */
 @utility type-page-h1 {
-  font-size: 1.75rem;   /* 28px */
-  line-height: 1.1;
-  @media (min-width: 640px) {
-    font-size: 2.375rem; /* 38px */
-  }
-  @media (min-width: 1024px) {
-    font-size: 3.25rem; /* 52px */
-  }
-  @media (min-width: 1280px) {
-    font-size: 3.75rem; /* 60px */
-  }
+  font-size: clamp(2.5rem, 1.5rem + 4vw, 4.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
-/* 30px → 44px → 60px → 72px — homepage hero h1 only */
 @utility type-hero-h1 {
-  font-size: 1.875rem;  /* 30px */
-  line-height: 1.08;
-  @media (min-width: 640px) {
-    font-size: 2.75rem; /* 44px */
-  }
-  @media (min-width: 1024px) {
-    font-size: 3.75rem; /* 60px */
-  }
-  @media (min-width: 1280px) {
-    font-size: 4.5rem;  /* 72px */
-  }
+  font-size: clamp(2.75rem, 1.4rem + 3.7vw, 4.75rem);
+  line-height: 0.96;
+  letter-spacing: -0.025em;
 }
 
-/* ── Surface shadows — the only two elevations on the site ── */
-@utility shadow-card {
-  box-shadow: 0 2px 14px rgba(22, 61, 38, 0.07);
+/* ── Bandhani ──
+   A tied dot is a hollow ring. --dot sets its colour. */
+@utility dot-border {
+  height: 26px;
+  background: radial-gradient(circle, transparent 2.5px, var(--dot, var(--color-haldi)) 3px 5.5px, transparent 6px) center / 22px 26px repeat-x;
 }
 
-@utility shadow-card-hover {
-  box-shadow: 0 10px 32px rgba(22, 61, 38, 0.12);
+@utility dot-field {
+  background-image:
+    radial-gradient(circle at 11px 11px, transparent 2.5px, var(--dot, var(--color-haldi)) 3px 5.5px, transparent 6px),
+    radial-gradient(circle at 33px 33px, transparent 2.5px, var(--dot, var(--color-haldi)) 3px 5.5px, transparent 6px);
+  background-size: 44px 44px;
+  background-repeat: repeat round;
 }
-
 
 /*
   Large-screen scaling: every size on the site is rem-based, so bumping the
@@ -226,62 +173,44 @@
 
 @layer base {
   :root {
-    /* ── Earthy & Premium palette ── */
-    --background: 42 30% 97%;           /* warm cream */
-    --foreground: 24 25% 12%;           /* rich dark brown */
-    --card: 42 25% 96%;
-    --card-foreground: 24 25% 12%;
-    --popover: 42 25% 96%;
-    --popover-foreground: 24 25% 12%;
+    --background: 110 24% 96%;
+    --foreground: 148 50% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 148 50% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 148 50% 11%;
 
-    /* Primary: deep forest green */
-    --primary: 146 52% 28%;
+    --primary: 148 94% 18%;
     --primary-foreground: 0 0% 100%;
 
-    /* Secondary: deep earthy slate-green (dark hero backgrounds) */
-    --secondary: 155 45% 14%;
+    --secondary: 148 94% 18%;
     --secondary-foreground: 0 0% 100%;
 
-    /* Muted: warm sage tint */
-    --muted: 90 18% 94%;
-    --muted-foreground: 24 15% 40%;
+    --muted: 108 22% 91%;
+    --muted-foreground: 148 18% 29%;
 
-    /* Accent: warm amber/gold */
-    --accent: 38 92% 50%;
-    --accent-foreground: 24 25% 12%;
+    --accent: 43 91% 53%;
+    --accent-foreground: 148 50% 11%;
 
     --destructive: 0 68% 42%;
     --destructive-foreground: 60 9% 98%;
 
-    --border: 90 12% 88%;
-    --input: 90 12% 88%;
-    --ring: 146 52% 28%;
+    --border: 125 14% 80%;
+    --input: 130 12% 46%;
+    --ring: 148 94% 18%;
 
-    --chart-1: 146 52% 28%;
-    --chart-2: 38 92% 50%;
-    --chart-3: 155 45% 14%;
+    --chart-1: 148 94% 18%;
+    --chart-2: 43 91% 53%;
+    --chart-3: 75 57% 49%;
     --chart-4: 90 35% 62%;
     --chart-5: 24 58% 42%;
 
-    --radius: 1rem;
+    --radius: 0.5rem;
 
-    /* Brand tokens */
-    --brand-green: #2D7A4A;
-    --brand-dark-green: #163D26;
-    --brand-amber: #F59E0B;
-    --brand-gold: #D97706;
-    --brand-sage: #8FAF7E;
-    --brand-olive: #6B7C3E;
+    /* Surfaces —  */
+    --surface-card: #FFFFFF;
+    --surface-overlay: #FFFFFF;
 
-    /* Surfaces — warm cream hierarchy */
-    --surface-soft: #F9F7F2;
-    --surface-base: #FAFAF5;
-    --surface-card: #F6F4EE;
-    --surface-overlay: #FEFDF8;
-
-    /* Text */
-    --text-main: #1C1208;
-    --text-muted: #5C5040;
   }
 
   * {
@@ -296,9 +225,7 @@
   body {
     @apply bg-background text-foreground;
     margin: 0;
-    font-family: "Manrope Variable", "Manrope", sans-serif;
-    color: var(--text-main);
-    background: var(--surface-soft);
+    font-family: "Hind Vadodara", sans-serif;
     min-height: 100vh;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
@@ -315,56 +242,29 @@
     outline-offset: 3px;
   }
 
+  .on-cloth :where(a, button, input, select, textarea):focus-visible {
+    outline-color: var(--color-haldi);
+  }
+
+  /* White panels sitting on cloth. */
+  .on-light :where(a, button, input, select, textarea):focus-visible {
+    outline-color: var(--color-cloth);
+  }
+
+  input, textarea { caret-color: var(--color-cloth); }
+
   img {
     display: block;
     max-width: 100%;
   }
 
   ::selection {
-    background: rgba(245, 158, 11, 0.22);
-    color: var(--text-main);
+    background: var(--color-haldi);
+    color: var(--color-ink);
   }
 }
 
-/* ── Scrollbar ── */
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--surface-soft);
-}
-
-::-webkit-scrollbar-thumb {
-  background: hsl(150 25% 35% / 0.45);
-  border-radius: 999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: hsl(150 25% 35% / 0.7);
-}
-
-/* ── Scroll-reveal animation utilities ── */
-:is(.reveal, .reveal-scale).visible {
-  animation: reveal-in 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes reveal-in {
-  from {
-    opacity: 0.92;
-    transform: translateY(10px);
-  }
-}
-
-/* ── Ken Burns for hero images ── */
-.ken-burns img {
-  animation: ken-burns 25s ease-in-out infinite alternate;
-}
-
-@keyframes ken-burns {
-  0% { transform: scale(1) translate(0, 0); }
-  100% { transform: scale(1.04) translate(-1%, -0.5%); }
-}
+html { scrollbar-color: var(--color-cloth) hsl(var(--muted)); }
 
 /* ── Skip link (a11y) ── */
 .skip-link {
@@ -373,7 +273,7 @@
   left: 16px;
   z-index: 9999;
   padding: 12px 24px;
-  background: var(--brand-green);
+  background: var(--color-cloth);
   color: #fff;
   border-radius: 0 0 12px 12px;
   font-weight: 600;
@@ -397,10 +297,10 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: var(--brand-dark-green);
+  background: var(--color-cloth);
   color: white;
   border: 1px solid rgba(255,255,255,0.2);
-  box-shadow: 0 4px 16px rgba(22,61,38,0.3);
+  box-shadow: 0 4px 16px rgba(2,61,30,0.3);
   cursor: pointer;
   opacity: 0;
   transform: translateY(20px) scale(0.9);
@@ -409,10 +309,10 @@
 }
 @media (max-width: 640px) {
   .back-to-top {
-    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
     right: 16px;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
   }
 }
 .back-to-top.visible {
@@ -421,45 +321,23 @@
   pointer-events: auto;
 }
 .back-to-top:hover {
-  box-shadow: 0 8px 24px rgba(22,61,38,0.35);
+  box-shadow: 0 8px 24px rgba(2,61,30,0.35);
   transform: translateY(-2px);
 }
 .back-to-top:active {
   transform: scale(0.95);
 }
 
-/* ── Reduced motion ── */
+/* ── The hero's centre dish rolls in when the product changes ── */
+@keyframes dish-roll {
+  from { transform: rotate(-70deg) scale(0.82); filter: blur(3px); }
+}
+.dish-roll { animation: dish-roll 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+
+summary::-webkit-details-marker { display: none; }
+
 @media (prefers-reduced-motion: reduce) {
-  :is(.reveal, .reveal-scale).visible {
-    animation: none;
-  }
-  .ken-burns img {
-    animation: none;
-  }
-  .animate-marquee,
-  [class*="animate-[marquee"] {
-    animation: none;
-  }
-  .back-to-top {
-    transition: opacity 0.15s ease;
-  }
-  .animate-page-enter {
-    animation: none !important;
-  }
-}
-
-/* ── Page transition ── */
-@keyframes pageEnter {
-  0% {
-    opacity: 0.92;
-    transform: translateY(8px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-page-enter {
-  animation: pageEnter 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  html { scroll-behavior: auto; }
+  .dish-roll { animation: none; }
+  .back-to-top { transition: opacity 0.15s ease; }
 }

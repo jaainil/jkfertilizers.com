@@ -61,7 +61,7 @@ Competitors may sell organic inputs; few offer the same combination of *FCO-cert
 
 - **Name:** J K Fertilizers (alt: JK Fertilizers, JKF, J K Fertilizers Pvt Ltd).
 - **Taglines in use:** "Organic, Naturally", "Manufacturers of Organic Fertilizers", "High-Quality Granules for Resilient Soils", and homepage hero "Organic Fertilizer & Granule Manufacturer in Gujarat".
-- **Visual commitments carried from code (not to be contradicted):** deep forest green `#163D26` / `#2D7A4A` primary, warm amber/gold `#F59E0B` accent, warm cream neutrals (`#F9F7F2`, `#FEFDF8`), Outfit for headings, Manrope for body, Playfair Display for accent quotes; existing logo `logo.webp` and OG image `og-image.webp`.
+- **Visual commitments (owner decision, December 2026):** keep the existing logo `logo.webp` and green as the brand colour. Everything else may change. The current look is "Bandhani dots": the logo's two greens, cloth `#035A2C` and leaf `#A3C636`, with haldi yellow `#F4B81C` (the owner rejected pink as off-brand), Baloo Bhai 2 for headings and Hind Vadodara for text. OG image `og-image.webp` still shows the previous look.
 - **Voice:** factual, specification-led, B2B-credible with an agronomic/organic sustainability register; avoids synthetic/chemical framing.
 - **Founder attribution:** Mr. Akash Dadhania, Founder & Director (consistent across index.html JSON-LD and siteData).
 - **Legal footprint:** © 2026 J K Fertilizers, classification Business/Agriculture/Organic Fertilizer Manufacturing.
@@ -83,4 +83,4 @@ Competitors may sell organic inputs; few offer the same combination of *FCO-cert
 
 ## Accessibility & Inclusion
 
-- No product-specific accessibility mandate was established beyond general web expectations. The site is content/informational with forms; future work should preserve keyboard navigation, focus visibility, sufficient contrast (cream-on-green / amber-on-slate combinations need checking), and respectful use of `prefers-reduced-motion` (already handled in `src/index.css:536`). Mobile web remains the dominant agrarian access context — responsive fidelity is load-bearing.
+- No product-specific accessibility mandate was established beyond general web expectations. The site is content/informational with forms; future work should preserve keyboard navigation, focus visibility, sufficient contrast (haldi on white and white on haldi are too weak for text), and respectful use of `prefers-reduced-motion` (already handled in `src/index.css`). Mobile web remains the dominant agrarian access context — responsive fidelity is load-bearing.

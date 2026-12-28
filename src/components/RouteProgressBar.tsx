@@ -39,7 +39,7 @@ export const RouteProgressBar = () => {
       className="fixed top-0 left-0 right-0 z-[9999] h-[2.5px] pointer-events-none overflow-hidden"
     >
       <div
-        className="h-full bg-primary transition-all ease-out"
+        className="h-full bg-haldi transition-all ease-out"
         style={{
           width: `${progress}%`,
           opacity: visible ? 1 : 0,

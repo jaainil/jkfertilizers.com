@@ -1,48 +1,44 @@
-import { ImagePanel } from "@/components/ImagePanel";
+import type { ReactNode } from "react";
+import { wrap } from "@/components/blocks";
 
-const EMPTY_BADGES: string[] = [];
+interface PageHeroProps {
+  title: string;
+  description: string;
+  imageSrc?: string;
+  imageAlt?: string;
+  primaryCta?: ReactNode;
+  secondaryCta?: ReactNode;
+  testId?: string;
+}
 
-export const PageHero = ({
-  title,
-  description,
-  imageSrc,
-  imageAlt,
-  badges = EMPTY_BADGES,
-  primaryCta,
-  secondaryCta,
-  testId = "",
-}) => (
-  <section className="relative overflow-hidden border-b border-border bg-background">
-    <div className="relative mx-auto grid grid-cols-1 max-w-7xl gap-6 px-4 py-10 sm:gap-8 sm:px-6 sm:py-14 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:gap-12 lg:px-8 lg:py-24">
-      <div className="space-y-5 sm:space-y-7" data-testid={testId}>
-        <h1 className="max-w-3xl font-heading type-page-h1 font-bold tracking-tight text-foreground text-balance">
-          {title}
-        </h1>
-        <p className="max-w-2xl type-body text-muted-foreground">
-          {description}
-        </p>
-        {badges.length > 0 && (
-          <div className="flex flex-wrap gap-2 sm:gap-3">
-            {badges.map((badge) => (
-              <span key={badge} className="rounded-full border border-border bg-muted px-3 py-1.5 type-body-sm font-medium text-primary sm:px-4 sm:py-2">
-                {badge}
-              </span>
-            ))}
+export const PageHero = ({ title, description, imageSrc, imageAlt = "", primaryCta, secondaryCta, testId }: PageHeroProps) => (
+  <section className="on-cloth relative overflow-hidden bg-cloth text-white">
+    <div className={`${wrap} grid gap-10 ${imageSrc ? "" : "pb-14"} pt-12 lg:min-h-[34rem] lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:py-20`}>
+      <div className="self-center" data-testid={testId}>
+        <h1 className="font-heading type-page-h1 font-extrabold">{title}</h1>
+        <p className="mt-6 max-w-[56ch] type-body text-white/90">{description}</p>
+        {(primaryCta || secondaryCta) && (
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            {primaryCta}
+            {secondaryCta}
           </div>
         )}
-        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto [&>*]:w-full sm:[&>*]:w-auto">
-          {primaryCta}
-          {secondaryCta}
-        </div>
       </div>
-
-      <ImagePanel
-        src={imageSrc}
-        alt={imageAlt}
-        eager
-        testId={`${testId}-image-panel`}
-        className="aspect-[4/3] min-h-[200px] sm:min-h-[280px] lg:min-h-[440px]"
-      />
+      {imageSrc && (
+        <div className="relative -mx-5 sm:mx-0 lg:absolute lg:inset-y-0 lg:right-0 lg:w-[44vw]">
+          <img
+            src={imageSrc}
+            alt={imageAlt}
+            fetchPriority="high"
+            decoding="async"
+            className="aspect-[4/3] w-full object-cover lg:h-full lg:aspect-auto"
+          />
+          <div aria-hidden="true" className="absolute inset-y-0 left-0 hidden bg-cloth lg:block">
+            <div className="dot-field h-full w-[66px]" />
+          </div>
+        </div>
+      )}
     </div>
+    <div aria-hidden="true" className="relative bg-leaf"><div className="dot-border [--dot:var(--color-cloth)]" /></div>
   </section>
 );

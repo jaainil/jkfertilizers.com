@@ -1,37 +1,20 @@
 import { useState, useMemo, useEffect, useSyncExternalStore } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { Search, X, Sparkles } from "lucide-react";
+import { Search, X } from "lucide-react";
 import Fuse from "fuse.js";
 import { Button } from "@/components/ui/button";
-import { PageHero } from "@/components/PageHero";
-import { ImagePanel } from "@/components/ImagePanel";
-import { SectionIntro } from "@/components/SectionIntro";
+import { CtaBand, FactRows, Heading, wrap } from "@/components/blocks";
 import { ProductCard } from "@/components/ProductCard";
 import { products } from "@/data/products";
 import { SEOHead } from "@/components/SEOHead";
 import { organizationSchema, productsPageSchema, productsItemListSchema } from "@/data/seoSchemas";
-import { useScrollReveal, staggerDelay } from "@/hooks/useScrollReveal";
-
-const company = {
-  phoneDisplay: "9825045894",
-  phoneRaw: "+919825045894",
-};
 
 const productHighlights = [
-  "FCO-Approved Products certified under Fertilizer Control Order",
-  "100% Organic and mineral-based formulations",
-  "Mycorrhiza and bio-NPK coated granules for root development",
-  "Customized mineral base and coated carrier granules",
+  { title: "FCO-Approved Products certified under Fertilizer Control Order" },
+  { title: "100% Organic and mineral-based formulations" },
+  { title: "Mycorrhiza and bio-NPK coated granules for root development" },
+  { title: "Customized mineral base and coated carrier granules" },
 ];
-
-const images = {
-  hero: "/images/about-4.webp",
-  factory: "/images/about-2.webp",
-  granules: "/images/about-3.webp",
-  soil: "/images/about-5.webp",
-  lab: "/images/about-1.webp",
-  partnership: "/images/about-5.webp",
-};
 
 const fuseInstance = new Fuse(products, {
   includeScore: true,
@@ -61,9 +44,6 @@ export const ProductsPage = () => {
   const query = hydrated ? searchParams.get("q") || "" : "";
   const [selectedCategory, setSelectedCategory] = useState("All");
 
-  const introReveal = useScrollReveal();
-  const listReveal = useScrollReveal();
-  const detailsReveal = useScrollReveal();
 
   // 1. Text search matches
   const searchMatches = useMemo(() => {
@@ -123,164 +103,77 @@ export const ProductsPage = () => {
       keywords="organic fertilizer products gujarat, organic manure, PDM fertilizer, PROM fertilizer, mycorrhiza granules, base granules, coated granules, J K Fertilizers products, FCO approved fertilizer"
       schema={[organizationSchema, productsPageSchema, productsItemListSchema]}
     />
-    <PageHero
-      title="FCO-Approved Organic Fertilizers & Granules"
-      description="Organic manures, bio-fertilizers, and mineral carrier granules engineered for soil carbon building and balanced crop nutrition."
-      imageSrc={images.hero}
-      imageAlt="J K Fertilizers products"
-      badges={["FCO Approved", "100% Organic", "Since 2006"]}
-      primaryCta={
-        <Button asChild className="h-12 rounded-full bg-primary px-6 text-white hover:bg-primary/90">
-          <Link to="/contact">Request a product discussion</Link>
-        </Button>
-      }
-      secondaryCta={
-        <Button asChild variant="outline" className="h-12 rounded-full border-primary px-6 text-primary hover:bg-primary hover:text-white">
-          <a href={`tel:${company.phoneRaw}`}>Call our team</a>
-        </Button>
-      }
-    />
-
-    <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-      <div
-        ref={introReveal.ref}
-        className={`reveal ${introReveal.isVisible ? 'visible' : ''}`}
-      >
-        <SectionIntro
-          title="Complete Product Range"
-          description="Every product is manufactured to strict FCO quality parameters in our Vasad, Anand processing facility."
-        />
-
-        {/* Unified Filter & Search Toolbar */}
-        <div className="mb-10 rounded-2xl sm:rounded-3xl border border-border bg-surface-card p-3 sm:p-4 shadow-card">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-            {/* Horizontal Category Tabs with Count Badges */}
-            {availableCategories.length > 1 && (
-              <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 lg:pb-0 scrollbar-none flex-nowrap">
-                {availableCategories.map((cat) => {
-                  const isSelected = selectedCategory === cat;
-                  const count = categoryCounts[cat] ?? 0;
-                  return (
-                    <button
-                      key={cat}
-                      type="button"
-                      onClick={() => setSelectedCategory(cat)}
-                      aria-pressed={isSelected}
-                      className={`inline-flex shrink-0 items-center gap-2 rounded-xl sm:rounded-full px-3.5 py-2 text-xs font-semibold uppercase tracking-wider transition-all duration-200 cursor-pointer whitespace-nowrap ${
-                        isSelected
-                          ? "bg-primary text-white shadow-xs"
-                          : "bg-muted/60 text-muted-foreground hover:bg-muted hover:text-foreground"
-                      }`}
-                    >
-                      <span>{cat}</span>
-                      <span
-                        className={`inline-flex h-5 min-w-[20px] items-center justify-center rounded-full px-1.5 text-[10px] font-bold ${
-                          isSelected
-                            ? "bg-white/20 text-white"
-                            : "bg-background text-muted-foreground"
-                        }`}
-                      >
-                        {count}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-
-            {/* Search Input Box */}
-            <div className="relative w-full lg:w-80 shrink-0">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
-              <input
-                type="text"
-                value={query}
-                onChange={(e) => handleSearchChange(e.target.value)}
-                placeholder="Search products (e.g. PROM, Silica)..."
-                className="w-full rounded-xl sm:rounded-full border border-border bg-background py-2 pl-10 pr-9 text-xs sm:text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 shadow-xs transition-colors"
-              />
-              {query && (
-                <button
-                  type="button"
-                  onClick={() => handleSearchChange("")}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
-                  aria-label="Clear search"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              )}
-            </div>
-          </div>
-
-          {/* Active Filter Bar (shown if filtered) */}
-          {(query || selectedCategory !== "All") && (
-            <div className="mt-3 pt-3 border-t border-border flex items-center justify-between gap-3 text-xs text-muted-foreground px-1">
-              <span>
-                Found <strong className="text-foreground font-semibold">{filteredProducts.length}</strong> product{filteredProducts.length === 1 ? "" : "s"}
-                {selectedCategory !== "All" && <span> in <strong className="text-foreground font-medium">{selectedCategory}</strong></span>}
-                {query && <span> matching "<strong className="text-foreground font-medium">{query}</strong>"</span>}
-              </span>
-              <button
-                type="button"
-                onClick={handleClearAll}
-                className="text-primary font-semibold hover:underline cursor-pointer inline-flex items-center gap-1"
-              >
-                Reset all
-              </button>
-            </div>
+    <section className="on-cloth bg-cloth text-white">
+      <div className={`${wrap} py-12 lg:py-20`}>
+        <h1 className="max-w-4xl font-heading type-page-h1 font-extrabold">FCO-Approved Organic Fertilizers & Granules</h1>
+        <p className="mt-6 max-w-[58ch] type-body text-white/90">
+          Organic manures, bio-fertilizers, and mineral carrier granules engineered for soil carbon building and balanced crop nutrition.
+        </p>
+        <div className="relative mt-9 max-w-2xl">
+          <Search aria-hidden="true" className="pointer-events-none absolute left-5 top-1/2 size-6 -translate-y-1/2 text-leaf-deep" />
+          <input
+            type="search"
+            aria-label="Search products"
+            value={query}
+            onChange={(e) => handleSearchChange(e.target.value)}
+            placeholder="Search products (e.g. PROM, Silica)"
+            className="h-16 w-full rounded-full bg-white pl-14 pr-14 text-lg text-ink placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
+          />
+          {query && (
+            <button type="button" onClick={() => handleSearchChange("")} className="absolute right-2.5 top-1/2 grid size-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full text-ink hover:bg-muted" aria-label="Clear search">
+              <X className="size-5" />
+            </button>
           )}
         </div>
       </div>
-      <p role="status" aria-live="polite" aria-atomic="true" className="sr-only">
-        {filteredProducts.length} product{filteredProducts.length === 1 ? "" : "s"} found{selectedCategory !== "All" ? ` in ${selectedCategory}` : ""}.
-      </p>
-      <div
-        ref={listReveal.ref}
-        className={`grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 reveal-scale ${listReveal.isVisible ? 'visible' : ''}`}
-      >
-        {filteredProducts.map((product, i) => (
-          <div key={product.slug} {...staggerDelay(i)} className="h-full flex flex-col">
-            <ProductCard product={product} />
-          </div>
+      <div aria-hidden="true" className="dot-border" />
+    </section>
+
+    <section className={`${wrap} py-12 lg:py-16`}>
+      <h2 className="sr-only">Complete product range</h2>
+      <div className="flex flex-wrap gap-x-7 gap-y-1 border-b-2 border-primary pb-3">
+        {availableCategories.map((cat) => (
+          <button
+            key={cat}
+            type="button"
+            onClick={() => setSelectedCategory(cat)}
+            aria-pressed={selectedCategory === cat}
+            className={`min-h-11 cursor-pointer font-heading text-xl font-bold decoration-[3px] underline-offset-8 hover:text-leaf-deep ${selectedCategory === cat ? "text-leaf-deep underline" : ""}`}
+          >
+            {cat} <span className="font-medium tabular-nums">({categoryCounts[cat] ?? 0})</span>
+          </button>
         ))}
       </div>
-      {filteredProducts.length === 0 && (
-        <div className="text-center py-16 rounded-3xl border border-border bg-surface-card max-w-xl mx-auto p-8 shadow-card">
-          <p className="type-card-title font-semibold text-foreground">No matching products found</p>
-          <p className="mt-2 type-body-sm text-muted-foreground">
-            We couldn't find any products matching {query ? `"${query}"` : ""} {selectedCategory !== "All" ? `in category "${selectedCategory}"` : ""}. Try adjusting your search query.
-          </p>
-          <Button
-            variant="outline"
-            className="mt-6 rounded-full border-primary text-primary hover:bg-primary hover:text-white"
-            onClick={handleClearAll}
-          >
-            Show all products
-          </Button>
+      <p role="status" aria-live="polite" aria-atomic="true" className={query || selectedCategory !== "All" ? "mt-5 type-body-sm" : "sr-only"}>
+        {filteredProducts.length} product{filteredProducts.length === 1 ? "" : "s"} found{selectedCategory !== "All" ? ` in ${selectedCategory}` : ""}{query ? ` for "${query}"` : ""}.
+      </p>
+      {filteredProducts.length > 0 ? (
+        <ul className="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-16">
+          {filteredProducts.map((product) => <li key={product.slug}><ProductCard product={product} /></li>)}
+        </ul>
+      ) : (
+        <div className="max-w-xl py-16">
+          <p className="font-heading text-3xl font-bold">No matching products found</p>
+          <p className="mt-3 type-body text-muted-foreground">Try a nutrient, a product name or a shorter word. We also make granules to order.</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Button className="cursor-pointer" onClick={handleClearAll}>Show all products</Button>
+            <Button asChild variant="outline"><Link to="/contact">Ask for a custom granule</Link></Button>
+          </div>
         </div>
       )}
     </section>
 
-    <section className="bg-muted py-20 lg:py-28">
-      <div
-        ref={detailsReveal.ref}
-        className={`mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.95fr_1.05fr] lg:px-8 lg:items-center reveal ${detailsReveal.isVisible ? 'visible' : ''}`}
-      >
-        <ImagePanel src={images.soil} alt="J K Fertilizers laboratory and quality testing" testId="products-highlight-image-panel" className="aspect-[4/4.6] min-h-[360px]" />
-        <div className="space-y-5">
-          <h2 className="font-heading type-section-h2 font-semibold tracking-tight text-foreground">Agricultural Inputs Manufactured to FCO Specifications</h2>
-          <div className="grid gap-4">
-          {productHighlights.map((item, i) => (
-            <div key={item.slice(0, 20)} {...staggerDelay(i)} className="flex items-start gap-3 rounded-2xl border border-border bg-surface-card p-5">
-              <svg className="mt-1 h-5 w-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-              </svg>
-              <p className="type-body-sm text-muted-foreground">{item}</p>
-            </div>
-          ))}
-          </div>
+    <section className="bg-white">
+      <div className={`${wrap} grid gap-12 py-20 lg:grid-cols-2 lg:items-center lg:gap-20 lg:py-28`}>
+        <img src="/images/about-4.webp" alt="Granules in a glass bowl among rice stalks" width={1200} height={800} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-lg object-cover" />
+        <div>
+          <Heading>Agricultural Inputs Manufactured to FCO Specifications</Heading>
+          <div className="mt-9"><FactRows items={productHighlights} /></div>
         </div>
       </div>
     </section>
+
+    <CtaBand title="Need it in bulk?" text="Send your product and tonnage. Technical sales replies within 24 hours, by email or phone." />
   </>
   );
 };

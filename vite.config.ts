@@ -61,7 +61,7 @@ export default defineConfig(({ isSsrBuild, isPreview }) => ({
         short_name: 'JK Fertilizers',
         description:
           'Leading manufacturer of organic fertilizers, base granules and coated granules in Gujarat, India. FCO approved. Since 2006.',
-        theme_color: '#163D26',
+        theme_color: '#A3C636',
         background_color: '#ffffff',
         display: 'standalone',
         orientation: 'portrait',
