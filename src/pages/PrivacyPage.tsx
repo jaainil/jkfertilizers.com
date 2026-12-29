@@ -120,7 +120,7 @@ const sections = [
         <p>For any questions regarding our <strong>Confidentiality & Privacy Policy</strong>, please reach out to:</p>
         <address className="not-italic">
           <strong>J K Fertilizers</strong><br />
-          NH. 48, Opp. IOC Petrol Pump, B/H Adas Bus Stop, Vasad, Dist: Anand, Gujarat
+          Bus Stop, NH 48, opp. IOC Petrol Pump, behind Adas, Adas, Vasad, Gujarat 388305
         </address>
         <p>Contact number: <PolicyLink href="tel:+919825045894">98250 45894</PolicyLink></p>
         <p>Email support: <PolicyLink href="mailto:info@jkfertilizers.com">info@jkfertilizers.com</PolicyLink> or <PolicyLink href="mailto:sales@jkfertilizers.com">sales@jkfertilizers.com</PolicyLink></p>

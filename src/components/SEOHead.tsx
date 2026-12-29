@@ -100,8 +100,8 @@ export function SEOHead({
       {/* ── Geo / Local targeting ── */}
       <meta name="geo.region" content="IN-GJ" />
       <meta name="geo.placename" content="Vasad, Anand, Gujarat, INDIA" />
-      <meta name="geo.position" content="22.4475;72.8573" />
-      <meta name="ICBM" content="22.4475, 72.8573" />
+      <meta name="geo.position" content="22.4874821;73.0481651" />
+      <meta name="ICBM" content="22.4874821, 73.0481651" />
 
       {/* ── Dublin Core Metadata ── */}
       <meta name="DC.title" content={fullTitle} />

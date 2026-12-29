@@ -33,7 +33,7 @@ Competitors may sell organic inputs; few offer the same combination of *FCO-cert
 
 ## Operating Context
 
-- **Physical plant:** NH. 48, Opp. IOC Petrol Pump, B/H Adas Bus Stop, Vasad, Dist. Anand, Gujarat 388305, India (22.4475, 72.8573) — referenced throughout SEO/local schema.
+- **Physical plant:** Bus Stop, NH 48, opp. IOC Petrol Pump, behind Adas, Adas, Vasad, Gujarat 388305 (22.4874821, 73.0481651) — referenced throughout SEO/local schema.
 - **Commercial workflows:** bulk ordering (1 kg–50 kg bags, 1,000 kg jumbo bags), volume pricing tiers and MOQ, quotation requests (product + tonnage + email), sample requests, and toll-manufacturing discussions. Pricing details served as machine-readable `pricing.md` and via `get_pricing_tiers` tool intent.
 - **Content workflows:** products and blog posts authored as MDX with frontmatter in `src/content/products/*/index.mdx` and `src/content/blogs`; gallery images auto-discovered from product folders; sitemap, RSS, robots, markdown-llms, and prerender generated at build (`scripts/generate-*.mjs`, `scripts/prerender.mjs`).
 - **Discovery surfaces:** organic search (extensive per-page SEO, JSON-LD Organization/LocalBusiness/WebSite schemas, geo and Dublin Core meta), social previews (OG/Twitter), PWA installability, and agent discoverability (`llms.txt`, sitemap.xml, `.well-known/agent-skills`, MCP/A2A cards, WebMCP tool registrations).

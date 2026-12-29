@@ -6,7 +6,7 @@ export const company = {
   phoneAlt: "+919825045892",
   phoneAlt2: "+919825045891",
   emails: ["info@jkfertilizers.com", "sales@jkfertilizers.com"],
-  address: "NH. 48, Opp. IOC Petrol Pump, B/H Adas Bus Stop, Vasad, Dist: Anand, Gujarat - 388305 INDIA",
+  address: "Bus Stop, NH 48, opp. IOC Petrol Pump, behind Adas, Adas, Vasad, Gujarat 388305",
   founder: "Mr. Akash Dadhania",
   founderTitle: "Founder & Director",
 };

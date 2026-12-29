@@ -79,7 +79,7 @@ J K Fertilizers is a B2B manufacturer of organic fertilizers, mineral-coated bas
 ## Contact & Commercial Inquiries
 - **Sales Email:** sales@jkfertilizers.com | info@jkfertilizers.com
 - **Phone:** +91 98250 45894
-- **Plant Address:** NH. 48, Opp. IOC Petrol Pump, B/H Adas Bus Stop, Vasad, Dist: Anand, Gujarat - 388305 INDIA
+- **Plant Address:** Bus Stop, NH 48, opp. IOC Petrol Pump, behind Adas, Adas, Vasad, Gujarat 388305
 - **Catalog & Pricing:** [Pricing & Commercials](${SITE_URL}/pricing.md) | [Full Catalog](${SITE_URL}/products)`
   },
   {
@@ -189,7 +189,7 @@ Expert insights, procurement guides, and technical agronomy articles published b
     description: 'Contact details, factory address, and B2B sales inquiry.',
     content: `# Contact J K Fertilizers
 
-- **Headquarters & Plant:** NH. 48, Opp. IOC Petrol Pump, B/H Adas Bus Stop, Vasad, Dist: Anand, Gujarat - 388305 INDIA
+- **Headquarters & Plant:** Bus Stop, NH 48, opp. IOC Petrol Pump, behind Adas, Adas, Vasad, Gujarat 388305
 - **Phone:** +91 98250 45894
 - **Email:** sales@jkfertilizers.com | info@jkfertilizers.com
 - **Business Hours:** Monday – Saturday: 09:00 AM – 06:00 PM IST

@@ -1,6 +1,6 @@
 # Contact J K Fertilizers
 
-- **Headquarters & Plant:** NH. 48, Opp. IOC Petrol Pump, B/H Adas Bus Stop, Vasad, Dist: Anand, Gujarat - 388305 INDIA
+- **Headquarters & Plant:** Bus Stop, NH 48, opp. IOC Petrol Pump, behind Adas, Adas, Vasad, Gujarat 388305
 - **Phone:** +91 98250 45894
 - **Email:** sales@jkfertilizers.com | info@jkfertilizers.com
 - **Business Hours:** Monday – Saturday: 09:00 AM – 06:00 PM IST

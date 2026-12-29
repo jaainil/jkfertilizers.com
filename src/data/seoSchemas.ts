@@ -378,7 +378,7 @@ export const organizationSchema: Organization = {
   address: {
     "@type": "PostalAddress",
     "@id": `${SITE_URL}/#address`,
-    streetAddress: "NH. 48, Opp. IOC Petrol Pump, B/H Adas Bus Stop",
+    streetAddress: "Bus Stop, NH 48, opp. IOC Petrol Pump, behind Adas, Adas",
     addressLocality: "Vasad",
     addressRegion: "Gujarat",
     postalCode: "388305",
@@ -386,10 +386,10 @@ export const organizationSchema: Organization = {
   },
   geo: {
     "@type": "GeoCoordinates",
-    latitude: "22.4475",
-    longitude: "72.8573",
+    latitude: "22.4874821",
+    longitude: "73.0481651",
   },
-  hasMap: "https://maps.app.goo.gl/wxxAwGrF7c3Yn6VSA",
+  hasMap: "https://www.google.com/maps/place/J+K+Fertilizers/@22.4874821,73.0481651,17z/data=!3m1!4b1!4m6!3m5!1s0x395e4adc746987e9:0xed5c255f41da256b!8m2!3d22.4874821!4d73.0481651!16s%2Fg%2F1thz01rw",
   telephone: "+919825045894",
   email: ["info@jkfertilizers.com", "sales@jkfertilizers.com"],
   priceRange: "$$",

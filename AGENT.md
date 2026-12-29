@@ -560,11 +560,11 @@ Name:     J K Fertilizers
 Tagline:  Organic, Naturally
 Founded:  2006
 Founder:  Mr. Akash Dadhania (Founder & Director)
-Address:  NH. 48, Opp. IOC Petrol Pump, B/H Adas Bus Stop,
-          Vasad, Dist: Anand, Gujarat - 388305, INDIA
+Address:  Bus Stop, NH 48, opp. IOC Petrol Pump, behind Adas, Adas,
+          Vasad, Gujarat 388305
 Phone:    9825045894 / 9825045892 / 9825045891
 Email:    info@jkfertilizers.com | sales@jkfertilizers.com
-Maps:     https://maps.app.goo.gl/wxxAwGrF7c3Yn6VSA
+Maps:     https://www.google.com/maps/place/J+K+Fertilizers/@22.4874821,73.0481651,17z/data=!3m1!4b1!4m6!3m5!1s0x395e4adc746987e9:0xed5c255f41da256b!8m2!3d22.4874821!4d73.0481651!16s%2Fg%2F1thz01rw
 Hours:    Mon–Sat, 9:00 AM – 6:00 PM
 Clients:  150+ trusted clients
 Cert:     FCO Approved (Fertilizer Control Order)
