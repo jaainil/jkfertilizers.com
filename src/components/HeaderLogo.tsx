@@ -43,7 +43,7 @@ export const HeaderLogo = () => {
   return (
     <span className="relative grid size-12 shrink-0 place-items-center">
       <svg ref={drum} aria-hidden="true" viewBox="0 0 100 100" className="absolute -inset-1.5 opacity-0">
-        {DOTS.map(({ cx, cy, color }) => <circle key={cx + cy} cx={cx} cy={cy} r="5" fill="none" stroke={color} strokeWidth="4" />)}
+        {DOTS.map(({ cx, cy, color }) => <circle key={`${cx},${cy}`} cx={cx} cy={cy} r="5" fill="none" stroke={color} strokeWidth="4" />)}
       </svg>
       <img ref={logo} src="/logo.webp" alt="" width="48" height="48" className="size-12 object-contain" decoding="async" />
     </span>

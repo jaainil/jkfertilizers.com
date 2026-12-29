@@ -49,6 +49,11 @@ interface BlogPost {
   author?: string;
   image?: string;
   topic?: string;
+  /** Broad group used by the filters on /blog. */
+  category?: string;
+  /** Section titles and reading time, worked out by scripts/content-index.mjs. */
+  headings?: string[];
+  minutes?: number;
   tags?: string[];
   seoTitle?: string;
   seoDescription?: string;

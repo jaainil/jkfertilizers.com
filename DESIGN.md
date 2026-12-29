@@ -167,7 +167,7 @@ The logo's two greens and a turmeric yellow at full strength, resting on a white
 
 ### Hierarchy
 - **Hero** (`hero-h1`, 800): the home headline only.
-- **Page title** (`page-h1`, 800): one per inner page. Article titles run smaller, 2.25rem to 3.75rem at line-height 1.02, because they are long.
+- **Page title** (`page-h1`, 800): one per inner page. Article titles run smaller, 2.25rem to 3rem at line-height 1.04, because they are long.
 - **Section heading** (`section-h2`, 700): opens most sections, balanced, inside a 48rem column with an optional lead 20px below it.
 - **Sub-heading** (Baloo 700, 1.875rem, up to 2.25rem on desktop): panel titles, service names, policy and article sections.
 - **Item title** (Baloo 700, 1.25rem to 1.5rem): product names, fact rows, questions, steps.
@@ -265,6 +265,9 @@ A canvas of nine rings of tied dots around the home dish ring. Each product has 
 
 ### Product and article cards
 No container. The picture sits on the page ground with its text beneath: a Baloo title that gains an underline on hover (leaf, 2px, on catalogue and article cards), then a short description. Article photographs use 8px corners.
+
+### Article page
+The page-hero pattern with the cover photograph on the right. Below it, a ruled contents list stays beside the text from 1024px and folds behind "In this article" on smaller screens. Text runs in a 42rem column; tables use the full width beside the list. Under 768px each table row becomes a ruled block that names its columns.
 
 ### Ruled rows
 The standard way to show facts, specifications, services and questions: a rule on top, a rule between rows, title left and explanation right on wider screens. Questions use a Deep Leaf plus that turns 45 degrees when open; the first is open by default. Service rows add a 16:10 photograph and a Deep Leaf arrow that slides 8px on hover.

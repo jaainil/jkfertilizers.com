@@ -12,6 +12,7 @@
 
 import { readdirSync, readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { resolve, join } from 'node:path';
+import { isPublished } from './published.mjs';
 
 const SITE_URL   = 'https://jkfertilizers.com';
 const SITE_TITLE = 'J K Fertilizers - Blog & Insights';
@@ -93,7 +94,7 @@ function loadPosts() {
         url:      `${SITE_URL}/blog/${slug}`,
       };
     })
-    .filter(p => p.date) // only posts with a date
+    .filter(p => p.date && isPublished(p)) // only posts with a date that has come
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }
 

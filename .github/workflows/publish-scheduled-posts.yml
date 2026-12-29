@@ -1,0 +1,23 @@
+name: Publish scheduled posts
+
+on:
+  schedule:
+    # 7:07 and 9:37 in the morning, India time. The second run covers a skipped or failed first one.
+    - cron: '37 1 * * *'
+    - cron: '7 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - run: node scripts/publish-due.mjs
+        env:
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}

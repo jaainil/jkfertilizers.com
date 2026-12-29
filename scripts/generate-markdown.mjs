@@ -9,6 +9,7 @@
  */
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { isPublished, readPosts } from './published.mjs';
 import { join, resolve } from 'node:path';
 
 const SITE_URL = 'https://jkfertilizers.com';
@@ -176,12 +177,7 @@ J K Fertilizers provides end-to-end contract manufacturing and infrastructure se
 
 Expert insights, procurement guides, and technical agronomy articles published by J K Fertilizers specialists:
 
-- [4 Non-Negotiables for Dependable B2B Granule Supply](${SITE_URL}/blog/b2b-supply-non-negotiables)
-- [The Link Between Animal Nutrition and Crop Nutrition](${SITE_URL}/blog/animal-nutrition-crop-nutrition-link)
-- [Granular Fertilizer Application Timing for Maximum Yield](${SITE_URL}/blog/granular-fertilizer-timing-yield)
-- [Organic Farming Philosophy Meets Modern Granule Design](${SITE_URL}/blog/organic-farming-philosophy-granule-design)
-- [Quality Assurance Systems for Fertilizer Distribution](${SITE_URL}/blog/quality-systems-for-large-distribution)
-- [Building Brand Trust with Stronger Base Granules](${SITE_URL}/blog/stronger-base-granule-brand-promise)`
+${readPosts().filter((post) => isPublished(post)).reverse().map((post) => `- [${post.title}](${SITE_URL}/blog/${post.slug})`).join('\n')}`
   },
   {
     path: '/contact',
@@ -280,6 +276,7 @@ ${cleanedBody}
       if (existsSync(file)) {
         const raw = readFileSync(file, 'utf8');
         const { data, body } = parseFrontmatter(raw);
+        if (!isPublished(data)) continue;
         const title = data.title || slug;
         const excerpt = data.excerpt || data.description || '';
         const date = data.date || '2024-01-01';

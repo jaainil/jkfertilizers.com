@@ -72,9 +72,14 @@ export const ContactPage = () => (
         <div className="px-5 py-16 sm:px-8 lg:ml-auto lg:max-w-[42rem] lg:py-24 lg:pr-16">
           <Heading lead="The plant is in Vasad, just off NH 48. Visits are welcome by appointment.">Visit our factory</Heading>
           <address className="mt-6 type-body font-semibold not-italic">{company.address}</address>
-          <Button asChild className="mt-8">
-            <a href={mapUrl} target="_blank" rel="noopener noreferrer">Open in Google Maps <ArrowUpRight aria-hidden="true" /></a>
-          </Button>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button asChild>
+              <a href={mapUrl} target="_blank" rel="noopener noreferrer">Open in Google Maps <ArrowUpRight aria-hidden="true" /></a>
+            </Button>
+            <Button asChild variant="outline">
+              <a href={company.googleReviewUrl} target="_blank" rel="noopener noreferrer">Review us on Google <ArrowUpRight aria-hidden="true" /></a>
+            </Button>
+          </div>
         </div>
         <div className="relative min-h-[24rem]">
             <iframe

@@ -486,7 +486,7 @@ comparison:
 ## 10. Content (MDX)
 
 ### Blog: `src/content/blog/<slug>/index.mdx`
-Frontmatter: `title`, `date`, `dateDisplay`, `excerpt`, `author`, `topic`, `img` (cover **filename** inside the folder - resolved by the loader), `featured`, `tags`
+Frontmatter: `title`, `date`, `dateDisplay`, `excerpt`, `author`, `topic`, `category` (filter on `/blog`; reuse one of `Organic fertilizers`, `Granules and coatings`, `Soil and crops`, `Bulk buying`), `img` (cover **filename** inside the folder - resolved by the loader), `featured`, `tags`
 
 The `BlogPostPage` component renders rich prose components via `@mdx-js/react`:
 - **Headings & Typography:** Custom styled `h2`, `h3`, `p`, `ul`, `ol`, `li`, `blockquote`, `code`, and `hr`.

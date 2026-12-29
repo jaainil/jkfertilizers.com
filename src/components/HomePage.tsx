@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ChevronLeft, ChevronRight, Phone } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Phone } from "lucide-react";
 import { products, getProductBySlug, type Product } from "@/data/products";
 import { BandhaniField } from "@/components/BandhaniField";
 import { Dish, preloadDish } from "@/components/Dish";
@@ -302,6 +302,9 @@ const HomeTestimonials = () => (
     <div className={`${wrap} py-16 lg:py-24`}>
       <h2 className="sr-only">What our clients say</h2>
       <Quotes items={testimonials} />
+      <Button asChild className="mt-12">
+        <a href={company.googleReviewUrl} target="_blank" rel="noopener noreferrer">Review us on Google <ArrowUpRight aria-hidden="true" /></a>
+      </Button>
     </div>
     <div aria-hidden="true" className="dot-border [--dot:var(--color-cloth)]" />
   </section>
