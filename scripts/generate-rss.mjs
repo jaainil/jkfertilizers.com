@@ -7,7 +7,8 @@
  * Run manually:                   node scripts/generate-rss.mjs
  *
  * Reads MDX frontmatter directly — no bundler required.
- * Supports fields: title, excerpt, date, author, topic, img
+ * Supports fields: title, excerpt, date, author, topic
+ * The picture is the share image the build draws for every post (scripts/share-images.mjs).
  */
 
 import { readdirSync, readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
@@ -90,7 +91,6 @@ function loadPosts() {
         date:     fm.date    || '',
         author:   fm.author  || 'J K Fertilizers',
         topic:    fm.topic   || 'Agriculture',
-        img:      fm.img     || fm.image || '',
         url:      `${SITE_URL}/blog/${slug}`,
       };
     })
@@ -105,9 +105,7 @@ function buildRSS(posts) {
 
   const items = posts.map(p => {
     const pubDate = new Date(p.date).toUTCString();
-    const imgTag  = p.img
-      ? `\n      <enclosure url="${escapeXml(p.img.startsWith('http') ? p.img : SITE_URL + p.img)}" type="image/webp" length="0" />`
-      : '';
+    const imgTag  = `\n      <enclosure url="${escapeXml(`${SITE_URL}/og/blog/${p.slug}.jpg`)}" type="image/jpeg" length="0" />`;
 
     return `
   <item>

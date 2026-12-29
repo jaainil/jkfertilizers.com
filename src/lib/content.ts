@@ -16,6 +16,7 @@
 import { lazy, type ComponentType } from "react";
 import blogIndex from "virtual:content/blog";
 import serviceIndex from "virtual:content/services";
+import { getProductBySlug } from "@/data/products";
 
 /** Components for a lazy import.meta.glob of <slug>/index.mdx files, by slug. */
 export const lazyBodies = (modules: Record<string, () => Promise<unknown>>) =>
@@ -71,7 +72,8 @@ export function getAllBlogs(): BlogPost[] {
       const fm = { ...frontmatter };
       // img may be a local filename inside the post folder — resolve it.
       if (typeof fm.img === "string" && !fm.img.startsWith("/")) {
-        fm.img = blogUrlByFile[slug]?.[fm.img] ?? fm.img;
+        // A post without its cover file yet shows its first related product, never a broken link.
+        fm.img = blogUrlByFile[slug]?.[fm.img] ?? (getProductBySlug(fm.relatedProducts?.[0])?.imageUrl || undefined);
       }
       return { slug, ...fm };
     })
