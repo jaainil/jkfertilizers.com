@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 
 import { SiteNavbar } from "@/components/SiteNavbar";
 import { SiteFooter } from "@/components/SiteFooter";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export const SiteShell = ({ children }: { children: React.ReactNode }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -41,6 +42,8 @@ export const SiteShell = ({ children }: { children: React.ReactNode }) => {
         {children}
       </main>
       <SiteFooter />
+
+      <WhatsAppButton />
 
       {/* Back to Top */}
       <button

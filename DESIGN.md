@@ -201,7 +201,7 @@ The page is flat. Depth comes from one dyed field meeting another, and from whit
 
 ### Shadow Vocabulary
 - **Menu drop** (`box-shadow: 0 24px 40px -12px rgba(14,42,27,0.35)`): desktop navigation panels.
-- **Floating button** (`box-shadow: 0 4px 16px rgba(2,61,30,0.3)`; hover `0 8px 24px rgba(2,61,30,0.35)`): the back-to-top button.
+- **Floating button** (`box-shadow: 0 4px 16px rgba(2,61,30,0.3)`; hover `0 8px 24px rgba(2,61,30,0.35)`): the back-to-top and WhatsApp buttons. The WhatsApp button is a leaf ground with ink text and a white 2px edge, so it shows on both cloth and light sections.
 
 ### Named Rules
 **The Flat Cloth Rule.** Sections, cards, panels, photographs and buttons in the page have no shadow. If it does not float over content, it does not cast one.

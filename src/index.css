@@ -217,7 +217,45 @@ html { scrollbar-color: var(--color-cloth) hsl(var(--muted)); }
   top: 0;
 }
 
-/* ── Back-to-top button ── */
+/* ── WhatsApp button: a circle on phones, a labelled pill from 640px ── */
+.whatsapp-button {
+  position: fixed;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  right: 16px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 56px;
+  height: 56px;
+  border-radius: 9999px;
+  border: 2px solid white;
+  background: var(--color-leaf);
+  color: var(--color-ink);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  box-shadow: 0 4px 16px rgba(2,61,30,0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+@media (min-width: 640px) {
+  .whatsapp-button {
+    bottom: 24px;
+    right: 24px;
+    width: auto;
+    padding: 0 22px 0 16px;
+  }
+}
+.whatsapp-button:hover {
+  box-shadow: 0 8px 24px rgba(2,61,30,0.35);
+  transform: translateY(-2px);
+}
+.whatsapp-button:active { transform: scale(0.97); }
+@media print {
+  .whatsapp-button, .back-to-top { display: none; }
+}
+
+/* ── Back-to-top button, above the WhatsApp button ── */
 .back-to-top {
   position: fixed;
   bottom: 88px;
@@ -239,10 +277,10 @@ html { scrollbar-color: var(--color-cloth) hsl(var(--muted)); }
   transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.2s ease;
   pointer-events: none;
 }
-@media (max-width: 640px) {
+@media (max-width: 639.98px) {
   .back-to-top {
-    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-    right: 16px;
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    right: 22px;
     width: 44px;
     height: 44px;
   }
@@ -280,4 +318,6 @@ summary::-webkit-details-marker { display: none; }
   .dish-roll { animation: none; }
   .loading-bar { width: 100%; animation: none; }
   .back-to-top { transition: opacity 0.15s ease; }
+  .whatsapp-button { transition: none; }
+  .whatsapp-button:hover, .whatsapp-button:active { transform: none; }
 }

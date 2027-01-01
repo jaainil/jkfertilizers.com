@@ -87,7 +87,7 @@ const TiedLogo = () => (
 export const SiteFooter = () => (
   <footer className="on-cloth bg-cloth-deep text-white" data-testid="site-footer">
     <div aria-hidden="true" className="dot-border" />
-    <div className={`${wrap} pb-20 pt-12 sm:pb-8 lg:pt-16`}>
+    <div className={`${wrap} pb-36 pt-12 lg:pt-16`}>
       <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-16">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8" data-testid="footer-company-block">
           <TiedLogo />
