@@ -22,6 +22,7 @@ const PortfolioPage = lazy(() => import("@/pages/PortfolioPage").then(({ Portfol
 const CommitmentPage = lazy(() => import("@/pages/CommitmentPage").then(({ CommitmentPage }) => ({ default: CommitmentPage })));
 const PrivacyPage = lazy(() => import("@/pages/PrivacyPage").then(({ PrivacyPage }) => ({ default: PrivacyPage })));
 const ReturnPolicyPage = lazy(() => import("@/pages/ReturnPolicyPage").then(({ ReturnPolicyPage }) => ({ default: ReturnPolicyPage })));
+const DocsPage = lazy(() => import("@/pages/DocsPage").then(({ DocsPage }) => ({ default: DocsPage })));
 const NotFoundPage = lazy(() => import("@/pages/NotFoundPage").then(({ NotFoundPage }) => ({ default: NotFoundPage })));
 
 const AnalyticsTracker = () => {
@@ -50,6 +51,9 @@ const routes = [
   { path: "/privacy", element: <PrivacyPage /> },
   { path: "/return-policy", element: <ReturnPolicyPage /> },
   { path: "/contact", element: <ContactPage /> },
+  { path: "/pricing", element: <DocsPage slug="pricing" /> },
+  { path: "/developers", element: <DocsPage slug="developers" /> },
+  { path: "/developers/mcp", element: <DocsPage slug="mcp" /> },
   { path: "*", element: <NotFoundPage /> },
 ];
 

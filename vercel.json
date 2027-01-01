@@ -2,9 +2,21 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/confidentiality-privacy", "destination": "/privacy", "permanent": true },
-    { "source": "/refund-policy", "destination": "/return-policy", "permanent": true },
-    { "source": "/refund-and-returns-policy", "destination": "/return-policy", "permanent": true }
+    {
+      "source": "/confidentiality-privacy",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/refund-policy",
+      "destination": "/return-policy",
+      "permanent": true
+    },
+    {
+      "source": "/refund-and-returns-policy",
+      "destination": "/return-policy",
+      "permanent": true
+    }
   ],
   "headers": [
     {
@@ -12,7 +24,7 @@
       "headers": [
         {
           "key": "Link",
-          "value": "</llms.txt>; rel=\"describedby\"; type=\"text/markdown\", </pricing.md>; rel=\"describedby\"; type=\"text/markdown\", </auth.md>; rel=\"describedby\"; type=\"text/markdown\", </sitemap.xml>; rel=\"service-desc\"; type=\"application/xml\", </.well-known/api-catalog>; rel=\"api-catalog\", </.well-known/agent-skills/index.json>; rel=\"service-desc\"; type=\"application/json\", </.well-known/mcp/server-card.json>; rel=\"service-desc\"; type=\"application/json\", </.well-known/agent-card.json>; rel=\"service-desc\"; type=\"application/json\""
+          "value": "</llms.txt>; rel=\"describedby\"; type=\"text/markdown\", </pricing.md>; rel=\"describedby\"; type=\"text/markdown\", </auth.md>; rel=\"describedby\"; type=\"text/markdown\", </sitemap.xml>; rel=\"service-desc\"; type=\"application/xml\", </.well-known/api-catalog>; rel=\"api-catalog\", </.well-known/agent-skills/index.json>; rel=\"service-desc\"; type=\"application/json\", </.well-known/mcp/server-card.json>; rel=\"service-desc\"; type=\"application/json\", </.well-known/agent-card.json>; rel=\"service-desc\"; type=\"application/json\", </.well-known/ai-catalog.json>; rel=\"ai-catalog\"; type=\"application/ai-catalog+json\", </.well-known/ai-catalog.json>; rel=\"ard\"; type=\"application/ai-catalog+json\", </openapi.json>; rel=\"service-desc\"; type=\"application/vnd.oai.openapi+json\", </developers>; rel=\"service-doc\"; type=\"text/html\""
         },
         {
           "key": "Vary",
@@ -102,33 +114,7 @@
       "headers": [
         {
           "key": "Content-Type",
-          "value": "application/linkset+json; charset=utf-8"
-        },
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "*"
-        }
-      ]
-    },
-    {
-      "source": "/.well-known/oauth-protected-resource",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "application/json; charset=utf-8"
-        },
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "*"
-        }
-      ]
-    },
-    {
-      "source": "/.well-known/oauth-authorization-server",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "application/json; charset=utf-8"
+          "value": "application/linkset+json;profile=\"https://www.rfc-editor.org/info/rfc9727\""
         },
         {
           "key": "Access-Control-Allow-Origin",
@@ -163,7 +149,7 @@
       ]
     },
     {
-      "source": "/llms.txt",
+      "source": "/(.*)llms.txt",
       "headers": [
         {
           "key": "Content-Type",
@@ -193,6 +179,71 @@
       ]
     },
     {
+      "source": "/.well-known/(ai-catalog|ard).json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/ai-catalog+json; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/mcp/server-card",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/mcp-server-card+json; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/mcp/docs/server-card",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/mcp-server-card+json; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/openapi.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/feeds/schema.jsonl",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/jsonl; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         {
@@ -212,26 +263,25 @@
   ],
   "rewrites": [
     {
-      "source": "/",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*text/markdown.*"
-        }
-      ],
-      "destination": "/index.md"
+      "source": "/mcp",
+      "destination": "/api?route=/mcp"
     },
     {
-      "source": "/:path((?:about|history|contact|commitment|portfolio|products(?:/[^/.]+)?|services(?:/[^/.]+)?|blog(?:/[^/.]+)?))",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*text/markdown.*"
-        }
-      ],
-      "destination": "/:path.md"
+      "source": "/mcp/docs",
+      "destination": "/api?route=/mcp/docs"
+    },
+    {
+      "source": "/ask",
+      "destination": "/api?route=/ask"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "/api?route=/api/:path*"
     }
-  ]
+  ],
+  "functions": {
+    "api/index.mjs": {
+      "includeFiles": "server/data.json"
+    }
+  }
 }

@@ -147,6 +147,8 @@ export const SiteFooter = () => (
             {[...navigation, { label: "Commitment", path: "/commitment" }].map((item) => (
               <li key={item.path}><Link to={item.path} className={link} data-testid={`footer-link-${item.label.toLowerCase()}`}>{item.label}</Link></li>
             ))}
+            <li><Link to="/pricing" className={link}>Pricing</Link></li>
+            <li><Link to="/developers" className={link}>API documentation</Link></li>
             <li><a href={brochure.path} download={brochure.fileName} className={link}>Brochure (PDF)</a></li>
             <li><a href={company.googleReviewUrl} target="_blank" rel="noopener noreferrer" className={link}>Review us on Google</a></li>
           </LinkGroup>

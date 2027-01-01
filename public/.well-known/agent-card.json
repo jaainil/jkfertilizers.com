@@ -105,20 +105,6 @@
     "open": {
       "type": "none",
       "description": "Open discovery and public catalog access without authentication"
-    },
-    "oauth2": {
-      "type": "oauth2",
-      "description": "OAuth 2.0 authorization server metadata at /.well-known/oauth-authorization-server",
-      "flows": {
-        "clientCredentials": {
-          "tokenUrl": "https://jkfertilizers.com/agent/auth",
-          "scopes": {
-            "read:products": "Read catalog and technical specs",
-            "read:pricing": "Access wholesale pricing and terms",
-            "inquiry:create": "Submit procurement quotations"
-          }
-        }
-      }
     }
   }
 }

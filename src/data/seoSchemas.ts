@@ -1153,3 +1153,16 @@ export const returnPolicyPageSchema = {
     ],
   },
 };
+
+/** Reference pages: the API documentation and the order terms. */
+export const buildDocSchema = ({ path, title, description }: { path: string; title: string; description: string }) => ({
+  "@context": "https://schema.org",
+  "@type": path.startsWith("/developers") ? "TechArticle" : "WebPage",
+  "@id": `${SITE_URL}${path}#page`,
+  url: `${SITE_URL}${path}`,
+  name: title,
+  headline: title,
+  description,
+  inLanguage: "en-IN",
+  publisher: { "@id": `${SITE_URL}/#organization` },
+});

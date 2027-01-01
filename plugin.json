@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "jkfertilizers",
+  "displayName": "J K Fertilizers",
+  "version": "1.0.0",
+  "description": "Find organic fertilizers and granules from J K Fertilizers, check specifications and prepare bulk quote requests.",
+  "author": {
+    "name": "J K Fertilizers",
+    "url": "https://jkfertilizers.com"
+  },
+  "homepage": "https://jkfertilizers.com/developers",
+  "repository": "https://github.com/jaainil/jkfertilizers.com",
+  "privacyPolicyUrl": "https://jkfertilizers.com/privacy",
+  "keywords": [
+    "fertilizer",
+    "agriculture",
+    "organic",
+    "procurement",
+    "india"
+  ]
+}

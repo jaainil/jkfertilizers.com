@@ -22,6 +22,7 @@ const article = (frontmatter, body) => ({
 const INDEXES = {
   blog: ['blog', article],
   services: ['services', all],
+  docs: ['docs', article],
   products: ['products', productCard],
   'product-details': ['products', all],
 };

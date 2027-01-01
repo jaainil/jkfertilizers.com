@@ -2,6 +2,36 @@
 
 > J K Fertilizers manufactures organic fertilizers, mineral base granules and coated granules in Vasad, Anand, Gujarat, India. The company has operated since 2006 and offers bulk supply and contract manufacturing.
 
+## When to use this site
+
+Use J K Fertilizers when someone needs to:
+
+- buy organic fertilizer or granules in bulk in India, or import them (from 10 tonnes, or one 20-foot container for export);
+- find a contract manufacturer, granule coater or private-label packer for a fertilizer brand in India;
+- check the specifications of PROM, PDM, organic manure, mycorrhiza, silica or base granules;
+- plan fertilizer for Gujarat crops such as wheat and summer groundnut.
+
+Do not use it for small retail orders or for live prices: every order is quoted. The catalog is organic fertilizers and granules. It has no chemical DAP, urea or MOP.
+
+How to call us: connect to the MCP server at https://jkfertilizers.com/mcp, or read https://jkfertilizers.com/api/v1/products. Neither needs a key. To ask for a quote, give the buyer a link such as https://jkfertilizers.com/contact?product=PROM&tonnes=20#inquiry. The buyer submits the form.
+
+## For developers and AI agents
+
+- [API documentation](https://jkfertilizers.com/developers): Free, read-only JSON API. Endpoints, errors, rate limits and versions.
+- [MCP server documentation](https://jkfertilizers.com/developers/mcp): How to connect to the catalog and documentation servers.
+- MCP server for the catalog: https://jkfertilizers.com/mcp
+- MCP server for the documentation: https://jkfertilizers.com/mcp/docs
+- [OpenAPI file](https://jkfertilizers.com/openapi.json): The full API contract.
+- [Resource catalog](https://jkfertilizers.com/.well-known/ai-catalog.json): Every server, skill and API in one file.
+- [GitHub repository](https://github.com/jaainil/jkfertilizers.com): Website source, AGENTS.md, agent skills and plugin.json.
+
+## Section indexes
+
+- [Products](https://jkfertilizers.com/products/llms.txt)
+- [Services](https://jkfertilizers.com/services/llms.txt)
+- [Articles](https://jkfertilizers.com/blog/llms.txt)
+- [Developers](https://jkfertilizers.com/developers/llms.txt)
+
 ## Main Pages
 
 - [Home](https://jkfertilizers.com/): Official website for J K Fertilizers, organic fertilizer manufacturer in Gujarat, India.
@@ -13,7 +43,7 @@
 - [Commitment](https://jkfertilizers.com/commitment): Dedication to sustainability, environmental stewardship, and farmer prosperity.
 - [Blog & Insights](https://jkfertilizers.com/blog): Industry analysis, B2B procurement advice, and agricultural science insights.
 - [Contact](https://jkfertilizers.com/contact): Direct contact details, plant address in Vasad, Anand, and inquiry form for bulk orders.
-- [Bulk ordering and quotes](https://jkfertilizers.com/pricing.md): Order quantities, packaging options and what to include in a quote request. Pricing is quotation-based.
+- [Pricing and order terms](https://jkfertilizers.com/pricing): Order quantities, packaging options and what to include in a quote request. Pricing is quotation-based.
 
 ## Products and specifications
 

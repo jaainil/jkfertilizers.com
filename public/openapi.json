@@ -1,96 +1,1150 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "J K Fertilizers Public API & Discovery Catalog",
+    "title": "J K Fertilizers API",
     "version": "1.0.0",
-    "description": "Public machine-readable endpoints and product data for J K Fertilizers (Anand, Gujarat, India).",
+    "summary": "Product catalog, services and articles of J K Fertilizers, Gujarat, India.",
+    "description": "Free, read-only and open: no key or login.\n\n**Versions.** The version is in the path (`/api/v1`). Breaking changes go in a new version. Before an old version is removed, its responses carry the `Deprecation` and `Sunset` headers for at least six months.\n\n**Rate limit.** 60 requests a minute for each IP address, counted separately on each server. Every response from the API carries `RateLimit-Policy` and `RateLimit`; a 429 also carries `Retry-After`.\n\n**Pages.** Lists take `limit` and `cursor` and return `has_more` and `next_cursor`.\n\n**Errors.** RFC 9457 `application/problem+json` with a stable `code`.",
     "contact": {
-      "name": "J K Fertilizers Support",
-      "email": "sales@jkfertilizers.com",
+      "name": "J K Fertilizers",
+      "email": "info@jkfertilizers.com",
       "url": "https://jkfertilizers.com/contact"
-    },
-    "license": {
-      "name": "Proprietary",
-      "url": "https://jkfertilizers.com"
     }
+  },
+  "externalDocs": {
+    "description": "API documentation",
+    "url": "https://jkfertilizers.com/developers"
   },
   "servers": [
     {
       "url": "https://jkfertilizers.com",
-      "description": "Production Server"
+      "description": "Production"
+    }
+  ],
+  "security": [],
+  "tags": [
+    {
+      "name": "Catalog",
+      "description": "Products, services and ordering terms"
+    },
+    {
+      "name": "Content",
+      "description": "Articles and search"
+    },
+    {
+      "name": "Status",
+      "description": "Service status"
     }
   ],
   "paths": {
-    "/llms.txt": {
+    "/api/v1/products": {
       "get": {
-        "summary": "AI Agent Overview & Knowledge Base",
-        "description": "Structured summary of products, manufacturing services, and specifications per llmstxt.org.",
+        "operationId": "listProducts",
+        "tags": [
+          "Catalog"
+        ],
+        "summary": "List or search products",
+        "description": "Returns products. With q, the best matches come first.",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Words to search for, such as \"potash\"",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "description": "Only return this category",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Organic Fertilizers",
+                "Coated Granules",
+                "Base Granules"
+              ]
+            }
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/cursor"
+          }
+        ],
         "responses": {
           "200": {
-            "description": "Markdown knowledge file",
+            "description": "A page of products",
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimit-Policy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              }
+            },
             "content": {
-              "text/markdown": {
+              "application/json": {
                 "schema": {
-                  "type": "string"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Page"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "data"
+                      ],
+                      "properties": {
+                        "data": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/ProductSummary"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/api/v1/products/{slug}": {
+      "get": {
+        "operationId": "getProduct",
+        "tags": [
+          "Catalog"
+        ],
+        "summary": "Get one product",
+        "description": "Returns a product with its specifications, benefits and application steps.",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "description": "Product slug from listProducts",
+            "schema": {
+              "type": "string"
+            },
+            "example": "prom"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The product",
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimit-Policy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Product"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/api/v1/services": {
+      "get": {
+        "operationId": "listServices",
+        "tags": [
+          "Catalog"
+        ],
+        "summary": "List services",
+        "description": "Returns coating, contract manufacturing, packaging, leasing and storage services.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/cursor"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of services",
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimit-Policy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Page"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "data"
+                      ],
+                      "properties": {
+                        "data": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Service"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/api/v1/ordering-terms": {
+      "get": {
+        "operationId": "getOrderingTerms",
+        "tags": [
+          "Catalog"
+        ],
+        "summary": "Get ordering terms",
+        "description": "Returns minimum quantities, price basis and sales contacts. Prices are quoted for each order and are not included.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The ordering terms",
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimit-Policy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/OrderingTerms"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/api/v1/articles": {
+      "get": {
+        "operationId": "listArticles",
+        "tags": [
+          "Content"
+        ],
+        "summary": "List or search articles",
+        "description": "Returns blog articles, newest first. With q, the best matches come first.",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Words to search for, such as \"wheat\"",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/cursor"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of articles",
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimit-Policy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Page"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "data"
+                      ],
+                      "properties": {
+                        "data": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Article"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/ask": {
+      "post": {
+        "operationId": "ask",
+        "tags": [
+          "Content"
+        ],
+        "summary": "Ask a question",
+        "description": "Searches the whole site by keyword, following NLWeb 0.55. Returns matching pages, not a written answer. When nothing matches, the response is a 200 with response_type \"failure\" and the code NO_RESULTS.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "object",
+                    "properties": {
+                      "text": {
+                        "type": "string",
+                        "description": "The question, in plain language",
+                        "maxLength": 1000
+                      },
+                      "itemType": {
+                        "type": "string",
+                        "description": "Only return this type",
+                        "enum": [
+                          "Product",
+                          "Service",
+                          "BlogPosting",
+                          "WebPage"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "text"
+                    ]
+                  },
+                  "prefer": {
+                    "type": "object",
+                    "properties": {
+                      "streaming": {
+                        "type": "boolean",
+                        "default": false,
+                        "description": "Receive results as server-sent events"
+                      },
+                      "mode": {
+                        "type": "string",
+                        "description": "Only \"list\" is supported",
+                        "default": "list"
+                      }
+                    },
+                    "required": [
+                      "streaming",
+                      "mode"
+                    ]
+                  },
+                  "meta": {
+                    "type": "object",
+                    "description": "NLWeb request metadata"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              },
+              "example": {
+                "query": {
+                  "text": "organic replacement for DAP"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Results, or an NLWeb failure",
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimit-Policy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/AskAnswer"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AskFailure"
+                    }
+                  ]
+                }
+              },
+              "text/event-stream": {
+                "schema": {
+                  "type": "string",
+                  "description": "Events: start, result, complete"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The question is missing or the body is not JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AskFailure"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/api/health": {
+      "get": {
+        "operationId": "getHealth",
+        "tags": [
+          "Status"
+        ],
+        "summary": "Check the service",
+        "description": "Returns a fixed status document while the site is being served.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The site is up",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "Always \"healthy\""
+                    },
+                    "service": {
+                      "type": "string",
+                      "description": "Domain"
+                    },
+                    "version": {
+                      "type": "string",
+                      "description": "API version"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "service",
+                    "version"
+                  ]
                 }
               }
             }
           }
         }
       }
+    }
+  },
+  "components": {
+    "parameters": {
+      "limit": {
+        "name": "limit",
+        "in": "query",
+        "description": "Items on each page",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50,
+          "default": 20
+        }
+      },
+      "cursor": {
+        "name": "cursor",
+        "in": "query",
+        "description": "next_cursor from the previous page",
+        "schema": {
+          "type": "string"
+        }
+      }
     },
-    "/pricing.md": {
-      "get": {
-        "summary": "B2B Pricing & Commercial Terms",
-        "description": "B2B price tiers, MOQ, payment options, and delivery information.",
-        "responses": {
-          "200": {
-            "description": "Markdown pricing sheet",
-            "content": {
-              "text/markdown": {
-                "schema": {
-                  "type": "string"
-                }
-              }
+    "headers": {
+      "RateLimit-Policy": {
+        "description": "The limit, such as \"default\";q=60;w=60",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "RateLimit": {
+        "description": "Requests left and seconds until the count resets, such as \"default\";r=59;t=60",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "Retry-After": {
+        "description": "Seconds to wait",
+        "schema": {
+          "type": "integer"
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "A parameter is wrong",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "There is no such item",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "RateLimited": {
+        "description": "Too many requests",
+        "headers": {
+          "Retry-After": {
+            "$ref": "#/components/headers/Retry-After"
+          }
+        },
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "ServerError": {
+        "description": "An error on our side",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
             }
           }
         }
       }
     },
-    "/sitemap.xml": {
-      "get": {
-        "summary": "Full URL & Media Catalog",
-        "description": "XML sitemap containing all 36 indexable URLs and image metadata.",
-        "responses": {
-          "200": {
-            "description": "XML Sitemap",
-            "content": {
-              "application/xml": {
-                "schema": {
-                  "type": "string"
+    "schemas": {
+      "Problem": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Documentation of errors",
+            "format": "uri"
+          },
+          "title": {
+            "type": "string",
+            "description": "Name of the HTTP status"
+          },
+          "status": {
+            "type": "integer",
+            "description": "HTTP status"
+          },
+          "code": {
+            "type": "string",
+            "description": "Stable code for programs",
+            "enum": [
+              "invalid_limit",
+              "invalid_cursor",
+              "invalid_category",
+              "product_not_found",
+              "endpoint_not_found",
+              "method_not_allowed",
+              "rate_limited",
+              "internal_error"
+            ]
+          },
+          "detail": {
+            "type": "string",
+            "description": "What went wrong"
+          },
+          "hint": {
+            "type": "string",
+            "description": "How to fix it"
+          }
+        },
+        "required": [
+          "type",
+          "title",
+          "status",
+          "code",
+          "detail",
+          "hint"
+        ]
+      },
+      "Page": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {}
+          },
+          "total": {
+            "type": "integer",
+            "description": "Items in all pages"
+          },
+          "has_more": {
+            "type": "boolean",
+            "description": "Whether another page follows"
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Send as cursor to get the next page"
+          }
+        },
+        "required": [
+          "data",
+          "total",
+          "has_more",
+          "next_cursor"
+        ]
+      },
+      "ProductSummary": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "description": "Identifier used in addresses",
+            "examples": [
+              "prom"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "Product name"
+          },
+          "category": {
+            "type": "string",
+            "description": "Product category",
+            "enum": [
+              "Organic Fertilizers",
+              "Coated Granules",
+              "Base Granules"
+            ]
+          },
+          "tagline": {
+            "type": "string",
+            "description": "One-sentence description"
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Key facts and certifications"
+          },
+          "url": {
+            "type": "string",
+            "description": "Web page",
+            "format": "uri"
+          },
+          "markdown_url": {
+            "type": "string",
+            "description": "The same page as Markdown",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "category",
+          "tagline",
+          "features",
+          "url",
+          "markdown_url"
+        ]
+      },
+      "Product": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "description": "Identifier used in addresses",
+            "examples": [
+              "prom"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "Product name"
+          },
+          "category": {
+            "type": "string",
+            "description": "Product category",
+            "enum": [
+              "Organic Fertilizers",
+              "Coated Granules",
+              "Base Granules"
+            ]
+          },
+          "tagline": {
+            "type": "string",
+            "description": "One-sentence description"
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Key facts and certifications"
+          },
+          "url": {
+            "type": "string",
+            "description": "Web page",
+            "format": "uri"
+          },
+          "markdown_url": {
+            "type": "string",
+            "description": "The same page as Markdown",
+            "format": "uri"
+          },
+          "summary": {
+            "type": "string",
+            "description": "A longer description"
+          },
+          "specifications": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Property"
+                },
+                "value": {
+                  "type": "string",
+                  "description": "Value with its unit"
                 }
+              },
+              "required": [
+                "name",
+                "value"
+              ]
+            }
+          },
+          "benefits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "description": "Short title"
+                },
+                "detail": {
+                  "type": "string",
+                  "description": "Explanation"
+                }
+              },
+              "required": [
+                "title",
+                "detail"
+              ]
+            }
+          },
+          "how_to_apply": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "description": "Short title"
+                },
+                "detail": {
+                  "type": "string",
+                  "description": "Explanation"
+                }
+              },
+              "required": [
+                "title",
+                "detail"
+              ]
+            }
+          },
+          "quote_url": {
+            "type": "string",
+            "description": "Quote form with this product filled in",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "category",
+          "tagline",
+          "features",
+          "url",
+          "markdown_url",
+          "summary",
+          "specifications",
+          "benefits",
+          "how_to_apply",
+          "quote_url"
+        ]
+      },
+      "Service": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "description": "Identifier"
+          },
+          "name": {
+            "type": "string",
+            "description": "Service name"
+          },
+          "description": {
+            "type": "string",
+            "description": "What the service covers"
+          },
+          "url": {
+            "type": "string",
+            "description": "Web page",
+            "format": "uri"
+          },
+          "markdown_url": {
+            "type": "string",
+            "description": "The same page as Markdown",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "description",
+          "url",
+          "markdown_url"
+        ]
+      },
+      "Article": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "description": "Identifier"
+          },
+          "title": {
+            "type": "string",
+            "description": "Title"
+          },
+          "excerpt": {
+            "type": "string",
+            "description": "Short summary"
+          },
+          "topic": {
+            "type": "string",
+            "description": "Subject"
+          },
+          "date": {
+            "type": "string",
+            "description": "Publication date",
+            "format": "date"
+          },
+          "url": {
+            "type": "string",
+            "description": "Web page",
+            "format": "uri"
+          },
+          "markdown_url": {
+            "type": "string",
+            "description": "The same page as Markdown",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "slug",
+          "title",
+          "excerpt",
+          "topic",
+          "date",
+          "url",
+          "markdown_url"
+        ]
+      },
+      "OrderingTerms": {
+        "type": "object",
+        "properties": {
+          "pricing": {
+            "type": "string",
+            "description": "How prices are set"
+          },
+          "minimum_order": {
+            "type": "object",
+            "properties": {
+              "standard_tonnes": {
+                "type": "number"
+              },
+              "custom_batch_tonnes": {
+                "type": "number"
+              },
+              "export": {
+                "type": "string"
               }
+            },
+            "required": [
+              "standard_tonnes",
+              "custom_batch_tonnes",
+              "export"
+            ]
+          },
+          "price_basis": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "quote_needs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "contact": {
+            "type": "object",
+            "properties": {
+              "email": {
+                "type": "string",
+                "description": "Sales email",
+                "format": "email"
+              },
+              "phone": {
+                "type": "string",
+                "description": "Sales phone"
+              },
+              "form": {
+                "type": "string",
+                "description": "Inquiry form",
+                "format": "uri"
+              }
+            },
+            "required": [
+              "email",
+              "phone",
+              "form"
+            ]
+          },
+          "details": {
+            "type": "string",
+            "description": "Full terms",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "pricing",
+          "minimum_order",
+          "price_basis",
+          "quote_needs",
+          "contact",
+          "details"
+        ]
+      },
+      "AskAnswer": {
+        "type": "object",
+        "properties": {
+          "_meta": {
+            "type": "object",
+            "properties": {
+              "response_type": {
+                "const": "answer"
+              },
+              "response_format": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "response_type",
+              "response_format",
+              "version"
+            ]
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "@type": {
+                  "type": "string",
+                  "description": "schema.org type"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Name"
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Summary"
+                },
+                "url": {
+                  "type": "string",
+                  "description": "Page",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "@type",
+                "name",
+                "description",
+                "url"
+              ]
             }
           }
-        }
-      }
-    },
-    "/rss.xml": {
-      "get": {
-        "summary": "Agriculture Insights RSS Feed",
-        "description": "RSS 2.0 feed with latest technical articles and agronomy guides.",
-        "responses": {
-          "200": {
-            "description": "RSS Feed",
-            "content": {
-              "application/rss+xml": {
-                "schema": {
-                  "type": "string"
-                }
+        },
+        "required": [
+          "_meta",
+          "results"
+        ]
+      },
+      "AskFailure": {
+        "type": "object",
+        "properties": {
+          "_meta": {
+            "type": "object",
+            "properties": {
+              "response_type": {
+                "const": "failure"
+              },
+              "version": {
+                "type": "string"
               }
-            }
+            },
+            "required": [
+              "response_type",
+              "version"
+            ]
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "NLWeb error code",
+                "enum": [
+                  "NO_RESULTS",
+                  "INVALID_QUERY",
+                  "UNSUPPORTED_MODE"
+                ]
+              },
+              "message": {
+                "type": "string",
+                "description": "What went wrong"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ]
           }
-        }
+        },
+        "required": [
+          "_meta",
+          "error"
+        ]
       }
     }
   }

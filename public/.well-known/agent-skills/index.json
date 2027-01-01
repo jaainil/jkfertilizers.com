@@ -4,16 +4,16 @@
     {
       "name": "b2b-procurement",
       "type": "skill-md",
-      "description": "Guidelines and commercial workflows for autonomous agents procuring bulk organic fertilizers, base granules, and customized soil conditioners from J K Fertilizers.",
+      "description": "Guidelines and commercial workflows for autonomous agents procuring bulk organic fertilizers, base granules, and customized soil conditioners from J K Fertilizers. Use when someone wants to buy organic fertilizer or base granules in bulk from J K Fertilizers, needs minimum order, packaging or payment terms, or wants a quote.",
       "url": "https://jkfertilizers.com/.well-known/agent-skills/b2b-procurement/SKILL.md",
-      "digest": "sha256:d738817a3cf7eb6598baa46f64467763ddf1b02aa72b96f84c6528be12cc09f4"
+      "digest": "sha256:6270a03ff770184266635d42b9b76ffb00fd6e998ae3692d7ab014aa5858ac10"
     },
     {
       "name": "contract-manufacturing",
       "type": "skill-md",
-      "description": "Workflows for agri-input companies to lease granulation infrastructure, request custom granule formulations, and contract private-label packaging.",
+      "description": "Workflows for agri-input companies to lease granulation infrastructure, request custom granule formulations, and contract private-label packaging. Use when a fertilizer brand needs contract granulation, coating, private-label packaging or leased plant capacity in Gujarat, India.",
       "url": "https://jkfertilizers.com/.well-known/agent-skills/contract-manufacturing/SKILL.md",
-      "digest": "sha256:fa1f963e4d38658bc7b2f65ccff3613fa7569b2c6a4400c89ea8ec17008fdfcc"
+      "digest": "sha256:06aecc741251c337103051b92437fe73182ad149719c6a6416e555fc6f8b03ae"
     },
     {
       "name": "dns-aid",
@@ -25,9 +25,9 @@
     {
       "name": "product-catalog",
       "type": "skill-md",
-      "description": "Technical assay query skill for inspecting organic fertilizers, nutrient specifications, granule hardness, and FCO compliance parameters.",
+      "description": "Technical assay query skill for inspecting organic fertilizers, nutrient specifications, granule hardness, and FCO compliance parameters. Use when someone asks for the nutrient content, specifications, application or FCO status of J K Fertilizers products, or wants to compare them.",
       "url": "https://jkfertilizers.com/.well-known/agent-skills/product-catalog/SKILL.md",
-      "digest": "sha256:6f981b6652d962fb8d90ad5ac8fa1f50ab09cda22655cfc73360a1b89ffabc16"
+      "digest": "sha256:c9db841f293783defd19aa2a687bd33496f35bd9a836e2c63913b841552fcd7c"
     }
   ]
 }

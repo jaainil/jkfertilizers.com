@@ -3,7 +3,7 @@
  * Implements:
  * 1. Markdown for Agents Content Negotiation (Accept: text/markdown)
  * 2. API Catalog Discovery (RFC 9727 / RFC 9264 application/linkset+json)
- * 3. OAuth Metadata & Auth.md Agent Discovery (RFC 8414 / RFC 9207 / Auth.md)
+ * 3. Auth.md
  * 4. Agent Skills Discovery RFC v0.2.0 (/.well-known/agent-skills/index.json)
  * 5. Link response headers for Agent Discovery (RFC 8288)
  */
@@ -93,46 +93,6 @@ export default {
             status: 200,
             headers: {
               'Content-Type': 'application/linkset+json; charset=utf-8',
-              'Access-Control-Allow-Origin': '*',
-              'Cache-Control': 'public, max-age=3600',
-            },
-          });
-        }
-      } catch {
-        // fallback
-      }
-    }
-
-    // 3. OAuth Protected Resource Metadata (PRM)
-    if (url.pathname === '/.well-known/oauth-protected-resource') {
-      try {
-        const prmRes = await env.ASSETS.fetch(new URL('/.well-known/oauth-protected-resource', url.origin));
-        if (prmRes.ok) {
-          const body = await prmRes.text();
-          return new Response(body, {
-            status: 200,
-            headers: {
-              'Content-Type': 'application/json; charset=utf-8',
-              'Access-Control-Allow-Origin': '*',
-              'Cache-Control': 'public, max-age=3600',
-            },
-          });
-        }
-      } catch {
-        // fallback
-      }
-    }
-
-    // 4. OAuth Authorization Server Metadata (Auth.md)
-    if (url.pathname === '/.well-known/oauth-authorization-server') {
-      try {
-        const asRes = await env.ASSETS.fetch(new URL('/.well-known/oauth-authorization-server', url.origin));
-        if (asRes.ok) {
-          const body = await asRes.text();
-          return new Response(body, {
-            status: 200,
-            headers: {
-              'Content-Type': 'application/json; charset=utf-8',
               'Access-Control-Allow-Origin': '*',
               'Cache-Control': 'public, max-age=3600',
             },

@@ -100,17 +100,6 @@ ErrorDocument 404 /404.html
     Header set Access-Control-Allow-Origin "*"
   </Files>
 
-  # OAuth and Auth.md Discovery Endpoints
-  <Files "oauth-protected-resource">
-    Header set Content-Type "application/json; charset=utf-8"
-    Header set Access-Control-Allow-Origin "*"
-  </Files>
-
-  <Files "oauth-authorization-server">
-    Header set Content-Type "application/json; charset=utf-8"
-    Header set Access-Control-Allow-Origin "*"
-  </Files>
-
   # OpenAPI and JSON Files
   <FilesMatch "\.json$">
     Header set Content-Type "application/json; charset=utf-8"

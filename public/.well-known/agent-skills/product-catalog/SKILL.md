@@ -1,12 +1,23 @@
 ---
 name: product-catalog
-description: Technical assay query skill for inspecting organic fertilizers, nutrient specifications, granule hardness, and FCO compliance parameters.
+description: Technical assay query skill for inspecting organic fertilizers, nutrient specifications, granule hardness, and FCO compliance parameters. Use when someone asks for the nutrient content, specifications, application or FCO status of J K Fertilizers products, or wants to compare them.
 version: 1.0.0
 ---
 
 # J K Fertilizers — Product Catalog & Technical Assays
 
 Provides agents with technical specifications, active ingredients, and agronomic application data across 16 product lines.
+
+## When to use this skill
+- Someone asks for nutrient content, pH, moisture, granule size or application rate.
+- Someone wants an organic replacement for DAP, SSP or MOP.
+- Someone wants to compare base granules as a carrier.
+
+## How to look up a product
+1. Search: `GET https://jkfertilizers.com/api/v1/products?q=potash`
+2. Read one: `GET https://jkfertilizers.com/api/v1/products/pdm`
+
+The MCP server `https://jkfertilizers.com/mcp` offers the same as `search_products` and `get_product`. No key is needed. Quote values from these responses, not from memory.
 
 ## Core Products
 1. **Organic Manure:** FCO compliant, Total Organic Carbon > 14%, NPK > 1.2-1.5%, C:N ratio < 20:1.

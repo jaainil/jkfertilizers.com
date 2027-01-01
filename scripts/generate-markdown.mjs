@@ -268,7 +268,14 @@ ${cleanedBody}
     }
   }
 
-  // 4. Dynamic Blog Posts
+  // 4. Reference pages: pricing and the API documentation
+  const docsDir = join(ROOT_DIR, 'src/content/docs');
+  for (const slug of readdirSync(docsDir)) {
+    const { data, body } = parseFrontmatter(readFileSync(join(docsDir, slug, 'index.mdx'), 'utf8'));
+    outputs.push({ path: data.path, markdown: `# ${data.title}\n\n> ${data.description}\n\n${body}\n` });
+  }
+
+  // 5. Dynamic Blog Posts
   const blogDir = join(ROOT_DIR, 'src/content/blog');
   if (existsSync(blogDir)) {
     for (const slug of readdirSync(blogDir)) {

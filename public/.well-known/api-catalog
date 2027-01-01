@@ -1,16 +1,36 @@
 {
   "linkset": [
     {
-      "anchor": "https://jkfertilizers.com/api",
+      "anchor": "https://jkfertilizers.com/.well-known/api-catalog",
+      "item": [
+        {
+          "href": "https://jkfertilizers.com/api/v1",
+          "type": "application/json",
+          "title": "J K Fertilizers API"
+        },
+        {
+          "href": "https://jkfertilizers.com/mcp",
+          "type": "application/json",
+          "title": "J K Fertilizers catalog MCP server"
+        },
+        {
+          "href": "https://jkfertilizers.com/mcp/docs",
+          "type": "application/json",
+          "title": "J K Fertilizers documentation MCP server"
+        },
+        {
+          "href": "https://jkfertilizers.com/ask",
+          "type": "application/json",
+          "title": "NLWeb question endpoint"
+        }
+      ]
+    },
+    {
+      "anchor": "https://jkfertilizers.com/api/v1",
       "service-desc": [
         {
           "href": "https://jkfertilizers.com/openapi.json",
           "type": "application/vnd.oai.openapi+json"
-        },
-        {
-          "href": "https://jkfertilizers.com/.well-known/mcp/server-card.json",
-          "type": "application/json",
-          "title": "MCP Server Card (SEP-1649)"
         },
         {
           "href": "https://jkfertilizers.com/.well-known/agent-card.json",
@@ -19,6 +39,11 @@
         }
       ],
       "service-doc": [
+        {
+          "href": "https://jkfertilizers.com/developers",
+          "type": "text/html",
+          "title": "API documentation"
+        },
         {
           "href": "https://jkfertilizers.com/llms.txt",
           "type": "text/markdown",
@@ -41,6 +66,36 @@
         {
           "href": "https://jkfertilizers.com/llms.txt",
           "type": "text/markdown"
+        }
+      ]
+    },
+    {
+      "anchor": "https://jkfertilizers.com/mcp",
+      "service-desc": [
+        {
+          "href": "https://jkfertilizers.com/mcp/server-card",
+          "type": "application/mcp-server-card+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://jkfertilizers.com/developers/mcp",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://jkfertilizers.com/mcp/docs",
+      "service-desc": [
+        {
+          "href": "https://jkfertilizers.com/mcp/docs/server-card",
+          "type": "application/mcp-server-card+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://jkfertilizers.com/developers/mcp",
+          "type": "text/html"
         }
       ]
     },

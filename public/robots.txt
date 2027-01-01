@@ -4,3 +4,5 @@ Allow: /
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 Sitemap: https://jkfertilizers.com/sitemap.xml
+schemamap: https://jkfertilizers.com/schemamap.xml
+Agentmap: https://jkfertilizers.com/.well-known/ai-catalog.json
